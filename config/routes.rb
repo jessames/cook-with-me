@@ -7,6 +7,9 @@ Rails.application.routes.draw do
     resources :favorites, only: %i[create]
   end
   resources :favorites, only: %i[index destroy]
+  resources :suggestion_chats, only: [] do
+    resources :messages, only: %i[index create], controller: "suggestion_messages"
+  end
   resources :cook_sessions, only:%i[destroy] do
     resources :instructions, only: %i[show]
     resources :messages, only: %i[index create]
