@@ -1,5 +1,6 @@
 require "csv"
 require "json"
+require_relative "../../lib/reviewed_instruction_cleanup"
 
 class RecipeDataImportService
   def call
@@ -70,6 +71,10 @@ class RecipeDataImportService
 
     raise "Invalid equivalence references: #{invalid_references}" if invalid_references.any?
 
+    role_errors = IngredientClassificationCheck.errors(@ingredient_rows)
+
+    raise "Invalid ingredient roles: #{role_errors}" if role_errors.any?
+
     # Check that required ingredients exist or will be created
     available_ingredients = Ingredient.pluck(:name) + new_ingredient_names
 
@@ -130,7 +135,8 @@ class RecipeDataImportService
         equivalence_key: equivalence_ingredient.id,
         relationship_type: row["relationship_type"],
         review_needed: row["review_needed"] == "true",
-        is_pantry_staple: row["is_pantry_staple"] == "true"
+        is_pantry_staple: row["is_pantry_staple"] == "true",
+        role: row["role"]
       )
     end
 
@@ -148,7 +154,7 @@ class RecipeDataImportService
       )
 
       sync_measurements(recipe, data.fetch("measurements"))
-      sync_instructions(recipe, data.fetch("instructions"))
+      sync_instructions(recipe, reviewed_instructions(data))
     end
 
     puts "Recipe repairs applied: #{@recipe_repairs.fetch("recipes").size}"
@@ -175,6 +181,17 @@ class RecipeDataImportService
     end
 
     recipe.measurements.where.not(id: retained_ids).destroy_all
+  end
+
+  def reviewed_instructions(data)
+    instructions = data.fetch("instructions").sort_by { |step| step.fetch("instruction_number") }
+    texts = instructions.map { |step| step.fetch("instruction_content") }
+    cleaned = ReviewedInstructionCleanup.normalize(data.fetch("external_id"), texts)
+    return instructions if cleaned == texts
+
+    cleaned.each_with_index.map do |text, index|
+      { "instruction_number" => index + 1, "instruction_content" => text }
+    end
   end
 
   def sync_instructions(recipe, instructions)
@@ -235,14 +252,19 @@ class RecipeDataImportService
         ingredient.ingredient_family&.name == row["family_name"] &&
         ingredient.equivalence_key == equivalence_ingredient.id &&
         ingredient.relationship_type == row["relationship_type"] &&
-        ingredient.review_needed == (row["review_needed"] == "true") &&
-        ingredient.is_pantry_staple == (row["is_pantry_staple"] == "true")
+        ingredient_flags_match?(ingredient, row)
       )
 
       raise "Ingredient validation failed: #{ingredient.name}" unless valid
     end
 
     puts "Ingredient classifications validated: #{@ingredient_rows.size}"
+  end
+
+  def ingredient_flags_match?(ingredient, row)
+    ingredient.review_needed == (row["review_needed"] == "true") &&
+      ingredient.is_pantry_staple == (row["is_pantry_staple"] == "true") &&
+      ingredient.role == row["role"]
   end
 
   def validate_recipe_results
@@ -289,9 +311,7 @@ class RecipeDataImportService
         }
       end
 
-      expected_instructions = data.fetch("instructions").sort_by do |instruction|
-        instruction["instruction_number"]
-      end
+      expected_instructions = reviewed_instructions(data)
 
       unless actual_measurements.sort_by { |m| m["ingredient_name"] } ==
             expected_measurements.sort_by { |m| m["ingredient_name"] }
