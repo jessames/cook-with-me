@@ -25,6 +25,14 @@ class MessagesController < ApplicationController
 
     If you suggest a recipe modification, explain
     what should change and why.
+
+    Format your replies in Markdown so they are easy
+    to scan while cooking:
+    - Keep paragraphs to 1-3 sentences.
+    - Use bullet lists for options or substitutions.
+    - Use numbered lists for steps that happen in order.
+    - Bold key quantities, times and temperatures.
+    - Do not use headings or tables.
   PROMPT
 
   def index
