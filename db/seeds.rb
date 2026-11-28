@@ -83,5 +83,9 @@ ActiveRecord::Base.transaction do
 
   RecipeDataImportService.new.call
 
+  puts "Importing simple everyday recipes..."
+
+  SimpleRecipeImportService.new.call
+
   puts "Total recipes in database: #{Recipe.count}"
 end

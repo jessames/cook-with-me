@@ -11,7 +11,7 @@
 
   <h1><%= @recipe.name %></h1>
 
-  <%= image_tag @recipe.image_url,
+  <%= image_tag recipe_image_source(@recipe),
       alt: @recipe.name,
       class: "recipe-show-image" %>
 

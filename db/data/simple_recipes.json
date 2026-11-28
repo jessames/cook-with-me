@@ -1,0 +1,4038 @@
+{
+  "version": 1,
+  "recipes": [
+    {
+      "external_id": "cwm-001",
+      "name": "Cheesy Scrambled Eggs on Toast",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "3"
+        },
+        {
+          "ingredient_name": "bread",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "30g grated"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "salt",
+          "measure_value": "pinch"
+        },
+        {
+          "ingredient_name": "black pepper",
+          "measure_value": "pinch"
+        }
+      ],
+      "instructions": [
+        "Crack the eggs into a bowl, add a pinch of salt and pepper and whisk with a fork.",
+        "Put the bread in the toaster.",
+        "Melt the butter in a non-stick pan over low heat, then pour in the eggs.",
+        "Stir slowly with a spatula until the eggs are softly set, about 2-3 minutes.",
+        "Take the pan off the heat and stir in the grated cheese until it melts.",
+        "Spoon the eggs onto the hot toast and serve straight away."
+      ]
+    },
+    {
+      "external_id": "cwm-002",
+      "name": "Fried Egg and Cheese Sandwich",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "bread",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "tomato ketchup",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Toast the bread and spread one slice with ketchup.",
+        "Melt the butter in a frying pan over medium heat and crack in the eggs.",
+        "Fry for 2-3 minutes until the whites are set, flipping once if you like the yolks firm.",
+        "Lay the cheese on top of the eggs for the last 30 seconds so it starts to melt.",
+        "Slide the eggs and cheese onto the toast, close the sandwich and cut in half."
+      ]
+    },
+    {
+      "external_id": "cwm-003",
+      "name": "Bacon and Egg Breakfast Muffins",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "english muffins",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "bacon",
+          "measure_value": "4 rashers"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Fry the bacon in a dry pan over medium heat until crisp, then move it to a plate.",
+        "Split the muffins and toast them.",
+        "Add the butter to the bacon pan and fry the eggs until the whites are set.",
+        "Put a slice of cheese on each muffin base, then add the bacon and a fried egg.",
+        "Close the muffins and eat while hot."
+      ]
+    },
+    {
+      "external_id": "cwm-004",
+      "name": "Egg in a Hole",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "bread",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "salt",
+          "measure_value": "pinch"
+        },
+        {
+          "ingredient_name": "black pepper",
+          "measure_value": "pinch"
+        }
+      ],
+      "instructions": [
+        "Use a glass or cookie cutter to cut a circle out of the middle of each slice of bread.",
+        "Melt the butter in a frying pan over medium heat and add the bread slices and the cut-out circles.",
+        "Crack an egg into each hole and season with salt and pepper.",
+        "Cook for 2 minutes, then carefully flip and cook for 1 more minute for a runny yolk.",
+        "Serve with the toasted circles on the side for dipping."
+      ]
+    },
+    {
+      "external_id": "cwm-005",
+      "name": "Peanut Butter Banana Toast",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "bread",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "peanut butter",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "banana",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "honey",
+          "measure_value": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Toast the bread.",
+        "Spread the peanut butter over the warm toast.",
+        "Slice the banana and arrange it on top.",
+        "Drizzle with honey and serve."
+      ]
+    },
+    {
+      "external_id": "cwm-006",
+      "name": "Berry Overnight Oats",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "oats",
+          "measure_value": "50g"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "150ml"
+        },
+        {
+          "ingredient_name": "greek yogurt",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "frozen mixed berries",
+          "measure_value": "1 handful"
+        },
+        {
+          "ingredient_name": "honey",
+          "measure_value": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Put the oats, milk and yogurt in a jar or bowl and stir well.",
+        "Stir in the honey and top with the frozen berries.",
+        "Cover and leave in the fridge overnight, or for at least 4 hours.",
+        "Give it a stir in the morning, adding a splash of milk if it is too thick."
+      ]
+    },
+    {
+      "external_id": "cwm-007",
+      "name": "Cinnamon Banana Porridge",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "oats",
+          "measure_value": "50g"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "300ml"
+        },
+        {
+          "ingredient_name": "banana",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "cinnamon",
+          "measure_value": "1/2 tsp"
+        },
+        {
+          "ingredient_name": "honey",
+          "measure_value": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Put the oats, milk and cinnamon in a small pan over medium heat.",
+        "Mash half the banana and stir it in.",
+        "Simmer, stirring often, for 4-5 minutes until thick and creamy.",
+        "Pour into a bowl, slice the rest of the banana on top and drizzle with honey."
+      ]
+    },
+    {
+      "external_id": "cwm-008",
+      "name": "Apple and Raisin Porridge",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "oats",
+          "measure_value": "50g"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "300ml"
+        },
+        {
+          "ingredient_name": "apples",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "raisins",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "cinnamon",
+          "measure_value": "pinch"
+        },
+        {
+          "ingredient_name": "honey",
+          "measure_value": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Grate the apple, skin and all, leaving out the core.",
+        "Put the oats, milk, grated apple, raisins and cinnamon in a pan.",
+        "Cook over medium heat, stirring, for about 5 minutes until thick.",
+        "Serve with a drizzle of honey."
+      ]
+    },
+    {
+      "external_id": "cwm-009",
+      "name": "Chocolate Peanut Butter Porridge",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "oats",
+          "measure_value": "50g"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "300ml"
+        },
+        {
+          "ingredient_name": "cocoa powder",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "peanut butter",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "honey",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Whisk the cocoa powder into the cold milk in a small pan.",
+        "Add the oats and cook over medium heat, stirring, for 4-5 minutes.",
+        "Stir in the honey.",
+        "Spoon into a bowl and swirl the peanut butter on top."
+      ]
+    },
+    {
+      "external_id": "cwm-010",
+      "name": "Fluffy Yogurt Pancakes",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "self-raising flour",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "greek yogurt",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "100ml"
+        },
+        {
+          "ingredient_name": "sugar",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "for frying"
+        }
+      ],
+      "instructions": [
+        "Whisk the yogurt, egg, milk and sugar together in a bowl.",
+        "Add the flour and stir until just combined; a few lumps are fine.",
+        "Heat a little butter in a frying pan over medium heat.",
+        "Pour in about 3 tablespoons of batter per pancake and cook until bubbles appear on top, about 2 minutes.",
+        "Flip and cook for 1 more minute until golden.",
+        "Keep warm while you cook the rest, then serve with your favourite topping."
+      ]
+    },
+    {
+      "external_id": "cwm-011",
+      "name": "Easy Cinnamon French Toast",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "bread",
+          "measure_value": "4 slices"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "100ml"
+        },
+        {
+          "ingredient_name": "cinnamon",
+          "measure_value": "1/2 tsp"
+        },
+        {
+          "ingredient_name": "sugar",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Whisk the eggs, milk, cinnamon and sugar in a shallow dish.",
+        "Melt the butter in a frying pan over medium heat.",
+        "Dip each slice of bread in the egg mixture for a few seconds on each side.",
+        "Fry the slices for 2-3 minutes on each side until golden.",
+        "Serve warm, with a little extra sugar sprinkled on top."
+      ]
+    },
+    {
+      "external_id": "cwm-012",
+      "name": "Ham and Cheese Omelette",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "3"
+        },
+        {
+          "ingredient_name": "ham",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "30g grated"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "salt",
+          "measure_value": "pinch"
+        },
+        {
+          "ingredient_name": "black pepper",
+          "measure_value": "pinch"
+        }
+      ],
+      "instructions": [
+        "Whisk the eggs with salt and pepper and chop the ham into small pieces.",
+        "Melt the butter in a non-stick frying pan over medium heat.",
+        "Pour in the eggs and tilt the pan so they cover the base.",
+        "When the eggs are almost set, scatter the ham and cheese over one half.",
+        "Fold the omelette in half and cook for 30 seconds more, then slide onto a plate."
+      ]
+    },
+    {
+      "external_id": "cwm-013",
+      "name": "Mushroom and Spinach Omelette",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "3"
+        },
+        {
+          "ingredient_name": "mushrooms",
+          "measure_value": "4"
+        },
+        {
+          "ingredient_name": "spinach",
+          "measure_value": "1 handful"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "salt",
+          "measure_value": "pinch"
+        },
+        {
+          "ingredient_name": "black pepper",
+          "measure_value": "pinch"
+        }
+      ],
+      "instructions": [
+        "Slice the mushrooms and whisk the eggs with salt and pepper.",
+        "Melt half the butter in a frying pan and cook the mushrooms for 4 minutes until golden.",
+        "Add the spinach and stir until it wilts, then tip the vegetables onto a plate.",
+        "Melt the rest of the butter in the pan and pour in the eggs.",
+        "When almost set, spoon the vegetables over one half, fold and serve."
+      ]
+    },
+    {
+      "external_id": "cwm-014",
+      "name": "Black Bean Breakfast Burrito",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "flour tortilla",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "3"
+        },
+        {
+          "ingredient_name": "black beans",
+          "measure_value": "1/2 can"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "40g grated"
+        },
+        {
+          "ingredient_name": "salsa",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Drain and rinse the beans, then warm them in a small pan with a splash of water and mash lightly.",
+        "Whisk the eggs and scramble them in the butter over low heat until just set.",
+        "Warm the tortillas in a dry pan for a few seconds on each side.",
+        "Spread beans down the middle of each tortilla and top with eggs, cheese and salsa.",
+        "Fold in the sides, roll up tightly and serve."
+      ]
+    },
+    {
+      "external_id": "cwm-015",
+      "name": "Potato, Onion and Egg Skillet",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "2 medium"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "paprika",
+          "measure_value": "1/2 tsp"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "salt",
+          "measure_value": "pinch"
+        }
+      ],
+      "instructions": [
+        "Cut the potatoes into small cubes and slice the onion.",
+        "Heat the oil in a frying pan and add the potatoes with a pinch of salt.",
+        "Cover and cook over medium heat for 10 minutes, stirring now and then.",
+        "Add the onion and paprika and cook uncovered for 5 more minutes until the potatoes are crisp.",
+        "Make two gaps in the potatoes, crack in the eggs, cover and cook for 3-4 minutes until the whites are set."
+      ]
+    },
+    {
+      "external_id": "cwm-016",
+      "name": "Cheesy Beans on Toast",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "baked beans",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "bread",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "40g grated"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Heat the beans in a small pan over medium heat, stirring, until bubbling.",
+        "Toast the bread and butter it.",
+        "Spoon the beans over the toast.",
+        "Scatter the cheese on top and let it melt for a minute before eating."
+      ]
+    },
+    {
+      "external_id": "cwm-017",
+      "name": "Avocado Toast with Fried Egg",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "bread",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "avocado",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "lemon",
+          "measure_value": "1/2"
+        },
+        {
+          "ingredient_name": "chilli flakes",
+          "measure_value": "pinch"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Halve the avocado, remove the stone and scoop the flesh into a bowl.",
+        "Mash with a squeeze of lemon juice and a pinch of salt.",
+        "Toast the bread.",
+        "Fry the eggs in the olive oil until the whites are set.",
+        "Spread the avocado on the toast, top each slice with an egg and sprinkle with chilli flakes."
+      ]
+    },
+    {
+      "external_id": "cwm-018",
+      "name": "Tomato and Cheese Toastie",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "bread",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "tomatoes",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "50g sliced"
+        },
+        {
+          "ingredient_name": "dried oregano",
+          "measure_value": "pinch"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Butter the bread on one side each.",
+        "Place one slice butter-side down and top with the cheese, sliced tomato and oregano.",
+        "Cover with the second slice, butter-side up.",
+        "Cook in a frying pan over medium-low heat for 3 minutes on each side, pressing down gently, until golden and melted."
+      ]
+    },
+    {
+      "external_id": "cwm-019",
+      "name": "Yogurt, Honey and Berry Parfait",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "greek yogurt",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "oats",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "honey",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "blueberries",
+          "measure_value": "1 handful"
+        },
+        {
+          "ingredient_name": "strawberries",
+          "measure_value": "4"
+        }
+      ],
+      "instructions": [
+        "Toast the oats in a dry pan over medium heat for 3 minutes, stirring, until they smell nutty.",
+        "Stir half the honey into the oats and let them cool.",
+        "Slice the strawberries.",
+        "Layer yogurt, berries and oats in a glass, repeat, and finish with the rest of the honey."
+      ]
+    },
+    {
+      "external_id": "cwm-020",
+      "name": "Berry Banana Oat Smoothie",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "banana",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "frozen mixed berries",
+          "measure_value": "1 cup"
+        },
+        {
+          "ingredient_name": "oats",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "yogurt",
+          "measure_value": "100g"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "200ml"
+        }
+      ],
+      "instructions": [
+        "Put all the ingredients in a blender.",
+        "Blend until smooth, about 1 minute.",
+        "Add a splash more milk if it is too thick, then pour into a glass."
+      ]
+    },
+    {
+      "external_id": "cwm-021",
+      "name": "Sheet-Pan Sausages and Potatoes",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "sausages",
+          "measure_value": "6"
+        },
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "500g"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "red pepper",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "paprika",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan).",
+        "Cut the potatoes into bite-sized chunks and the onion and pepper into wedges.",
+        "Toss the vegetables with the oil, paprika and a pinch of salt on a large baking tray.",
+        "Add the sausages and roast for 35-40 minutes, turning everything halfway, until the sausages are cooked through and the potatoes are golden."
+      ]
+    },
+    {
+      "external_id": "cwm-022",
+      "name": "Breakfast Egg Fried Rice",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "rice",
+          "measure_value": "2 cups cooked"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "frozen peas",
+          "measure_value": "1/2 cup"
+        },
+        {
+          "ingredient_name": "scallions",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "soy sauce",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Slice the scallions and beat the eggs.",
+        "Heat the oil in a large frying pan over high heat and add the peas for 1 minute.",
+        "Add the cold cooked rice and stir-fry for 3 minutes until hot.",
+        "Push the rice to one side, pour in the eggs and scramble them, then mix through the rice.",
+        "Stir in the soy sauce and scallions and serve."
+      ]
+    },
+    {
+      "external_id": "cwm-023",
+      "name": "Soft-Boiled Eggs with Toast Soldiers",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "bread",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "salt",
+          "measure_value": "pinch"
+        }
+      ],
+      "instructions": [
+        "Bring a small pan of water to a gentle boil.",
+        "Lower in the eggs with a spoon and cook for 6 minutes for runny yolks.",
+        "Meanwhile, toast and butter the bread and cut it into strips.",
+        "Put the eggs in egg cups, slice off the tops and sprinkle with salt.",
+        "Dip the toast soldiers into the yolks."
+      ]
+    },
+    {
+      "external_id": "cwm-024",
+      "name": "Ham and Pepper Egg Muffin Cups",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "6"
+        },
+        {
+          "ingredient_name": "ham",
+          "measure_value": "3 slices"
+        },
+        {
+          "ingredient_name": "red pepper",
+          "measure_value": "1/2"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "40g grated"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "for greasing"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 190C (170C fan) and grease 6 holes of a muffin tin.",
+        "Dice the ham and pepper and divide between the muffin holes.",
+        "Whisk the eggs with the milk and a pinch of salt and pepper.",
+        "Pour the egg over the fillings and top with cheese.",
+        "Bake for 18-20 minutes until puffed and set. Eat warm or keep in the fridge for up to 3 days."
+      ]
+    },
+    {
+      "external_id": "cwm-025",
+      "name": "Cheesy Egg Quesadilla",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "flour tortilla",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "50g grated"
+        },
+        {
+          "ingredient_name": "scallions",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Slice the scallion and whisk it into the eggs.",
+        "Scramble the eggs in the butter over low heat until just set, then tip onto a plate.",
+        "Lay one tortilla in the dry pan, scatter over half the cheese, the eggs and the rest of the cheese.",
+        "Top with the second tortilla and cook for 2 minutes on each side until crisp and melted.",
+        "Cut into wedges to serve."
+      ]
+    },
+    {
+      "external_id": "cwm-026",
+      "name": "Sausage and Onion Breakfast Roll",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "sausages",
+          "measure_value": "4"
+        },
+        {
+          "ingredient_name": "bread rolls",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "tomato ketchup",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oil in a frying pan and cook the sausages over medium heat for 12-15 minutes, turning, until cooked through.",
+        "Slice the onion and add it to the pan for the last 8 minutes, stirring, until soft and golden.",
+        "Split the rolls.",
+        "Fill each roll with two sausages and the onions, and add ketchup."
+      ]
+    },
+    {
+      "external_id": "cwm-027",
+      "name": "Smoked Salmon Scrambled Eggs",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "3"
+        },
+        {
+          "ingredient_name": "smoked salmon",
+          "measure_value": "50g"
+        },
+        {
+          "ingredient_name": "chives",
+          "measure_value": "1 tbsp chopped"
+        },
+        {
+          "ingredient_name": "bread",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Tear the smoked salmon into strips and whisk the eggs with a little black pepper.",
+        "Toast the bread.",
+        "Melt the butter in a pan over low heat, add the eggs and stir gently until softly set.",
+        "Take off the heat and fold in the salmon and chives.",
+        "Pile onto the toast and serve."
+      ]
+    },
+    {
+      "external_id": "cwm-028",
+      "name": "Cottage Cheese and Tomato Toast",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "bread",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "cottage cheese",
+          "measure_value": "100g"
+        },
+        {
+          "ingredient_name": "tomatoes",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "black pepper",
+          "measure_value": "pinch"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Toast the bread.",
+        "Spread the cottage cheese thickly over the toast.",
+        "Slice the tomato and lay it on top.",
+        "Finish with a drizzle of olive oil, salt and plenty of black pepper."
+      ]
+    },
+    {
+      "external_id": "cwm-029",
+      "name": "Blueberry Baked Oats",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "oats",
+          "measure_value": "100g"
+        },
+        {
+          "ingredient_name": "banana",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "150ml"
+        },
+        {
+          "ingredient_name": "baking powder",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "blueberries",
+          "measure_value": "1 handful"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 180C (160C fan) and grease a small baking dish.",
+        "Mash the banana in a bowl, then whisk in the egg and milk.",
+        "Stir in the oats and baking powder.",
+        "Fold in most of the blueberries, pour into the dish and scatter the rest on top.",
+        "Bake for 25 minutes until golden and set in the middle."
+      ]
+    },
+    {
+      "external_id": "cwm-030",
+      "name": "Cheesy Eggy Bread",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "bread",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "30g grated"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Whisk the eggs, milk, cheese and a pinch of salt and pepper in a shallow dish.",
+        "Soak each slice of bread in the mixture, pressing so it absorbs the egg.",
+        "Melt the butter in a frying pan over medium heat.",
+        "Fry the bread for 2-3 minutes on each side until golden, spooning any leftover cheesy egg on top before flipping."
+      ]
+    },
+    {
+      "external_id": "cwm-031",
+      "name": "Cinnamon Sugar Toast",
+      "source_category": "Breakfast",
+      "dish_role": "snack",
+      "meal_types": [
+        "breakfast",
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "bread",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tbsp softened"
+        },
+        {
+          "ingredient_name": "sugar",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "cinnamon",
+          "measure_value": "1/2 tsp"
+        }
+      ],
+      "instructions": [
+        "Mix the sugar and cinnamon in a small bowl.",
+        "Toast the bread.",
+        "Spread the butter over the hot toast right to the edges.",
+        "Sprinkle the cinnamon sugar evenly on top and cut into triangles."
+      ]
+    },
+    {
+      "external_id": "cwm-032",
+      "name": "Garlic Mushrooms on Toast",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "mushrooms",
+          "measure_value": "250g"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "bread",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "parsley",
+          "measure_value": "1 tbsp chopped"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Slice the mushrooms and finely chop the garlic.",
+        "Heat the butter and oil in a frying pan over medium-high heat.",
+        "Add the mushrooms and cook for 5-6 minutes until browned.",
+        "Stir in the garlic for 1 minute and season with salt and pepper.",
+        "Toast the bread, pile the mushrooms on top and sprinkle with parsley."
+      ]
+    },
+    {
+      "external_id": "cwm-033",
+      "name": "Sweet Potato and Egg Hash",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "sweet potatoes",
+          "measure_value": "1 large"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "paprika",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Peel the sweet potato and cut it into small cubes. Chop the onion.",
+        "Heat the oil in a frying pan and add the sweet potato with a pinch of salt.",
+        "Cover and cook over medium heat for 8 minutes, stirring now and then.",
+        "Add the onion and paprika and cook uncovered for 5 minutes until soft and caramelised.",
+        "Make two gaps, crack in the eggs, cover and cook until the whites are set."
+      ]
+    },
+    {
+      "external_id": "cwm-034",
+      "name": "Cheesy Potato Breakfast Cakes",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "400g"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "50g grated"
+        },
+        {
+          "ingredient_name": "scallions",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "plain flour",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Peel and chop the potatoes, boil for 15 minutes until tender, then drain and mash. Leftover mash works too.",
+        "Let the mash cool a little, then mix in the egg, cheese, sliced scallions, flour and a pinch of salt.",
+        "Shape into 6 small patties.",
+        "Fry in the oil over medium heat for 3-4 minutes on each side until golden and crisp."
+      ]
+    },
+    {
+      "external_id": "cwm-035",
+      "name": "Scrambled Egg Breakfast Tacos",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "corn tortillas",
+          "measure_value": "4"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "4"
+        },
+        {
+          "ingredient_name": "avocado",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "salsa",
+          "measure_value": "4 tbsp"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Slice the avocado.",
+        "Whisk the eggs with a pinch of salt and scramble them in the butter over low heat.",
+        "Warm the tortillas in a dry pan for 30 seconds on each side.",
+        "Fill each tortilla with egg, avocado slices and a spoonful of salsa."
+      ]
+    },
+    {
+      "external_id": "cwm-036",
+      "name": "Peanut Butter Banana Smoothie",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "banana",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "peanut butter",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "250ml"
+        },
+        {
+          "ingredient_name": "oats",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "honey",
+          "measure_value": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Put everything in a blender.",
+        "Blend for about 1 minute until completely smooth.",
+        "Pour into a glass and drink straight away."
+      ]
+    },
+    {
+      "external_id": "cwm-037",
+      "name": "Apple Bircher Muesli",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "oats",
+          "measure_value": "60g"
+        },
+        {
+          "ingredient_name": "apples",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "yogurt",
+          "measure_value": "100g"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "100ml"
+        },
+        {
+          "ingredient_name": "raisins",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "honey",
+          "measure_value": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Grate the apple, leaving out the core.",
+        "Mix the oats, grated apple, yogurt, milk and raisins in a bowl.",
+        "Cover and chill for at least 1 hour, or overnight.",
+        "Stir and drizzle with honey before serving."
+      ]
+    },
+    {
+      "external_id": "cwm-038",
+      "name": "Easy Banana Muffins",
+      "source_category": "Breakfast",
+      "dish_role": "snack",
+      "meal_types": [
+        "breakfast",
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "self-raising flour",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "banana",
+          "measure_value": "2 ripe"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "100ml"
+        },
+        {
+          "ingredient_name": "sugar",
+          "measure_value": "75g"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "75g melted"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 190C (170C fan) and line a muffin tin with 9 paper cases.",
+        "Mash the bananas in a large bowl.",
+        "Whisk in the egg, milk, sugar and melted butter.",
+        "Add the flour and fold in until just combined.",
+        "Divide between the cases and bake for 20-22 minutes until risen and golden."
+      ]
+    },
+    {
+      "external_id": "cwm-039",
+      "name": "Spinach and Feta Egg Wrap",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "flour tortilla",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "spinach",
+          "measure_value": "1 handful"
+        },
+        {
+          "ingredient_name": "feta",
+          "measure_value": "30g"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oil in a frying pan and wilt the spinach for 1 minute.",
+        "Whisk the eggs and pour them over the spinach.",
+        "Cook gently, stirring, until just set, then crumble in the feta.",
+        "Warm the tortilla, spoon the eggs down the middle and roll up."
+      ]
+    },
+    {
+      "external_id": "cwm-040",
+      "name": "Baked Eggs with Spinach and Cheese",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "4"
+        },
+        {
+          "ingredient_name": "spinach",
+          "measure_value": "2 handfuls"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "40g grated"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "bread",
+          "measure_value": "to serve"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan) and butter a small baking dish.",
+        "Wilt the spinach in a pan with a splash of water, squeeze out the liquid and spread it in the dish.",
+        "Make four hollows, crack an egg into each and spoon a little milk over.",
+        "Scatter with cheese and season.",
+        "Bake for 10-12 minutes until the whites are set, and serve with toast."
+      ]
+    },
+    {
+      "external_id": "cwm-041",
+      "name": "Ham and Cheese Breakfast Bake",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "bread",
+          "measure_value": "6 slices"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "4"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "300ml"
+        },
+        {
+          "ingredient_name": "ham",
+          "measure_value": "4 slices"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "80g grated"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "for greasing"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 180C (160C fan) and butter a medium baking dish.",
+        "Cut the bread and ham into squares and layer them in the dish with most of the cheese.",
+        "Whisk the eggs and milk with a pinch of salt and pepper and pour over.",
+        "Press the bread down so it soaks up the egg and top with the rest of the cheese.",
+        "Bake for 30-35 minutes until puffed and golden."
+      ]
+    },
+    {
+      "external_id": "cwm-042",
+      "name": "Bacon, Mushroom and Tomato Fry-Up",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "bacon",
+          "measure_value": "4 rashers"
+        },
+        {
+          "ingredient_name": "mushrooms",
+          "measure_value": "4"
+        },
+        {
+          "ingredient_name": "tomatoes",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "bread",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Halve the tomatoes and slice the mushrooms.",
+        "Fry the bacon in a large pan until crisp, then push it to one side.",
+        "Add the mushrooms and tomatoes, cut-side down, and cook for 5 minutes.",
+        "Add the oil and fry the eggs in the same pan.",
+        "Toast the bread and serve everything together."
+      ]
+    },
+    {
+      "external_id": "cwm-043",
+      "name": "Cinnamon Rice Breakfast Pudding",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "dessert"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "rice",
+          "measure_value": "1 cup cooked"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "250ml"
+        },
+        {
+          "ingredient_name": "raisins",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "cinnamon",
+          "measure_value": "1/2 tsp"
+        },
+        {
+          "ingredient_name": "honey",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Put the cooked rice, milk, raisins and cinnamon in a small pan.",
+        "Simmer over low heat, stirring often, for 10 minutes until thick and creamy.",
+        "Stir in the honey.",
+        "Serve warm, with an extra pinch of cinnamon on top."
+      ]
+    },
+    {
+      "external_id": "cwm-044",
+      "name": "Poached Eggs on Garlic Yogurt",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "greek yogurt",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "1 small clove"
+        },
+        {
+          "ingredient_name": "chilli flakes",
+          "measure_value": "1/2 tsp"
+        },
+        {
+          "ingredient_name": "bread",
+          "measure_value": "to serve"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Grate the garlic into the yogurt, add a pinch of salt and spread it on a plate.",
+        "Bring a pan of water to a gentle simmer, crack in the eggs and poach for 3 minutes.",
+        "Meanwhile, melt the butter and stir in the chilli flakes.",
+        "Lift the eggs onto the yogurt with a slotted spoon and drizzle the chilli butter over.",
+        "Serve with toast for scooping."
+      ]
+    },
+    {
+      "external_id": "cwm-045",
+      "name": "Leftover Veggie Frittata",
+      "source_category": "Breakfast",
+      "dish_role": "main",
+      "meal_types": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "6"
+        },
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "2 cooked"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "spinach",
+          "measure_value": "1 handful"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "50g grated"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Slice the onion and cut the cooked potatoes into cubes.",
+        "Heat the oil in an ovenproof frying pan and soften the onion for 5 minutes.",
+        "Add the potatoes and spinach and stir until the spinach wilts.",
+        "Whisk the eggs with salt and pepper, pour into the pan and cook over low heat for 8 minutes until the edges set.",
+        "Scatter the cheese on top and finish under a hot grill for 2-3 minutes until golden."
+      ]
+    },
+    {
+      "external_id": "cwm-046",
+      "name": "Tuna and Sweetcorn Mayo Sandwich",
+      "source_category": "Seafood",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "bread",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "tuna",
+          "measure_value": "1 small can"
+        },
+        {
+          "ingredient_name": "mayonnaise",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "sweetcorn",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "black pepper",
+          "measure_value": "pinch"
+        }
+      ],
+      "instructions": [
+        "Drain the tuna well and flake it into a bowl.",
+        "Mix in the mayonnaise, sweetcorn and a pinch of black pepper.",
+        "Spread the filling over one slice of bread.",
+        "Top with the second slice and cut in half."
+      ]
+    },
+    {
+      "external_id": "cwm-047",
+      "name": "Tuna Melt Toastie",
+      "source_category": "Seafood",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "bread",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "tuna",
+          "measure_value": "1 small can"
+        },
+        {
+          "ingredient_name": "mayonnaise",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "40g grated"
+        },
+        {
+          "ingredient_name": "scallions",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Drain the tuna and mix it with the mayonnaise and sliced scallion.",
+        "Butter the bread on one side each.",
+        "Put one slice butter-side down, add the tuna and cheese, and top with the other slice butter-side up.",
+        "Cook in a frying pan over medium-low heat for 3 minutes on each side until golden and melted."
+      ]
+    },
+    {
+      "external_id": "cwm-048",
+      "name": "Egg Mayo Sandwich",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "bread",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "mayonnaise",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "chives",
+          "measure_value": "1 tbsp chopped"
+        },
+        {
+          "ingredient_name": "salt",
+          "measure_value": "pinch"
+        },
+        {
+          "ingredient_name": "black pepper",
+          "measure_value": "pinch"
+        }
+      ],
+      "instructions": [
+        "Boil the eggs for 9 minutes, then cool them in cold water and peel.",
+        "Mash the eggs with a fork.",
+        "Stir in the mayonnaise, chives, salt and pepper.",
+        "Spread onto one slice of bread, top with the other and cut in half."
+      ]
+    },
+    {
+      "external_id": "cwm-049",
+      "name": "Chicken Caesar-Style Wrap",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "flour tortilla",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "chicken breast",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "lettuce",
+          "measure_value": "4 leaves"
+        },
+        {
+          "ingredient_name": "parmesan",
+          "measure_value": "20g grated"
+        },
+        {
+          "ingredient_name": "mayonnaise",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "lemon",
+          "measure_value": "1/2"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Season the chicken with salt and pepper and cook it in the oil over medium heat for 6 minutes on each side until cooked through.",
+        "Let it rest for a few minutes, then slice.",
+        "Mix the mayonnaise with half the parmesan and a squeeze of lemon juice.",
+        "Spread the sauce over the tortillas, add shredded lettuce, chicken and the rest of the parmesan.",
+        "Roll up tightly and cut in half."
+      ]
+    },
+    {
+      "external_id": "cwm-050",
+      "name": "BLT Sandwich",
+      "source_category": "Pork",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "bread",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "bacon",
+          "measure_value": "3 rashers"
+        },
+        {
+          "ingredient_name": "lettuce",
+          "measure_value": "2 leaves"
+        },
+        {
+          "ingredient_name": "tomatoes",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "mayonnaise",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Fry the bacon in a dry pan until crisp, then drain on kitchen paper.",
+        "Toast the bread and spread with mayonnaise.",
+        "Slice the tomato.",
+        "Layer the lettuce, tomato and bacon on one slice, top with the other and cut in half."
+      ]
+    },
+    {
+      "external_id": "cwm-051",
+      "name": "Ham, Cheese and Mustard Toastie",
+      "source_category": "Pork",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "bread",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "ham",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "40g sliced"
+        },
+        {
+          "ingredient_name": "mustard",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Butter the bread on one side each.",
+        "Spread mustard on the unbuttered side of one slice.",
+        "Layer the ham and cheese on top and close with the other slice, butter-side out.",
+        "Cook in a frying pan over medium-low heat for 3 minutes on each side, pressing gently, until crisp and melted."
+      ]
+    },
+    {
+      "external_id": "cwm-052",
+      "name": "Hummus and Crunchy Veg Wrap",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "flour tortilla",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "hummus",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "carrots",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "cucumber",
+          "measure_value": "1/4"
+        },
+        {
+          "ingredient_name": "spinach",
+          "measure_value": "1 handful"
+        }
+      ],
+      "instructions": [
+        "Grate the carrot and cut the cucumber into thin sticks.",
+        "Spread the hummus over the tortilla.",
+        "Lay the spinach, carrot and cucumber down the middle.",
+        "Fold in the sides, roll up tightly and cut in half."
+      ]
+    },
+    {
+      "external_id": "cwm-053",
+      "name": "Chicken and Sweetcorn Soup",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chicken breast",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "sweetcorn",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "chicken stock",
+          "measure_value": "1 litre"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "scallions",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "soy sauce",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Bring the stock to a simmer in a pan and add the whole chicken breast.",
+        "Poach for 12-15 minutes until cooked through, then lift out and shred with two forks.",
+        "Return the chicken to the pan with the drained sweetcorn and soy sauce and simmer for 3 minutes.",
+        "Beat the egg and slowly pour it into the soup while stirring, so it forms thin ribbons.",
+        "Serve topped with sliced scallions."
+      ]
+    },
+    {
+      "external_id": "cwm-054",
+      "name": "Tomato Soup with Cheese Toast",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "canned tomatoes",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "vegetable stock",
+          "measure_value": "400ml"
+        },
+        {
+          "ingredient_name": "bread",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "50g grated"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Chop the onion and garlic and soften them in the oil for 5 minutes.",
+        "Add the tomatoes and stock, season and simmer for 15 minutes.",
+        "Blend until smooth.",
+        "Meanwhile, top the bread with the cheese and grill until bubbling.",
+        "Serve the soup with the cheese toast on the side for dunking."
+      ]
+    },
+    {
+      "external_id": "cwm-055",
+      "name": "Potato and Leek Soup",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "3 medium"
+        },
+        {
+          "ingredient_name": "leek",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "vegetable stock",
+          "measure_value": "1 litre"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "100ml"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Slice the leeks and rinse away any grit. Peel and dice the potatoes.",
+        "Melt the butter in a large pan and cook the leeks gently for 8 minutes until soft.",
+        "Add the potatoes and stock and simmer for 15-20 minutes until the potatoes are tender.",
+        "Blend until smooth, stir in the milk and season with salt and pepper."
+      ]
+    },
+    {
+      "external_id": "cwm-056",
+      "name": "Pantry Vegetable and Pasta Soup",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "macaroni",
+          "measure_value": "75g"
+        },
+        {
+          "ingredient_name": "canned tomatoes",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "carrots",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "cannellini beans",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "vegetable stock",
+          "measure_value": "1 litre"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Dice the onion and carrot and soften them in the oil for 6 minutes.",
+        "Add the tomatoes and stock and bring to the boil.",
+        "Stir in the macaroni and simmer for 8 minutes.",
+        "Add the drained beans and cook for 3 more minutes until the pasta is tender.",
+        "Season with salt and pepper and serve."
+      ]
+    },
+    {
+      "external_id": "cwm-057",
+      "name": "Spiced Carrot and Lentil Soup",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "carrots",
+          "measure_value": "4"
+        },
+        {
+          "ingredient_name": "lentils",
+          "measure_value": "100g"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "cumin",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "vegetable stock",
+          "measure_value": "1 litre"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Chop the onion and grate or dice the carrots.",
+        "Soften the onion in the oil for 5 minutes, then stir in the cumin for 30 seconds.",
+        "Add the carrots, rinsed lentils and stock.",
+        "Simmer for 20-25 minutes until the lentils are soft.",
+        "Blend until smooth or leave chunky, and season to taste."
+      ]
+    },
+    {
+      "external_id": "cwm-058",
+      "name": "Broccoli Cheddar Soup",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "broccoli",
+          "measure_value": "1 head"
+        },
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "1 medium"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "vegetable stock",
+          "measure_value": "800ml"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "100g grated"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "100ml"
+        }
+      ],
+      "instructions": [
+        "Chop the onion, dice the potato and cut the broccoli into small florets.",
+        "Put them in a pan with the stock and simmer for 15 minutes until soft.",
+        "Blend until smooth.",
+        "Stir in the milk and cheese over low heat until melted; do not let it boil.",
+        "Season with salt and pepper and serve."
+      ]
+    },
+    {
+      "external_id": "cwm-059",
+      "name": "Easy Chicken Noodle Soup",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chicken breast",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "egg noodles",
+          "measure_value": "1 nest"
+        },
+        {
+          "ingredient_name": "carrots",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "celery",
+          "measure_value": "1 stick"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "chicken stock",
+          "measure_value": "1.2 litres"
+        }
+      ],
+      "instructions": [
+        "Dice the onion, carrots and celery.",
+        "Put them in a pan with the stock and the whole chicken breast and simmer for 15 minutes.",
+        "Lift out the chicken and shred it with two forks.",
+        "Add the noodles to the pan and cook for 4 minutes.",
+        "Return the chicken, season and serve."
+      ]
+    },
+    {
+      "external_id": "cwm-060",
+      "name": "Black Bean and Corn Quesadillas",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "flour tortilla",
+          "measure_value": "4"
+        },
+        {
+          "ingredient_name": "black beans",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "100g grated"
+        },
+        {
+          "ingredient_name": "sweetcorn",
+          "measure_value": "1/2 can"
+        },
+        {
+          "ingredient_name": "salsa",
+          "measure_value": "4 tbsp"
+        }
+      ],
+      "instructions": [
+        "Drain the beans and sweetcorn and roughly mash the beans with a fork.",
+        "Spread the beans over two tortillas and top with sweetcorn and cheese.",
+        "Cover with the other tortillas.",
+        "Cook each quesadilla in a dry pan for 2-3 minutes on each side until crisp and melted.",
+        "Cut into wedges and serve with salsa."
+      ]
+    },
+    {
+      "external_id": "cwm-061",
+      "name": "Smoky Chicken Quesadilla",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "flour tortilla",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "chicken breast",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "60g grated"
+        },
+        {
+          "ingredient_name": "red pepper",
+          "measure_value": "1/2"
+        },
+        {
+          "ingredient_name": "paprika",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Slice the chicken and pepper into thin strips.",
+        "Toss the chicken with the paprika and a pinch of salt and fry in the oil for 6-7 minutes with the pepper until cooked through.",
+        "Scatter half a tortilla with cheese, add the chicken and pepper, and fold over.",
+        "Cook in a dry pan for 2 minutes on each side until golden and melted."
+      ]
+    },
+    {
+      "external_id": "cwm-062",
+      "name": "Tuna Pasta Salad",
+      "source_category": "Seafood",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "penne rigate",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "tuna",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "sweetcorn",
+          "measure_value": "1/2 can"
+        },
+        {
+          "ingredient_name": "mayonnaise",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "cucumber",
+          "measure_value": "1/4"
+        }
+      ],
+      "instructions": [
+        "Cook the pasta in salted boiling water according to the packet, then drain and rinse under cold water.",
+        "Drain the tuna and sweetcorn and dice the cucumber.",
+        "Mix everything with the mayonnaise and season with salt and pepper.",
+        "Eat straight away or keep in the fridge for lunch tomorrow."
+      ]
+    },
+    {
+      "external_id": "cwm-063",
+      "name": "Smashed Chickpea Sandwich",
+      "source_category": "Vegan",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chickpeas",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "mayonnaise",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "lemon",
+          "measure_value": "1/2"
+        },
+        {
+          "ingredient_name": "celery",
+          "measure_value": "1 stick"
+        },
+        {
+          "ingredient_name": "bread",
+          "measure_value": "4 slices"
+        }
+      ],
+      "instructions": [
+        "Drain the chickpeas and mash them roughly with a fork.",
+        "Finely chop the celery.",
+        "Mix the chickpeas with the celery, mayonnaise, a squeeze of lemon and salt and pepper.",
+        "Spread between slices of bread and cut in half."
+      ]
+    },
+    {
+      "external_id": "cwm-064",
+      "name": "Jacket Potato with Beans and Cheese",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "1 large"
+        },
+        {
+          "ingredient_name": "baked beans",
+          "measure_value": "1/2 can"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "40g grated"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Prick the potato with a fork and microwave for 5 minutes, turn and microwave for another 4-5 minutes until soft. Or bake at 200C for an hour.",
+        "Heat the beans in a small pan.",
+        "Cut a cross in the potato and squeeze to open it, then add the butter.",
+        "Spoon over the beans and top with cheese."
+      ]
+    },
+    {
+      "external_id": "cwm-065",
+      "name": "Jacket Potato with Tuna Mayo",
+      "source_category": "Seafood",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "1 large"
+        },
+        {
+          "ingredient_name": "tuna",
+          "measure_value": "1 small can"
+        },
+        {
+          "ingredient_name": "mayonnaise",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "sweetcorn",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Prick the potato and microwave for 5 minutes, turn and cook for another 4-5 minutes until soft. Or bake at 200C for an hour.",
+        "Drain the tuna and mix it with the mayonnaise and sweetcorn.",
+        "Split the potato open and add the butter.",
+        "Pile the tuna mayo on top and season with black pepper."
+      ]
+    },
+    {
+      "external_id": "cwm-066",
+      "name": "Honey Soy Chicken Rice Bowl",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chicken thighs",
+          "measure_value": "4 boneless"
+        },
+        {
+          "ingredient_name": "rice",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "soy sauce",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "honey",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "broccoli",
+          "measure_value": "1 small head"
+        }
+      ],
+      "instructions": [
+        "Cook the rice according to the packet.",
+        "Cut the chicken into bite-sized pieces and fry in a little oil over medium-high heat for 6-8 minutes until cooked.",
+        "Mix the soy sauce, honey and grated garlic, pour into the pan and bubble for 2 minutes until sticky.",
+        "Steam or boil the broccoli florets for 4 minutes.",
+        "Serve the chicken and broccoli over the rice."
+      ]
+    },
+    {
+      "external_id": "cwm-067",
+      "name": "Bean and Cheese Burrito Bowl",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "rice",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "black beans",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "sweetcorn",
+          "measure_value": "1/2 can"
+        },
+        {
+          "ingredient_name": "salsa",
+          "measure_value": "4 tbsp"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "50g grated"
+        },
+        {
+          "ingredient_name": "avocado",
+          "measure_value": "1"
+        }
+      ],
+      "instructions": [
+        "Cook the rice according to the packet.",
+        "Warm the drained beans and sweetcorn in a pan with a pinch of salt.",
+        "Slice the avocado.",
+        "Divide the rice between bowls and top with beans, corn, avocado, salsa and cheese."
+      ]
+    },
+    {
+      "external_id": "cwm-068",
+      "name": "Chickpea Couscous Salad",
+      "source_category": "Vegan",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "couscous",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "chickpeas",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "cucumber",
+          "measure_value": "1/2"
+        },
+        {
+          "ingredient_name": "tomatoes",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "lemon",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "parsley",
+          "measure_value": "1 handful"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Put the couscous in a bowl, pour over 200ml boiling water, cover and leave for 5 minutes.",
+        "Fluff with a fork and let it cool slightly.",
+        "Dice the cucumber and tomatoes, drain the chickpeas and chop the parsley.",
+        "Mix everything into the couscous with the lemon juice, olive oil, salt and pepper."
+      ]
+    },
+    {
+      "external_id": "cwm-069",
+      "name": "Feta and Cucumber Pitta",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "pita bread",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "feta",
+          "measure_value": "80g"
+        },
+        {
+          "ingredient_name": "cucumber",
+          "measure_value": "1/2"
+        },
+        {
+          "ingredient_name": "tomatoes",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "red onions",
+          "measure_value": "1/4"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Dice the cucumber and tomato and thinly slice the red onion.",
+        "Crumble the feta and mix it with the vegetables, olive oil and a pinch of pepper.",
+        "Warm the pittas and split them open.",
+        "Stuff with the feta salad and serve."
+      ]
+    },
+    {
+      "external_id": "cwm-070",
+      "name": "Tomato Mozzarella Sandwich",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "bread",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "mozzarella",
+          "measure_value": "1/2 ball"
+        },
+        {
+          "ingredient_name": "tomatoes",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "basil",
+          "measure_value": "4 leaves"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Slice the mozzarella and tomato.",
+        "Drizzle one slice of bread with olive oil.",
+        "Layer the tomato, mozzarella and basil and season with salt and pepper.",
+        "Top with the other slice of bread and cut in half."
+      ]
+    },
+    {
+      "external_id": "cwm-071",
+      "name": "Ham and Mozzarella Pizza Toast",
+      "source_category": "Pork",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "bread",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "passata",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "mozzarella",
+          "measure_value": "1/2 ball"
+        },
+        {
+          "ingredient_name": "ham",
+          "measure_value": "1 slice"
+        },
+        {
+          "ingredient_name": "dried oregano",
+          "measure_value": "pinch"
+        }
+      ],
+      "instructions": [
+        "Heat the grill to high and lightly toast the bread on both sides.",
+        "Spread the passata over the toast and sprinkle with oregano.",
+        "Top with torn ham and sliced mozzarella.",
+        "Grill for 3-4 minutes until the cheese is bubbling."
+      ]
+    },
+    {
+      "external_id": "cwm-072",
+      "name": "Mushroom Pitta Pizzas",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "pita bread",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "passata",
+          "measure_value": "4 tbsp"
+        },
+        {
+          "ingredient_name": "mozzarella",
+          "measure_value": "1 ball"
+        },
+        {
+          "ingredient_name": "mushrooms",
+          "measure_value": "4"
+        },
+        {
+          "ingredient_name": "dried oregano",
+          "measure_value": "pinch"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan).",
+        "Spread the passata over the pittas and sprinkle with oregano.",
+        "Top with sliced mushrooms and torn mozzarella.",
+        "Bake on a tray for 10 minutes until the cheese has melted and the edges are crisp."
+      ]
+    },
+    {
+      "external_id": "cwm-073",
+      "name": "Soy Egg Noodle Bowl",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "egg noodles",
+          "measure_value": "1 nest"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "soy sauce",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "spinach",
+          "measure_value": "1 handful"
+        },
+        {
+          "ingredient_name": "scallions",
+          "measure_value": "1"
+        }
+      ],
+      "instructions": [
+        "Boil the egg for 7 minutes, then cool in cold water and peel.",
+        "Cook the noodles in boiling water for 4 minutes, adding the spinach for the last minute.",
+        "Drain, keeping a few spoonfuls of the cooking water, and toss with the soy sauce and water.",
+        "Top with the halved egg and sliced scallion."
+      ]
+    },
+    {
+      "external_id": "cwm-074",
+      "name": "Cold Peanut Noodles",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "spaghetti",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "peanut butter",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "soy sauce",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "honey",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "1 clove"
+        },
+        {
+          "ingredient_name": "scallions",
+          "measure_value": "2"
+        }
+      ],
+      "instructions": [
+        "Cook the spaghetti according to the packet, then drain and rinse under cold water.",
+        "Whisk the peanut butter, soy sauce, honey, grated garlic and 2-3 tablespoons of warm water until smooth.",
+        "Toss the noodles in the sauce.",
+        "Top with sliced scallions and serve cold or at room temperature."
+      ]
+    },
+    {
+      "external_id": "cwm-075",
+      "name": "Creamy Chicken Salad Sandwich",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chicken breast",
+          "measure_value": "1 cooked"
+        },
+        {
+          "ingredient_name": "mayonnaise",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "celery",
+          "measure_value": "1 stick"
+        },
+        {
+          "ingredient_name": "lemon",
+          "measure_value": "1/2"
+        },
+        {
+          "ingredient_name": "bread",
+          "measure_value": "4 slices"
+        }
+      ],
+      "instructions": [
+        "Shred or chop the cooked chicken and finely dice the celery.",
+        "Mix with the mayonnaise, a squeeze of lemon and salt and pepper.",
+        "Spread the filling between slices of bread.",
+        "Cut in half and serve."
+      ]
+    },
+    {
+      "external_id": "cwm-076",
+      "name": "Lentil and Feta Salad",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "lentils",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "feta",
+          "measure_value": "80g"
+        },
+        {
+          "ingredient_name": "tomatoes",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "red onions",
+          "measure_value": "1/2"
+        },
+        {
+          "ingredient_name": "lemon",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "parsley",
+          "measure_value": "1 handful"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Rinse the lentils and simmer in water for 20-25 minutes until tender, then drain and cool. Canned lentils work too.",
+        "Dice the tomatoes, finely slice the onion and chop the parsley.",
+        "Mix the lentils with the vegetables, lemon juice, olive oil, salt and pepper.",
+        "Crumble the feta over the top."
+      ]
+    },
+    {
+      "external_id": "cwm-077",
+      "name": "Pantry Bean Salad",
+      "source_category": "Vegan",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "kidney beans",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "chickpeas",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "sweetcorn",
+          "measure_value": "1/2 can"
+        },
+        {
+          "ingredient_name": "red onions",
+          "measure_value": "1/2"
+        },
+        {
+          "ingredient_name": "red pepper",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "lemon",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Drain and rinse the beans, chickpeas and sweetcorn.",
+        "Dice the pepper and finely chop the red onion.",
+        "Whisk the lemon juice and olive oil with salt and pepper.",
+        "Toss everything together and leave for 10 minutes before eating so the flavours mix."
+      ]
+    },
+    {
+      "external_id": "cwm-078",
+      "name": "Stovetop Mac and Cheese",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "macaroni",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "400ml"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "120g grated"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "plain flour",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Cook the macaroni in salted boiling water until just tender, then drain.",
+        "In the same pan, melt the butter, stir in the flour and cook for 1 minute.",
+        "Gradually whisk in the milk and simmer, stirring, until thickened.",
+        "Take off the heat, stir in the cheese until melted and season.",
+        "Add the macaroni back and stir to coat."
+      ]
+    },
+    {
+      "external_id": "cwm-079",
+      "name": "Garlic Yogurt Chicken Pitta",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "pita bread",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "chicken breast",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "greek yogurt",
+          "measure_value": "4 tbsp"
+        },
+        {
+          "ingredient_name": "cucumber",
+          "measure_value": "1/4"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "1 clove"
+        },
+        {
+          "ingredient_name": "paprika",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Slice the chicken into strips, toss with the paprika, oil and a pinch of salt.",
+        "Fry over medium-high heat for 6-7 minutes until cooked through.",
+        "Grate the cucumber and garlic into the yogurt and season.",
+        "Warm the pittas, split them and fill with chicken and garlic yogurt."
+      ]
+    },
+    {
+      "external_id": "cwm-080",
+      "name": "Tuna and Potato Cakes",
+      "source_category": "Seafood",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "tuna",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "400g"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "scallions",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "breadcrumbs",
+          "measure_value": "50g"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "3 tbsp"
+        }
+      ],
+      "instructions": [
+        "Peel and boil the potatoes for 15 minutes until tender, then drain and mash.",
+        "Mix in the drained tuna, sliced scallions and salt and pepper, then shape into 6 cakes.",
+        "Beat the egg in one dish and put the breadcrumbs in another.",
+        "Dip each cake in egg, then breadcrumbs.",
+        "Fry in the oil over medium heat for 3-4 minutes on each side until golden."
+      ]
+    },
+    {
+      "external_id": "cwm-081",
+      "name": "Sardines on Toast with Tomato",
+      "source_category": "Seafood",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "sardines",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "bread",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "tomatoes",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "lemon",
+          "measure_value": "1/2"
+        }
+      ],
+      "instructions": [
+        "Toast the bread.",
+        "Slice the tomato and lay it on the toast.",
+        "Drain the sardines, place them on top and mash lightly with a fork.",
+        "Squeeze over some lemon juice and season with black pepper."
+      ]
+    },
+    {
+      "external_id": "cwm-082",
+      "name": "Easy Chicken Noodle Stir-Fry",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "egg noodles",
+          "measure_value": "2 nests"
+        },
+        {
+          "ingredient_name": "chicken breast",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "soy sauce",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "carrots",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "cabbage",
+          "measure_value": "1/4"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Cook the noodles according to the packet, then drain.",
+        "Slice the chicken, cut the carrot into thin sticks and shred the cabbage.",
+        "Stir-fry the chicken in the oil over high heat for 5 minutes.",
+        "Add the vegetables and garlic and stir-fry for 3 minutes.",
+        "Add the noodles and soy sauce and toss for 1-2 minutes until hot."
+      ]
+    },
+    {
+      "external_id": "cwm-083",
+      "name": "Avocado Chickpea Smash Toast",
+      "source_category": "Vegan",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "breakfast"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "bread",
+          "measure_value": "2 slices"
+        },
+        {
+          "ingredient_name": "avocado",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "chickpeas",
+          "measure_value": "1/2 can"
+        },
+        {
+          "ingredient_name": "lemon",
+          "measure_value": "1/2"
+        },
+        {
+          "ingredient_name": "chilli flakes",
+          "measure_value": "pinch"
+        }
+      ],
+      "instructions": [
+        "Drain the chickpeas and mash them with the avocado in a bowl.",
+        "Add a squeeze of lemon and a pinch of salt.",
+        "Toast the bread.",
+        "Pile the smash on the toast and sprinkle with chilli flakes."
+      ]
+    },
+    {
+      "external_id": "cwm-084",
+      "name": "Creamy Mushroom Soup",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "mushrooms",
+          "measure_value": "400g"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "vegetable stock",
+          "measure_value": "700ml"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "150ml"
+        },
+        {
+          "ingredient_name": "bread",
+          "measure_value": "to serve"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Slice the mushrooms and chop the onion and garlic.",
+        "Melt the butter and cook the onion for 5 minutes, then add the mushrooms and garlic for 6 minutes.",
+        "Pour in the stock and simmer for 10 minutes.",
+        "Blend until smooth, stir in the milk and season.",
+        "Serve with crusty bread."
+      ]
+    },
+    {
+      "external_id": "cwm-085",
+      "name": "Quick Pea and Ham Soup",
+      "source_category": "Pork",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "frozen peas",
+          "measure_value": "500g"
+        },
+        {
+          "ingredient_name": "ham",
+          "measure_value": "100g"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "1 medium"
+        },
+        {
+          "ingredient_name": "chicken stock",
+          "measure_value": "800ml"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Chop the onion and dice the potato.",
+        "Soften the onion in the butter for 5 minutes, then add the potato and stock and simmer for 10 minutes.",
+        "Add the peas and cook for 3 minutes.",
+        "Blend until smooth.",
+        "Stir in the chopped ham, heat through and season with pepper."
+      ]
+    },
+    {
+      "external_id": "cwm-086",
+      "name": "Sweetcorn Fritters",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "sweetcorn",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "self-raising flour",
+          "measure_value": "75g"
+        },
+        {
+          "ingredient_name": "scallions",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Drain the sweetcorn and slice the scallions.",
+        "Whisk the egg and milk, then stir in the flour to make a thick batter.",
+        "Fold in the corn, scallions and a pinch of salt.",
+        "Fry spoonfuls in the oil over medium heat for 2-3 minutes on each side until golden."
+      ]
+    },
+    {
+      "external_id": "cwm-087",
+      "name": "Zucchini and Feta Fritters",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "zucchini",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "feta",
+          "measure_value": "80g"
+        },
+        {
+          "ingredient_name": "scallions",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "plain flour",
+          "measure_value": "4 tbsp"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Grate the zucchini, sprinkle with a pinch of salt and leave for 10 minutes.",
+        "Squeeze out as much liquid as you can with your hands or a clean towel.",
+        "Mix with the egg, crumbled feta, sliced scallions and flour.",
+        "Fry spoonfuls in the oil over medium heat for 3 minutes on each side until golden."
+      ]
+    },
+    {
+      "external_id": "cwm-088",
+      "name": "Warm Potato and Bacon Salad",
+      "source_category": "Pork",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "500g"
+        },
+        {
+          "ingredient_name": "bacon",
+          "measure_value": "4 rashers"
+        },
+        {
+          "ingredient_name": "scallions",
+          "measure_value": "3"
+        },
+        {
+          "ingredient_name": "wholegrain mustard",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "white wine vinegar",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Cut the potatoes into chunks and boil for 12-15 minutes until tender, then drain.",
+        "Fry the bacon until crisp and chop it.",
+        "Whisk the mustard, vinegar and olive oil with salt and pepper.",
+        "Toss the warm potatoes with the dressing, bacon and sliced scallions."
+      ]
+    },
+    {
+      "external_id": "cwm-089",
+      "name": "Cucumber and Cream Cheese Sandwiches",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "bread",
+          "measure_value": "4 slices"
+        },
+        {
+          "ingredient_name": "cream cheese",
+          "measure_value": "4 tbsp"
+        },
+        {
+          "ingredient_name": "cucumber",
+          "measure_value": "1/2"
+        },
+        {
+          "ingredient_name": "chives",
+          "measure_value": "1 tbsp chopped"
+        }
+      ],
+      "instructions": [
+        "Mix the cream cheese with the chives and a pinch of pepper.",
+        "Thinly slice the cucumber.",
+        "Spread the cream cheese over all the bread and layer cucumber on half the slices.",
+        "Close the sandwiches, cut off the crusts if you like, and cut into fingers."
+      ]
+    },
+    {
+      "external_id": "cwm-090",
+      "name": "Chicken and Avocado Wrap",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "flour tortilla",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "chicken breast",
+          "measure_value": "1 cooked"
+        },
+        {
+          "ingredient_name": "avocado",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "lettuce",
+          "measure_value": "2 leaves"
+        },
+        {
+          "ingredient_name": "sour cream",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Slice the cooked chicken and the avocado.",
+        "Spread the sour cream over the tortillas.",
+        "Add shredded lettuce, chicken and avocado and season with salt and pepper.",
+        "Roll up tightly and cut in half."
+      ]
+    },
+    {
+      "external_id": "cwm-091",
+      "name": "Chicken Tortilla Soup",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chicken breast",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "canned tomatoes",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "black beans",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "sweetcorn",
+          "measure_value": "1/2 can"
+        },
+        {
+          "ingredient_name": "chicken stock",
+          "measure_value": "800ml"
+        },
+        {
+          "ingredient_name": "corn tortillas",
+          "measure_value": "2"
+        }
+      ],
+      "instructions": [
+        "Put the chicken, tomatoes and stock in a pan and simmer for 15 minutes.",
+        "Lift out the chicken and shred it with two forks.",
+        "Return it to the pan with the drained beans and sweetcorn and simmer for 5 minutes.",
+        "Cut the tortillas into strips and toast in a dry pan until crisp.",
+        "Serve the soup topped with the crispy tortilla strips."
+      ]
+    },
+    {
+      "external_id": "cwm-092",
+      "name": "Tuna and White Bean Salad",
+      "source_category": "Seafood",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "tuna",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "cannellini beans",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "red onions",
+          "measure_value": "1/2"
+        },
+        {
+          "ingredient_name": "parsley",
+          "measure_value": "1 handful"
+        },
+        {
+          "ingredient_name": "lemon",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Drain the tuna and beans and finely slice the onion.",
+        "Chop the parsley.",
+        "Whisk the lemon juice and olive oil with salt and pepper.",
+        "Toss everything together gently and serve."
+      ]
+    },
+    {
+      "external_id": "cwm-093",
+      "name": "Curried Sweet Potato Soup",
+      "source_category": "Vegan",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "sweet potatoes",
+          "measure_value": "2 large"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "curry powder",
+          "measure_value": "2 tsp"
+        },
+        {
+          "ingredient_name": "coconut milk",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "vegetable stock",
+          "measure_value": "600ml"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Peel and dice the sweet potatoes and chop the onion.",
+        "Soften the onion in the oil for 5 minutes, then stir in the curry powder for 30 seconds.",
+        "Add the sweet potato and stock and simmer for 15-20 minutes until soft.",
+        "Stir in the coconut milk and blend until smooth. Season to taste."
+      ]
+    },
+    {
+      "external_id": "cwm-094",
+      "name": "Chicken Club Sandwich",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "bread",
+          "measure_value": "3 slices"
+        },
+        {
+          "ingredient_name": "chicken breast",
+          "measure_value": "1 cooked"
+        },
+        {
+          "ingredient_name": "bacon",
+          "measure_value": "2 rashers"
+        },
+        {
+          "ingredient_name": "lettuce",
+          "measure_value": "2 leaves"
+        },
+        {
+          "ingredient_name": "tomatoes",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "mayonnaise",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Fry the bacon until crisp and slice the cooked chicken and tomato.",
+        "Toast the bread and spread with mayonnaise.",
+        "Layer chicken and lettuce on the first slice, add the second slice, then bacon and tomato.",
+        "Top with the third slice, hold together with cocktail sticks and cut into triangles."
+      ]
+    },
+    {
+      "external_id": "cwm-095",
+      "name": "Spicy Tuna Rice Bowl",
+      "source_category": "Seafood",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "rice",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "tuna",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "mayonnaise",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "sriracha",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "cucumber",
+          "measure_value": "1/2"
+        },
+        {
+          "ingredient_name": "soy sauce",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Cook the rice according to the packet.",
+        "Mix the drained tuna with the mayonnaise and sriracha.",
+        "Slice the cucumber.",
+        "Spoon the rice into bowls, drizzle with soy sauce and top with spicy tuna and cucumber."
+      ]
+    },
+    {
+      "external_id": "cwm-096",
+      "name": "Loaded Sweet Potato with Black Beans",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "sweet potatoes",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "black beans",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "sour cream",
+          "measure_value": "4 tbsp"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "50g grated"
+        },
+        {
+          "ingredient_name": "scallions",
+          "measure_value": "2"
+        }
+      ],
+      "instructions": [
+        "Prick the sweet potatoes and microwave for 8-10 minutes, turning halfway, until soft. Or bake at 200C for 45 minutes.",
+        "Warm the drained beans in a pan with a pinch of salt.",
+        "Split the potatoes open and fill with beans and cheese.",
+        "Top with sour cream and sliced scallions."
+      ]
+    },
+    {
+      "external_id": "cwm-097",
+      "name": "Ham and Cheese Pasta Salad",
+      "source_category": "Pork",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "bowtie pasta",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "ham",
+          "measure_value": "3 slices"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "60g"
+        },
+        {
+          "ingredient_name": "frozen peas",
+          "measure_value": "1/2 cup"
+        },
+        {
+          "ingredient_name": "mayonnaise",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Cook the pasta according to the packet, adding the peas for the last 2 minutes.",
+        "Drain and rinse under cold water.",
+        "Dice the ham and cheese.",
+        "Stir everything together with the mayonnaise and season."
+      ]
+    },
+    {
+      "external_id": "cwm-098",
+      "name": "Chickpea and Spinach Soup",
+      "source_category": "Vegan",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chickpeas",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "spinach",
+          "measure_value": "2 handfuls"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "canned tomatoes",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "vegetable stock",
+          "measure_value": "600ml"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Chop the onion and garlic and soften them in the oil for 5 minutes.",
+        "Add the tomatoes, stock and drained chickpeas and simmer for 15 minutes.",
+        "Mash some of the chickpeas against the side of the pan to thicken the soup.",
+        "Stir in the spinach until wilted and season to taste."
+      ]
+    },
+    {
+      "external_id": "cwm-099",
+      "name": "Egg and Bacon Lunch Wrap",
+      "source_category": "Pork",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "breakfast"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "flour tortilla",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "bacon",
+          "measure_value": "2 rashers"
+        },
+        {
+          "ingredient_name": "lettuce",
+          "measure_value": "1 leaf"
+        },
+        {
+          "ingredient_name": "tomato ketchup",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Fry the bacon until crisp, then chop it.",
+        "Whisk the eggs and scramble them in the bacon pan over low heat.",
+        "Warm the tortilla, spread with ketchup and add the lettuce.",
+        "Top with the eggs and bacon, roll up and cut in half."
+      ]
+    },
+    {
+      "external_id": "cwm-100",
+      "name": "Lemon Chicken and Rice Soup",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chicken thighs",
+          "measure_value": "2 boneless"
+        },
+        {
+          "ingredient_name": "rice",
+          "measure_value": "75g"
+        },
+        {
+          "ingredient_name": "carrots",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "chicken stock",
+          "measure_value": "1.2 litres"
+        },
+        {
+          "ingredient_name": "lemon",
+          "measure_value": "1"
+        }
+      ],
+      "instructions": [
+        "Dice the onion and carrot and put them in a pan with the stock and chicken.",
+        "Simmer for 15 minutes, then lift out the chicken and shred it.",
+        "Add the rice to the pan and simmer for 12-15 minutes until tender.",
+        "Return the chicken, squeeze in the lemon juice and season well."
+      ]
+    }
+  ]
+}

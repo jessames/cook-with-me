@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="700" viewBox="0 0 700 700" role="img" aria-label="Recipe">
+  <rect width="700" height="700" fill="#e5efad"/>
+  <circle cx="350" cy="370" r="190" fill="#ffffff"/>
+  <circle cx="350" cy="370" r="140" fill="none" stroke="#d0dba0" stroke-width="10"/>
+  <g fill="none" stroke="#788A25" stroke-width="16" stroke-linecap="round">
+    <path d="M110 230 v110 M85 230 v70 q0 40 25 40 q25 0 25 -40 v-70"/>
+    <path d="M110 340 v230"/>
+    <path d="M590 230 q-40 30 -40 120 h40 M590 230 v340"/>
+  </g>
+  <g fill="none" stroke="#788A25" stroke-width="10" stroke-linecap="round" opacity="0.7">
+    <path d="M300 160 q-15 -30 0 -60 q15 -30 0 -60"/>
+    <path d="M350 160 q-15 -30 0 -60 q15 -30 0 -60"/>
+    <path d="M400 160 q-15 -30 0 -60 q15 -30 0 -60"/>
+  </g>
+</svg>
