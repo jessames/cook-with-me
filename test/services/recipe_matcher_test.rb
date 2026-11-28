@@ -127,6 +127,19 @@ class RecipeMatcherTest < ActiveSupport::TestCase
     assert_equal %w[Stew Salad], names(selected, meal_type: "any")
   end
 
+  test "desserts never count as filling for meal-sized requests" do
+    eggs = ing("eggs", role: "protein")
+    flour = ing("self-raising flour", role: "starch")
+    peanut = ing("peanut butter", role: "seasoning")
+    spinach = ing("spinach", role: "produce")
+    recipe("Cookies", eggs, flour, peanut).update!(dish_role: "dessert")
+    recipe("Spinach eggs", eggs, spinach, ing("milk", role: "dairy")).update!(dish_role: "main")
+
+    selected = [eggs, flour, peanut]
+    refute result_for(selected, "Cookies")[:filling]
+    assert_equal ["Spinach eggs", "Cookies"], names(selected)
+  end
+
   test "filling flag reported" do
     selected = salad_and_stew
     assert result_for(selected, "Stew")[:filling]

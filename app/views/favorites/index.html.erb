@@ -15,13 +15,9 @@
 
             <div class="card h-100">
 
-              <% if favorite.recipe.image_url.present? %>
-
-                <%= image_tag favorite.recipe.image_url,
-                    class: "card-img-top",
-                    alt: favorite.recipe.name %>
-
-              <% end %>
+              <%= image_tag recipe_image_source(favorite.recipe),
+                  class: "card-img-top",
+                  alt: favorite.recipe.name %>
 
               <div class="card-body">
 

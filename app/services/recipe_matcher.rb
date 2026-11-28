@@ -8,6 +8,7 @@ class RecipeMatcher
   RESULT_LIMIT = 3
   MEAL_SIZED_TYPES = %w[breakfast lunch dinner any].freeze
   FILLING_ROLES = %w[protein starch].freeze
+  NON_MEAL_DISH_ROLES = %w[dessert condiment].freeze
 
   def initialize(ingredient_ids, meal_type: nil)
     @ingredient_ids = ingredient_ids.map(&:to_i).uniq
@@ -52,9 +53,14 @@ class RecipeMatcher
   def evaluate(recipe, selected)
     required = recipe.ingredients.uniq(&:id)
     exact, related, missing = match_ingredients(required, selected.dup)
-    build_result(recipe, exact, related, missing).merge(
-      filling: required.any? { |ingredient| FILLING_ROLES.include?(ingredient.role) }
-    )
+    build_result(recipe, exact, related, missing).merge(filling: filling?(recipe, required))
+  end
+
+  # Desserts (e.g. cookies with eggs and flour) never count as filling meals.
+  def filling?(recipe, ingredients)
+    return false if NON_MEAL_DISH_ROLES.include?(recipe.dish_role)
+
+    ingredients.any? { |ingredient| FILLING_ROLES.include?(ingredient.role) }
   end
 
   # Each selected ingredient can satisfy only one recipe ingredient:
