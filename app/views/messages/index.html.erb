@@ -4,7 +4,8 @@
        data-action="turbo:submit-start->chat#sending
                     turbo:before-fetch-response->chat#responded
                     turbo:submit-end->chat#finished
-                    shown.bs.modal@document->chat#scrollToBottom">
+                    shown.bs.modal@document->chat#scrollToBottom
+                    turbo:before-cache@document->chat#reset">
 
     <!-- MESSAGE HISTORY -->
     <div id="messages" class="flex-grow-1 overflow-auto p-3" data-chat-target="messages">

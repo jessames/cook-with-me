@@ -107,8 +107,7 @@ class CookChatTest < ApplicationSystemTestCase
     JS
 
     page.execute_script("document.querySelector('#messages').scrollTop = 0")
-    find("#cookChatModal .btn-close").click
-    assert_no_selector "#cookChatModal.show"
+    close_chat
     click_button "Ask Cooking Cat"
     assert_eventually { distance_from_bottom < 2 }
   end
@@ -137,6 +136,39 @@ class CookChatTest < ApplicationSystemTestCase
       end
       assert_selector ".chat-send-button", visible: true
     end
+  end
+
+  test "going back after leaving mid-send does not leave the chat stuck" do
+    @cook_session.recipe.instructions.create!(instruction_number: 2, instruction_content: "Pour the batter.")
+    gate = Queue.new
+    with_fake_llm(gate: gate) do
+      open_chat
+      send_message "hi"
+      assert_selector "[data-chat-pending]", count: 2
+
+      close_chat
+      click_link "Next Step →"
+      assert_text "Pour the batter."
+      go_back
+      assert_text "Melt the butter."
+      click_button "Ask Cooking Cat"
+
+      assert_selector "#cookChatModal.show .chat-send-button:not(:disabled)"
+      assert_field "message_content", readonly: false
+      assert_no_selector "[data-chat-pending]"
+    end
+  end
+
+  test "sending while signed out keeps the chat and shows the note" do
+    open_chat
+    assert_field "message_content"
+    page.driver.browser.manage.delete_all_cookies
+    send_message "help"
+
+    assert_text "Couldn't send your message. Please try again."
+    assert_field "message_content", with: "help", readonly: false
+    assert_no_selector "[data-chat-pending]"
+    assert_no_text "Content missing"
   end
 
   private
@@ -168,6 +200,14 @@ class CookChatTest < ApplicationSystemTestCase
   def open_chat
     visit cook_session_instruction_path(@cook_session, @instruction)
     click_button "Ask Cooking Cat"
+  end
+
+  # Bootstrap ignores a close click while the modal is still fading in, so retry
+  def close_chat
+    assert_eventually do
+      find("#cookChatModal .btn-close").click if page.has_css?("#cookChatModal.show", wait: 0)
+      page.has_no_css?("#cookChatModal.show", wait: 0.5)
+    end
   end
 
   def send_message(text)

@@ -31,22 +31,41 @@ export default class extends Controller {
     this.scrollToBottom()
   }
 
-  // Stops Turbo from replacing the chat with the server's error page
+  // Stops Turbo from replacing the chat with an error page or the sign-in page
   responded(event) {
     const fromForm = event.target instanceof HTMLFormElement
-    if (fromForm && !event.detail.fetchResponse.succeeded) event.preventDefault()
+    if (fromForm && this.rejected(event.detail.fetchResponse)) event.preventDefault()
   }
 
   finished(event) {
+    const { success, fetchResponse } = event.detail
     this.inputFor(event.target).readOnly = false
-    if (!event.detail.success) this.failed()
+    if (!success || (fetchResponse && this.rejected(fetchResponse))) this.failed()
+  }
+
+  // Turbo caches the page when navigating away. Undo the sending state so that
+  // going back doesn't show a chat that is stuck waiting.
+  reset() {
+    this.clearPending()
+    this.errorTarget.classList.add("d-none")
+    this.element.querySelectorAll("form [name='message[content]']").forEach((input) => input.readOnly = false)
+    this.element.querySelectorAll("form [type='submit']").forEach((button) => button.disabled = false)
+  }
+
+  // A redirect means the message wasn't accepted, e.g. the user was signed out
+  rejected(response) {
+    return !response.succeeded || response.redirected
   }
 
   failed() {
+    this.clearPending()
+    this.errorTarget.classList.remove("d-none")
+  }
+
+  clearPending() {
     this.removePending()
     const hasMessages = this.messagesTarget.querySelector("[data-message-role]")
     if (this.hasEmptyStateTarget && !hasMessages) this.emptyStateTarget.classList.remove("d-none")
-    this.errorTarget.classList.remove("d-none")
   }
 
   // Also runs when the modal opens, since a hidden chat has no height to scroll
