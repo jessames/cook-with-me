@@ -1,9 +1,10 @@
 <%= turbo_frame_tag "cook_chat_frame" do %>
-  <div class="d-flex flex-column h-100" style="min-height: 70vh;"
+  <div class="chat-panel d-flex flex-column h-100"
        data-controller="chat"
        data-action="turbo:submit-start->chat#sending
                     turbo:before-fetch-response->chat#responded
-                    turbo:submit-end->chat#finished">
+                    turbo:submit-end->chat#finished
+                    shown.bs.modal@document->chat#scrollToBottom">
 
     <!-- MESSAGE HISTORY -->
     <div id="messages" class="flex-grow-1 overflow-auto p-3" data-chat-target="messages">

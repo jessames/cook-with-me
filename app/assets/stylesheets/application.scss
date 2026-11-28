@@ -1029,6 +1029,17 @@ h2 {
   padding: 15px 24px;
 }
 
+// The chat fills the modal and only the message list scrolls,
+// which keeps the input in view
+.modal-body > turbo-frame#cook_chat_frame {
+  display: block;
+  height: 100%;
+}
+
+#messages {
+  min-height: 0;
+}
+
 .chat-user-message {
   background-color: #002d1c;
   color: #ffffff;

@@ -97,7 +97,73 @@ class CookChatTest < ApplicationSystemTestCase
     assert_field "message_content", with: "help"
   end
 
+  test "opens at the newest message, including after reopening" do
+    seed_history
+    open_chat
+    assert_text "message 11"
+    assert_eventually { distance_from_bottom < 2 }
+    assert page.evaluate_script(<<~JS)
+      document.querySelector('#messages').scrollHeight > document.querySelector('#messages').clientHeight
+    JS
+
+    page.execute_script("document.querySelector('#messages').scrollTop = 0")
+    find("#cookChatModal .btn-close").click
+    assert_no_selector "#cookChatModal.show"
+    click_button "Ask Cooking Cat"
+    assert_eventually { distance_from_bottom < 2 }
+  end
+
+  test "scrolls to the bottom on send, then to the start of a long reply" do
+    seed_history
+    gate = Queue.new
+    reply = (1..60).map { |i| "- step #{i}" }.join("\n")
+    with_fake_llm(reply: reply, gate: gate) do
+      open_chat
+      assert_text "message 11"
+      page.execute_script("document.querySelector('#messages').scrollTop = 0")
+      send_message "all the steps?"
+
+      assert_selector "[data-chat-pending]", count: 2
+      assert_eventually { distance_from_bottom < 2 }
+      gate.push(true)
+
+      assert_text "step 60"
+      assert_eventually do
+        page.evaluate_script(<<~JS).abs < 30
+          (() => { const list = document.querySelector('#messages')
+            const all = list.querySelectorAll("[data-message-role='assistant']")
+            return all[all.length - 1].getBoundingClientRect().top - list.getBoundingClientRect().top })()
+        JS
+      end
+      assert_selector ".chat-send-button", visible: true
+    end
+  end
+
   private
+
+  def seed_history(count = 12)
+    count.times do |i|
+      Message.create!(cook_session: @cook_session, instruction: @instruction,
+                      role: i.even? ? "user" : "assistant", content: "message #{i}\n\nmore text")
+    end
+  end
+
+  def distance_from_bottom
+    page.evaluate_script(<<~JS)
+      (() => { const list = document.querySelector('#messages')
+        return list.scrollHeight - list.scrollTop - list.clientHeight })()
+    JS
+  end
+
+  def assert_eventually
+    deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + Capybara.default_max_wait_time
+    until (result = yield)
+      break if Process.clock_gettime(Process::CLOCK_MONOTONIC) > deadline
+
+      sleep 0.05
+    end
+    assert result, "condition was never met"
+  end
 
   def open_chat
     visit cook_session_instruction_path(@cook_session, @instruction)

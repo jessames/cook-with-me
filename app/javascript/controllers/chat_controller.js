@@ -12,6 +12,7 @@ export default class extends Controller {
       if (reply) this.replyArrived(reply)
     })
     this.observer.observe(this.messagesTarget, { childList: true })
+    this.scrollToBottom()
   }
 
   disconnect() {
@@ -27,6 +28,7 @@ export default class extends Controller {
     if (this.hasEmptyStateTarget) this.emptyStateTarget.classList.add("d-none")
     this.messagesTarget.append(pending)
     input.readOnly = true
+    this.scrollToBottom()
   }
 
   // Stops Turbo from replacing the chat with the server's error page
@@ -47,8 +49,16 @@ export default class extends Controller {
     this.errorTarget.classList.remove("d-none")
   }
 
-  replyArrived() {
+  // Also runs when the modal opens, since a hidden chat has no height to scroll
+  scrollToBottom() {
+    this.messagesTarget.scrollTop = this.messagesTarget.scrollHeight
+  }
+
+  // Scrolls to the start of the reply so long answers are read from the top
+  replyArrived(reply) {
     this.removePending()
+    this.messagesTarget.scrollTop +=
+      reply.getBoundingClientRect().top - this.messagesTarget.getBoundingClientRect().top
   }
 
   removePending() {
