@@ -33,4 +33,16 @@ class ApplicationHelperTest < ActionView::TestCase
   test "returns html_safe output" do
     assert_predicate render_markdown("hi"), :html_safe?
   end
+
+  test "assistant message partial renders markdown" do
+    render partial: "messages/message", locals: { message: Message.new(role: "assistant", content: "- salt") }
+    assert_includes rendered, "<li>salt</li>"
+    assert_includes rendered, "chat-markdown"
+  end
+
+  test "user message partial stays plain text" do
+    render partial: "messages/message", locals: { message: Message.new(role: "user", content: "- salt") }
+    assert_not_includes rendered, "<li>"
+    assert_includes rendered, "- salt"
+  end
 end

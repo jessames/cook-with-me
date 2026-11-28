@@ -1039,6 +1039,27 @@ h2 {
   color: #002d1c;
 }
 
+.chat-markdown {
+  p,
+  ul,
+  ol {
+    margin-bottom: 0.5rem;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.25rem;
+  }
+
+  li + li {
+    margin-top: 0.15rem;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
 .chat-send-button {
   width: 48px;
   height: 100%;
