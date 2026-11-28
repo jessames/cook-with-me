@@ -1,5 +1,9 @@
 <main class="app-page cooking-page text-center">
 
+  <%= link_to "← Back to Recipe",
+      recipe_path(@recipe),
+      class: "recipe-secondary-button recipe-back-button mb-4" %>
+
   <h1 class="mb-4"><%= @recipe.name %></h1>
 
   <div class="card cooking-instruction-card">
