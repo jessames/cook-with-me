@@ -1,19 +1,8 @@
 require "application_system_test_case"
+require "support/chat_test_helpers"
 
 class CookChatTest < ApplicationSystemTestCase
-  # Stands in for RubyLLM.chat so no OpenAI calls are made. Pass a Queue as
-  # +gate+ to hold the reply until something is pushed to it.
-  FakeChat = Struct.new(:reply, :error, :gate) do
-    def add_message(**) = nil
-    def with_instructions(*) = self
-
-    def ask(*)
-      gate&.pop
-      raise error if error
-
-      Struct.new(:content).new(reply)
-    end
-  end
+  include ChatTestHelpers
 
   setup do
     @user = User.create!(email: "cook@example.com", password: "password123")
@@ -187,41 +176,8 @@ class CookChatTest < ApplicationSystemTestCase
     JS
   end
 
-  def assert_eventually
-    deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + Capybara.default_max_wait_time
-    until (result = yield)
-      break if Process.clock_gettime(Process::CLOCK_MONOTONIC) > deadline
-
-      sleep 0.05
-    end
-    assert result, "condition was never met"
-  end
-
   def open_chat
     visit cook_session_instruction_path(@cook_session, @instruction)
     click_button "Ask Cooking Cat"
-  end
-
-  # Bootstrap ignores a close click while the modal is still fading in, so retry
-  def close_chat
-    assert_eventually do
-      find("#cookChatModal .btn-close").click if page.has_css?("#cookChatModal.show", wait: 0)
-      page.has_no_css?("#cookChatModal.show", wait: 0.5)
-    end
-  end
-
-  def send_message(text)
-    fill_in placeholder: "Ask Cooking Cat anything...", with: text
-    find(".chat-send-button").click
-  end
-
-  def with_fake_llm(reply: "Use oil.", error: nil, gate: nil)
-    original = RubyLLM.method(:chat)
-    fake = FakeChat.new(reply, error, gate)
-    RubyLLM.define_singleton_method(:chat) { |*, **| fake }
-    yield
-  ensure
-    gate&.push(true) # never leave the server thread blocked
-    RubyLLM.define_singleton_method(:chat, original)
   end
 end

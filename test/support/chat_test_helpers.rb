@@ -1,0 +1,70 @@
+# Shared by the browser tests that use the Cooking Cat chat.
+module ChatTestHelpers
+  # Stands in for RubyLLM.chat so no OpenAI calls are made, and records what it
+  # was given. Pass a Queue as +gate+ to hold the reply until something is pushed.
+  class FakeChat
+    attr_reader :system_prompt, :history, :tools
+
+    def initialize(reply:, error:, gate:)
+      @reply = reply
+      @error = error
+      @gate = gate
+      @history = []
+      @tools = []
+    end
+
+    def add_message(role:, content:)
+      @history << [role.to_s, content]
+    end
+
+    def with_tools(*tools)
+      @tools.concat(tools)
+      self
+    end
+
+    def with_instructions(text)
+      @system_prompt = text
+      self
+    end
+
+    def ask(*)
+      @gate&.pop
+      raise @error if @error
+
+      Struct.new(:content).new(@reply)
+    end
+  end
+
+  def with_fake_llm(reply: "Use oil.", error: nil, gate: nil)
+    original = RubyLLM.method(:chat)
+    fake = FakeChat.new(reply:, error:, gate:)
+    RubyLLM.define_singleton_method(:chat) { |*, **| fake }
+    yield fake
+  ensure
+    gate&.push(true) # never leave the server thread blocked
+    RubyLLM.define_singleton_method(:chat, original)
+  end
+
+  def send_message(text)
+    fill_in placeholder: "Ask Cooking Cat anything...", with: text
+    find(".chat-send-button").click
+  end
+
+  # Bootstrap ignores a close click while the modal is still fading in, so retry
+  def close_chat
+    assert_eventually do
+      find("#cookChatModal .btn-close").click if page.has_css?("#cookChatModal.show", wait: 0)
+      page.has_no_css?("#cookChatModal.show", wait: 0.5)
+    end
+  end
+
+  def assert_eventually
+    deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + Capybara.default_max_wait_time
+    until (result = yield)
+      break if Process.clock_gettime(Process::CLOCK_MONOTONIC) > deadline
+
+      sleep 0.05
+    end
+    assert result, "condition was never met"
+  end
+end
