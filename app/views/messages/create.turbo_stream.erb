@@ -9,3 +9,9 @@
     Cooking Cat is here to help, one step at a time.
   </p>
 <% end %>
+
+<% if @instruction_updated %>
+  <%= turbo_stream.update "instruction_content" do %>
+    <%= @cook_session.text_for(@instruction) %>
+  <% end %>
+<% end %>
