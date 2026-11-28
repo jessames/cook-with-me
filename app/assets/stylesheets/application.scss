@@ -1055,7 +1055,12 @@ h2 {
     margin-top: 0.15rem;
   }
 
-  > :last-child {
+  li > p {
+    margin-bottom: 0.25rem;
+  }
+
+  > :last-child,
+  li:last-child > :last-child {
     margin-bottom: 0;
   }
 }
