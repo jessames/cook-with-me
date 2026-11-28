@@ -1072,6 +1072,24 @@ h2 {
   padding: 10px;
   flex-shrink: 0;
   border-radius: 8px;
+
+  .chat-send-spinner {
+    display: none;
+  }
+
+  // Turbo disables the button while the message is being sent
+  &:disabled {
+    opacity: 0.55;
+    cursor: wait;
+
+    .fa-paper-plane {
+      display: none;
+    }
+
+    .chat-send-spinner {
+      display: inline-block;
+    }
+  }
 }
 
 // ==========================================
