@@ -1,13 +1,17 @@
 <main class="app-page recipe-show-page">
 
   <% if params[:ingredients].present? %>
-    <%= link_to "← Back to Suggestions",
-        results_recipes_path(
-          ingredients: params[:ingredients],
-          meal_type: params[:meal_type]
-        ),
-        class: "recipe-secondary-button recipe-back-button" %>
-  <% end %>
+  <%= link_to "← Back to Suggestions",
+      results_recipes_path(
+        ingredients: params[:ingredients],
+        meal_type: params[:meal_type]
+      ),
+      class: "recipe-secondary-button recipe-back-button" %>
+<% else %>
+  <%= link_to "← Back to Recents",
+      recipes_path,
+      class: "recipe-secondary-button recipe-back-button" %>
+<% end %>
 
   <h1><%= @recipe.name %></h1>
 

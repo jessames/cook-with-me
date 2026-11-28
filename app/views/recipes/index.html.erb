@@ -16,6 +16,11 @@
 
               <div class="card-body">
 
+              <%= image_tag recipe.image_url,
+              class: "rounded",
+              alt: recipe.name,
+              style: "width: 64px; height: 64px; object-fit: cover;" %>
+
                 <div class="d-flex justify-content-between align-items-start">
 
                   <h5 class="card-title text-dark">
