@@ -1029,6 +1029,17 @@ h2 {
   padding: 15px 24px;
 }
 
+// The chat fills the modal and only the message list scrolls,
+// which keeps the input in view
+.modal-body > turbo-frame#cook_chat_frame {
+  display: block;
+  height: 100%;
+}
+
+#messages {
+  min-height: 0;
+}
+
 .chat-user-message {
   background-color: #002d1c;
   color: #ffffff;
@@ -1039,6 +1050,32 @@ h2 {
   color: #002d1c;
 }
 
+.chat-markdown {
+  p,
+  ul,
+  ol {
+    margin-bottom: 0.5rem;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.25rem;
+  }
+
+  li + li {
+    margin-top: 0.15rem;
+  }
+
+  li > p {
+    margin-bottom: 0.25rem;
+  }
+
+  > :last-child,
+  li:last-child > :last-child {
+    margin-bottom: 0;
+  }
+}
+
 .chat-send-button {
   width: 48px;
   height: 100%;
@@ -1046,6 +1083,24 @@ h2 {
   padding: 10px;
   flex-shrink: 0;
   border-radius: 8px;
+
+  .chat-send-spinner {
+    display: none;
+  }
+
+  // Turbo disables the button while the message is being sent
+  &:disabled {
+    opacity: 0.55;
+    cursor: wait;
+
+    .fa-paper-plane {
+      display: none;
+    }
+
+    .chat-send-spinner {
+      display: inline-block;
+    }
+  }
 }
 
 // ==========================================

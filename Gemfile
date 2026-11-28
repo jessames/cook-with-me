@@ -3,6 +3,8 @@ source "https://rubygems.org"
 gem "csv"
 
 gem "ruby_llm"
+gem "kramdown"
+gem "kramdown-parser-gfm"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.1.4", ">= 8.1.4.1"
