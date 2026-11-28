@@ -61,6 +61,42 @@ class CookChatTest < ApplicationSystemTestCase
     end
   end
 
+  test "server error removes temporary bubbles and keeps the text for retry" do
+    Capybara.raise_server_errors = false
+    with_fake_llm(error: RuntimeError.new("llm down")) do
+      open_chat
+      send_message "help"
+
+      assert_text "Couldn't send your message. Please try again."
+      assert_no_selector "[data-chat-pending]"
+      assert_text "What can I help you with?"
+      assert_field "message_content", with: "help", readonly: false
+      assert_selector ".chat-send-button:not(:disabled)"
+    end
+
+    with_fake_llm do
+      find(".chat-send-button").click
+
+      assert_selector "[data-message-role='assistant']", text: "Use oil."
+      assert_no_text "Couldn't send your message"
+      assert_selector "[data-message-role='user']", count: 1
+      assert_no_selector "[data-chat-pending]"
+    end
+  ensure
+    Capybara.raise_server_errors = true
+  end
+
+  test "network failure shows the same note" do
+    open_chat
+    assert_field "message_content"
+    page.execute_script("window.fetch = () => Promise.reject(new TypeError('offline'))")
+    send_message "help"
+
+    assert_text "Couldn't send your message. Please try again."
+    assert_no_selector "[data-chat-pending]"
+    assert_field "message_content", with: "help"
+  end
+
   private
 
   def open_chat

@@ -3,7 +3,7 @@ import { Controller } from "@hotwired/stimulus"
 // Gives feedback while a Cooking Cat message is being sent: the message and a
 // "thinking" bubble appear right away and are swapped out for the real ones.
 export default class extends Controller {
-  static targets = ["messages", "emptyState", "pendingTemplate"]
+  static targets = ["messages", "emptyState", "pendingTemplate", "error"]
 
   connect() {
     this.observer = new MutationObserver((mutations) => {
@@ -23,13 +23,28 @@ export default class extends Controller {
     const pending = this.pendingTemplateTarget.content.cloneNode(true)
     pending.querySelector("[data-chat-pending-text]").textContent = input.value
 
+    this.errorTarget.classList.add("d-none")
     if (this.hasEmptyStateTarget) this.emptyStateTarget.classList.add("d-none")
     this.messagesTarget.append(pending)
     input.readOnly = true
   }
 
+  // Stops Turbo from replacing the chat with the server's error page
+  responded(event) {
+    const fromForm = event.target instanceof HTMLFormElement
+    if (fromForm && !event.detail.fetchResponse.succeeded) event.preventDefault()
+  }
+
   finished(event) {
     this.inputFor(event.target).readOnly = false
+    if (!event.detail.success) this.failed()
+  }
+
+  failed() {
+    this.removePending()
+    const hasMessages = this.messagesTarget.querySelector("[data-message-role]")
+    if (this.hasEmptyStateTarget && !hasMessages) this.emptyStateTarget.classList.remove("d-none")
+    this.errorTarget.classList.remove("d-none")
   }
 
   replyArrived() {

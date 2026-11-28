@@ -1,7 +1,9 @@
 <%= turbo_frame_tag "cook_chat_frame" do %>
   <div class="d-flex flex-column h-100" style="min-height: 70vh;"
        data-controller="chat"
-       data-action="turbo:submit-start->chat#sending turbo:submit-end->chat#finished">
+       data-action="turbo:submit-start->chat#sending
+                    turbo:before-fetch-response->chat#responded
+                    turbo:submit-end->chat#finished">
 
     <!-- MESSAGE HISTORY -->
     <div id="messages" class="flex-grow-1 overflow-auto p-3" data-chat-target="messages">
@@ -36,6 +38,11 @@
         </div>
       </div>
     </template>
+
+    <!-- Outside #new_message_container so a new form doesn't remove it -->
+    <div class="d-none text-danger small px-3 mb-2" role="alert" data-chat-target="error">
+      Couldn't send your message. Please try again.
+    </div>
 
     <!-- MESSAGE INPUT -->
     <div id="new_message_container" class="border-top p-3 mt-auto">
