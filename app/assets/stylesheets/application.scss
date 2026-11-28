@@ -1029,6 +1029,21 @@ h2 {
   padding: 15px 24px;
 }
 
+// Suggestion and recipe pages are wider than the cooking step card:
+// .app-page's 1400px minus its side padding
+.app-page--with-chat .cooking-chat-button {
+  max-width: 1320px;
+}
+
+// Keep the bar's sides in line with the sidebar offset and page padding
+@media (max-width: 900px) {
+  .cooking-chat-bottom {
+    left: 150px;
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+}
+
 // The chat fills the modal and only the message list scrolls,
 // which keeps the input in view
 .modal-body > turbo-frame#cook_chat_frame {
@@ -1121,4 +1136,17 @@ h2 {
   .cooking-navigation {
     gap: 10px;
   }
+}
+
+@media (max-width: 380px) {
+  .cooking-chat-bottom {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+}
+
+// Leaves room for the fixed "Ask Cooking Cat" bar. Doubled class so it also
+// wins over the page padding set in media queries.
+.app-page.app-page--with-chat {
+  padding-bottom: 140px;
 }
