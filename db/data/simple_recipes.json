@@ -4033,6 +4033,4998 @@
         "Add the rice to the pan and simmer for 12-15 minutes until tender.",
         "Return the chicken, squeeze in the lemon juice and season well."
       ]
+    },
+    {
+      "external_id": "cwm-101",
+      "name": "Garlic Butter Parmesan Spaghetti",
+      "source_category": "Pasta",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "spaghetti",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "3 cloves"
+        },
+        {
+          "ingredient_name": "parmesan",
+          "measure_value": "40g grated"
+        },
+        {
+          "ingredient_name": "parsley",
+          "measure_value": "1 handful"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "black pepper",
+          "measure_value": "plenty"
+        }
+      ],
+      "instructions": [
+        "Cook the spaghetti in well-salted boiling water according to the packet. Save a mug of the cooking water before draining.",
+        "While it cooks, finely chop the garlic and parsley.",
+        "Melt the butter in a large pan over low heat and cook the garlic for 1-2 minutes until fragrant but not brown.",
+        "Add the drained spaghetti, the parmesan and a splash of cooking water and toss until glossy.",
+        "Stir through the parsley and plenty of black pepper."
+      ]
+    },
+    {
+      "external_id": "cwm-102",
+      "name": "Tomato and Basil Penne",
+      "source_category": "Pasta",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "penne rigate",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "canned tomatoes",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "basil",
+          "measure_value": "1 handful"
+        },
+        {
+          "ingredient_name": "parmesan",
+          "measure_value": "30g grated"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Put a large pan of salted water on to boil for the pasta.",
+        "Gently fry the sliced garlic in the oil for 1 minute, then add the tomatoes and a pinch of salt and sugar.",
+        "Simmer the sauce for 15 minutes, breaking up the tomatoes with a spoon.",
+        "Meanwhile, cook the penne according to the packet and drain.",
+        "Toss the pasta with the sauce and torn basil, and serve with parmesan."
+      ]
+    },
+    {
+      "external_id": "cwm-103",
+      "name": "Creamy Mushroom Spaghetti",
+      "source_category": "Pasta",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "spaghetti",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "mushrooms",
+          "measure_value": "250g"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "cream cheese",
+          "measure_value": "100g"
+        },
+        {
+          "ingredient_name": "parmesan",
+          "measure_value": "30g grated"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Cook the spaghetti according to the packet, keeping a mug of cooking water before draining.",
+        "Slice the mushrooms and fry them in the oil over high heat for 6 minutes until golden.",
+        "Add the chopped garlic for 1 minute.",
+        "Lower the heat and stir in the cream cheese with a splash of pasta water to make a sauce.",
+        "Toss in the spaghetti and parmesan and season with salt and pepper."
+      ]
+    },
+    {
+      "external_id": "cwm-104",
+      "name": "Tuna and Tomato Pasta",
+      "source_category": "Pasta",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "penne rigate",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "tuna",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "canned tomatoes",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Chop the onion and garlic and soften them in the oil for 5 minutes.",
+        "Add the tomatoes and simmer for 10 minutes.",
+        "Cook the pasta according to the packet and drain.",
+        "Flake the drained tuna into the sauce and warm through.",
+        "Toss with the pasta and season with salt and pepper."
+      ]
+    },
+    {
+      "external_id": "cwm-105",
+      "name": "Sausage and Tomato Pasta",
+      "source_category": "Pasta",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "penne rigate",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "sausages",
+          "measure_value": "4"
+        },
+        {
+          "ingredient_name": "canned tomatoes",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "chilli flakes",
+          "measure_value": "pinch"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Squeeze the sausage meat out of the skins and break it into small pieces.",
+        "Fry in the oil over medium-high heat for 6-8 minutes until browned.",
+        "Add the chopped onion and chilli flakes and cook for 4 minutes.",
+        "Pour in the tomatoes and simmer for 10 minutes.",
+        "Cook the pasta, drain and stir it into the sauce."
+      ]
+    },
+    {
+      "external_id": "cwm-106",
+      "name": "Creamy Bacon and Pea Pasta",
+      "source_category": "Pasta",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "penne rigate",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "bacon",
+          "measure_value": "4 rashers"
+        },
+        {
+          "ingredient_name": "frozen peas",
+          "measure_value": "1 cup"
+        },
+        {
+          "ingredient_name": "cream cheese",
+          "measure_value": "100g"
+        },
+        {
+          "ingredient_name": "parmesan",
+          "measure_value": "30g grated"
+        }
+      ],
+      "instructions": [
+        "Cook the pasta according to the packet, adding the peas for the last 2 minutes. Keep a mug of cooking water.",
+        "Chop the bacon and fry until crisp.",
+        "Lower the heat, add the cream cheese and a splash of pasta water and stir into a sauce.",
+        "Add the drained pasta and peas and the parmesan, and toss well.",
+        "Season with black pepper."
+      ]
+    },
+    {
+      "external_id": "cwm-107",
+      "name": "One-Pot Pasta and Beans",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "macaroni",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "cannellini beans",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "canned tomatoes",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "vegetable stock",
+          "measure_value": "700ml"
+        },
+        {
+          "ingredient_name": "parmesan",
+          "measure_value": "to serve"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Fry the sliced garlic in the oil for 1 minute.",
+        "Add the tomatoes, stock and drained beans and bring to the boil.",
+        "Stir in the macaroni and simmer, stirring often, for 10-12 minutes until the pasta is tender and the sauce is thick.",
+        "Add a splash of water if it gets too dry.",
+        "Season and serve with grated parmesan."
+      ]
+    },
+    {
+      "external_id": "cwm-108",
+      "name": "Broccoli and Cheese Pasta Bake",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "penne rigate",
+          "measure_value": "250g"
+        },
+        {
+          "ingredient_name": "broccoli",
+          "measure_value": "1 head"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "500ml"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "150g grated"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "plain flour",
+          "measure_value": "3 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan).",
+        "Cook the pasta for 2 minutes less than the packet says, adding the broccoli florets for the last 3 minutes. Drain.",
+        "Melt the butter in a pan, stir in the flour for 1 minute, then gradually whisk in the milk until thick.",
+        "Stir in two-thirds of the cheese and season.",
+        "Mix the sauce with the pasta and broccoli, tip into a baking dish and top with the rest of the cheese.",
+        "Bake for 20 minutes until golden and bubbling."
+      ]
+    },
+    {
+      "external_id": "cwm-109",
+      "name": "Cheesy Tuna Pasta Bake",
+      "source_category": "Seafood",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "penne rigate",
+          "measure_value": "250g"
+        },
+        {
+          "ingredient_name": "tuna",
+          "measure_value": "2 cans"
+        },
+        {
+          "ingredient_name": "sweetcorn",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "500ml"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "120g grated"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "plain flour",
+          "measure_value": "3 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan) and cook the pasta for 2 minutes less than the packet says. Drain.",
+        "Melt the butter, stir in the flour for 1 minute and gradually whisk in the milk until thick.",
+        "Stir in most of the cheese and season.",
+        "Mix the sauce with the pasta, drained tuna and sweetcorn and tip into a baking dish.",
+        "Top with the rest of the cheese and bake for 20 minutes."
+      ]
+    },
+    {
+      "external_id": "cwm-110",
+      "name": "Quick Beef and Tomato Pasta",
+      "source_category": "Beef",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "penne rigate",
+          "measure_value": "250g"
+        },
+        {
+          "ingredient_name": "minced beef",
+          "measure_value": "400g"
+        },
+        {
+          "ingredient_name": "canned tomatoes",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "dried oregano",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Chop the onion and garlic.",
+        "Brown the beef in the oil over high heat, breaking it up, for 5 minutes.",
+        "Add the onion and garlic and cook for 5 minutes until soft.",
+        "Stir in the tomatoes and oregano and simmer for 15 minutes.",
+        "Cook the pasta, drain and stir it through the sauce."
+      ]
+    },
+    {
+      "external_id": "cwm-111",
+      "name": "Easy Chilli Con Carne",
+      "source_category": "Beef",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "minced beef",
+          "measure_value": "400g"
+        },
+        {
+          "ingredient_name": "kidney beans",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "canned tomatoes",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "chilli powder",
+          "measure_value": "2 tsp"
+        },
+        {
+          "ingredient_name": "rice",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Chop the onion and soften it in the oil for 5 minutes.",
+        "Add the beef and brown it, breaking it up, for 5 minutes.",
+        "Stir in the chilli powder, then the tomatoes and drained beans.",
+        "Simmer for 20-25 minutes, stirring now and then, until thick.",
+        "Meanwhile, cook the rice and serve the chilli on top."
+      ]
+    },
+    {
+      "external_id": "cwm-112",
+      "name": "Weeknight Beef Tacos",
+      "source_category": "Beef",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "minced beef",
+          "measure_value": "400g"
+        },
+        {
+          "ingredient_name": "corn tortillas",
+          "measure_value": "8"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "80g grated"
+        },
+        {
+          "ingredient_name": "lettuce",
+          "measure_value": "1/2"
+        },
+        {
+          "ingredient_name": "salsa",
+          "measure_value": "1 jar"
+        },
+        {
+          "ingredient_name": "cumin",
+          "measure_value": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Brown the beef in a dry pan over high heat for 6-8 minutes.",
+        "Stir in the cumin, a pinch of salt and 3 tablespoons of water and cook for 2 minutes.",
+        "Shred the lettuce.",
+        "Warm the tortillas in a dry pan.",
+        "Fill each tortilla with beef, lettuce, cheese and salsa."
+      ]
+    },
+    {
+      "external_id": "cwm-113",
+      "name": "Easy Cottage Pie",
+      "source_category": "Beef",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "minced beef",
+          "measure_value": "500g"
+        },
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "800g"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "carrots",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "beef stock",
+          "measure_value": "300ml"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "50ml"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan). Peel and chop the potatoes and boil for 15 minutes until tender.",
+        "Meanwhile, brown the beef, then add the chopped onion and diced carrots and cook for 5 minutes.",
+        "Pour in the stock and simmer for 15 minutes until thick. Season well.",
+        "Drain the potatoes and mash with the milk and butter.",
+        "Spoon the beef into a baking dish, spread the mash on top and bake for 25 minutes until golden."
+      ]
+    },
+    {
+      "external_id": "cwm-114",
+      "name": "Homemade Cheeseburgers",
+      "source_category": "Beef",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "minced beef",
+          "measure_value": "500g"
+        },
+        {
+          "ingredient_name": "bun",
+          "measure_value": "4"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "4 slices"
+        },
+        {
+          "ingredient_name": "lettuce",
+          "measure_value": "4 leaves"
+        },
+        {
+          "ingredient_name": "tomato ketchup",
+          "measure_value": "to serve"
+        }
+      ],
+      "instructions": [
+        "Grate half the onion into the beef, add salt and pepper and mix with your hands.",
+        "Shape into 4 flat patties slightly wider than the buns.",
+        "Cook in a hot pan for 3-4 minutes on each side until cooked through.",
+        "Put a slice of cheese on each burger for the last minute and cover so it melts.",
+        "Serve in toasted buns with lettuce, the rest of the onion sliced and ketchup."
+      ]
+    },
+    {
+      "external_id": "cwm-115",
+      "name": "Sloppy Joes",
+      "source_category": "Beef",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "minced beef",
+          "measure_value": "400g"
+        },
+        {
+          "ingredient_name": "bun",
+          "measure_value": "4"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "tomato ketchup",
+          "measure_value": "5 tbsp"
+        },
+        {
+          "ingredient_name": "worcestershire sauce",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Chop the onion.",
+        "Brown the beef in a pan for 5 minutes, then add the onion and cook for 5 minutes more.",
+        "Stir in the ketchup, worcestershire sauce and 100ml water.",
+        "Simmer for 10 minutes until thick and saucy.",
+        "Spoon onto toasted buns."
+      ]
+    },
+    {
+      "external_id": "cwm-116",
+      "name": "Spaghetti and Meatballs",
+      "source_category": "Beef",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "minced beef",
+          "measure_value": "400g"
+        },
+        {
+          "ingredient_name": "breadcrumbs",
+          "measure_value": "40g"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "passata",
+          "measure_value": "500g"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "spaghetti",
+          "measure_value": "250g"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Mix the beef, breadcrumbs, egg and a pinch of salt and roll into about 16 small balls.",
+        "Brown the meatballs in the oil, turning, for 6-8 minutes.",
+        "Add the crushed garlic for 1 minute, then pour in the passata.",
+        "Cover and simmer for 15 minutes until the meatballs are cooked through.",
+        "Cook the spaghetti, drain and serve with the meatballs and sauce."
+      ]
+    },
+    {
+      "external_id": "cwm-117",
+      "name": "Beef and Rice Stuffed Peppers",
+      "source_category": "Beef",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "red pepper",
+          "measure_value": "4"
+        },
+        {
+          "ingredient_name": "minced beef",
+          "measure_value": "300g"
+        },
+        {
+          "ingredient_name": "rice",
+          "measure_value": "100g"
+        },
+        {
+          "ingredient_name": "canned tomatoes",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "60g grated"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 190C (170C fan). Cook the rice according to the packet.",
+        "Brown the beef with the chopped onion for 8 minutes, then stir in half the tomatoes and the rice.",
+        "Halve the peppers lengthways and remove the seeds.",
+        "Fill the peppers with the beef and rice and place in a baking dish with the rest of the tomatoes around them.",
+        "Top with cheese, cover with foil and bake for 30 minutes, uncovering for the last 10."
+      ]
+    },
+    {
+      "external_id": "cwm-118",
+      "name": "Sticky Beef Rice Bowl",
+      "source_category": "Beef",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "minced beef",
+          "measure_value": "400g"
+        },
+        {
+          "ingredient_name": "rice",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "soy sauce",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "honey",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "scallions",
+          "measure_value": "3"
+        }
+      ],
+      "instructions": [
+        "Cook the rice according to the packet.",
+        "Brown the beef in a hot pan for 6-8 minutes until crispy in places.",
+        "Add the grated garlic for 1 minute.",
+        "Stir in the soy sauce and honey and let it bubble for 2 minutes until sticky.",
+        "Serve over the rice, topped with sliced scallions."
+      ]
+    },
+    {
+      "external_id": "cwm-119",
+      "name": "One-Pot Paprika Chicken and Rice",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chicken thighs",
+          "measure_value": "4 boneless"
+        },
+        {
+          "ingredient_name": "rice",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "frozen peas",
+          "measure_value": "1 cup"
+        },
+        {
+          "ingredient_name": "chicken stock",
+          "measure_value": "500ml"
+        },
+        {
+          "ingredient_name": "paprika",
+          "measure_value": "2 tsp"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Season the chicken with salt and half the paprika and brown it in the oil in a deep pan for 3 minutes on each side. Remove.",
+        "Soften the chopped onion in the same pan for 5 minutes.",
+        "Stir in the rice and the rest of the paprika, then pour in the stock.",
+        "Put the chicken back on top, cover and simmer gently for 18 minutes.",
+        "Scatter in the peas, cover again for 3 minutes, then fluff and serve."
+      ]
+    },
+    {
+      "external_id": "cwm-120",
+      "name": "Cheesy Black Bean Rice Skillet",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "rice",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "black beans",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "canned tomatoes",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "cumin",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "80g grated"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Soften the chopped onion in the oil for 5 minutes, then stir in the cumin.",
+        "Add the rice, tomatoes, drained beans and 300ml water and bring to the boil.",
+        "Cover and simmer gently for 18-20 minutes until the rice is tender.",
+        "Scatter the cheese over the top, cover again and leave for 2 minutes to melt."
+      ]
+    },
+    {
+      "external_id": "cwm-121",
+      "name": "Lentil Bolognese",
+      "source_category": "Vegan",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "lentils",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "canned tomatoes",
+          "measure_value": "2 cans"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "carrots",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "spaghetti",
+          "measure_value": "250g"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Finely chop the onion, carrot and garlic and soften them in the oil for 8 minutes.",
+        "Add the rinsed lentils, tomatoes and 300ml water.",
+        "Simmer for 25-30 minutes until the lentils are tender, adding water if needed.",
+        "Season well.",
+        "Cook the spaghetti, drain and serve with the sauce."
+      ]
+    },
+    {
+      "external_id": "cwm-122",
+      "name": "Easy Chickpea Curry",
+      "source_category": "Vegan",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chickpeas",
+          "measure_value": "2 cans"
+        },
+        {
+          "ingredient_name": "canned tomatoes",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "coconut milk",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "curry powder",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "rice",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Chop the onion and soften it in the oil for 5 minutes.",
+        "Stir in the curry powder for 1 minute.",
+        "Add the tomatoes, coconut milk and drained chickpeas.",
+        "Simmer for 15-20 minutes until thick. Season with salt.",
+        "Serve with cooked rice."
+      ]
+    },
+    {
+      "external_id": "cwm-123",
+      "name": "Everyday Lentil Dhal",
+      "source_category": "Vegan",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "lentils",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "3 cloves"
+        },
+        {
+          "ingredient_name": "ginger",
+          "measure_value": "thumb-sized piece"
+        },
+        {
+          "ingredient_name": "turmeric",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "cumin",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Rinse the lentils and simmer them in 800ml water with the turmeric for 25-30 minutes until soft.",
+        "Meanwhile, fry the chopped onion in the oil for 8 minutes until golden.",
+        "Add the grated garlic, ginger and cumin and cook for 1 minute.",
+        "Stir the onion mixture into the lentils and season with salt.",
+        "Serve with rice or bread."
+      ]
+    },
+    {
+      "external_id": "cwm-124",
+      "name": "Chicken Thigh and Potato Traybake",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chicken thighs",
+          "measure_value": "6 bone-in"
+        },
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "600g"
+        },
+        {
+          "ingredient_name": "carrots",
+          "measure_value": "3"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "paprika",
+          "measure_value": "2 tsp"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan).",
+        "Cut the potatoes and carrots into chunks and the onion into wedges.",
+        "Toss the vegetables with half the oil and a pinch of salt in a large roasting tin.",
+        "Rub the chicken with the rest of the oil, paprika and salt and sit it on top of the vegetables, skin-side up.",
+        "Roast for 45 minutes until the chicken is golden and cooked through."
+      ]
+    },
+    {
+      "external_id": "cwm-125",
+      "name": "Lemon Garlic Chicken Drumsticks",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chicken drumsticks",
+          "measure_value": "8"
+        },
+        {
+          "ingredient_name": "lemon",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "4 cloves"
+        },
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "600g"
+        },
+        {
+          "ingredient_name": "rosemary",
+          "measure_value": "2 sprigs"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan).",
+        "Cut the potatoes into chunks and put them in a roasting tin with the drumsticks.",
+        "Add the squashed garlic cloves, rosemary, oil, lemon juice and the squeezed lemon halves.",
+        "Season well and toss everything together.",
+        "Roast for 45-50 minutes, turning halfway, until the chicken is cooked through and the potatoes are crisp."
+      ]
+    },
+    {
+      "external_id": "cwm-126",
+      "name": "Honey Mustard Chicken with Green Beans",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chicken thighs",
+          "measure_value": "4 boneless"
+        },
+        {
+          "ingredient_name": "honey",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "wholegrain mustard",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "1 clove"
+        },
+        {
+          "ingredient_name": "green beans",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Mix the honey, mustard and grated garlic.",
+        "Season the chicken and fry in the oil for 5 minutes on each side.",
+        "Pour over the honey mustard and cook for 2 more minutes, turning to coat, until sticky and cooked through.",
+        "Meanwhile, boil the green beans for 4 minutes and drain.",
+        "Serve the chicken with the beans and spoon over the pan sauce."
+      ]
+    },
+    {
+      "external_id": "cwm-127",
+      "name": "Sheet-Pan Chicken Fajitas",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chicken breast",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "red pepper",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "flour tortilla",
+          "measure_value": "6"
+        },
+        {
+          "ingredient_name": "paprika",
+          "measure_value": "2 tsp"
+        },
+        {
+          "ingredient_name": "cumin",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 220C (200C fan).",
+        "Slice the chicken, peppers and onion into strips.",
+        "Toss with the oil, paprika, cumin and a good pinch of salt on a large baking tray.",
+        "Roast for 20 minutes, stirring halfway, until the chicken is cooked through.",
+        "Warm the tortillas and fill them with the chicken and vegetables."
+      ]
+    },
+    {
+      "external_id": "cwm-128",
+      "name": "Weeknight Chicken Curry",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chicken thighs",
+          "measure_value": "500g boneless"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "curry powder",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "canned tomatoes",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "coconut milk",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "rice",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Chop the onion and cut the chicken into bite-sized pieces.",
+        "Soften the onion in the oil for 5 minutes, then add the chicken and cook for 5 minutes.",
+        "Stir in the curry powder for 1 minute.",
+        "Add the tomatoes and coconut milk and simmer for 20 minutes until the chicken is tender.",
+        "Season and serve with cooked rice."
+      ]
+    },
+    {
+      "external_id": "cwm-129",
+      "name": "Chicken and Veg Stir-Fry",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chicken breast",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "broccoli",
+          "measure_value": "1 head"
+        },
+        {
+          "ingredient_name": "carrots",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "soy sauce",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "rice",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Cook the rice according to the packet.",
+        "Slice the chicken, cut the broccoli into small florets and slice the carrots thinly.",
+        "Stir-fry the chicken in the oil over high heat for 5 minutes.",
+        "Add the vegetables and garlic with 2 tablespoons of water and stir-fry for 4 minutes.",
+        "Add the soy sauce, toss well and serve over the rice."
+      ]
+    },
+    {
+      "external_id": "cwm-130",
+      "name": "Creamy Garlic Chicken with Spinach",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chicken breast",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "3 cloves"
+        },
+        {
+          "ingredient_name": "spinach",
+          "measure_value": "2 handfuls"
+        },
+        {
+          "ingredient_name": "cream cheese",
+          "measure_value": "100g"
+        },
+        {
+          "ingredient_name": "parmesan",
+          "measure_value": "30g grated"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Season the chicken and fry in the oil for 6-7 minutes on each side until cooked through. Set aside.",
+        "Lower the heat and cook the chopped garlic for 1 minute.",
+        "Stir in the cream cheese, parmesan and 100ml water to make a sauce.",
+        "Add the spinach and stir until wilted.",
+        "Return the chicken to the pan and spoon the sauce over."
+      ]
+    },
+    {
+      "external_id": "cwm-131",
+      "name": "Crispy Chicken Schnitzel",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chicken breast",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "breadcrumbs",
+          "measure_value": "80g"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "lemon",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "plain flour",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "4 tbsp"
+        }
+      ],
+      "instructions": [
+        "Put the chicken between two sheets of baking paper and bash with a rolling pin until about 1cm thick.",
+        "Put the flour, beaten egg and breadcrumbs in three shallow dishes. Season the flour.",
+        "Coat each piece of chicken in flour, then egg, then breadcrumbs.",
+        "Fry in the oil over medium heat for 3-4 minutes on each side until golden and cooked through.",
+        "Serve with lemon wedges."
+      ]
+    },
+    {
+      "external_id": "cwm-132",
+      "name": "Chicken and Tomato Pasta Bake",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "penne rigate",
+          "measure_value": "250g"
+        },
+        {
+          "ingredient_name": "chicken breast",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "passata",
+          "measure_value": "500g"
+        },
+        {
+          "ingredient_name": "mozzarella",
+          "measure_value": "1 ball"
+        },
+        {
+          "ingredient_name": "dried oregano",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan) and cook the pasta for 2 minutes less than the packet says.",
+        "Dice the chicken and fry it in the oil for 6 minutes until cooked through.",
+        "Stir in the passata and oregano and season.",
+        "Mix with the drained pasta, tip into a baking dish and top with torn mozzarella.",
+        "Bake for 20 minutes until bubbling."
+      ]
+    },
+    {
+      "external_id": "cwm-133",
+      "name": "Sausage and Mash with Onion Gravy",
+      "source_category": "Pork",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "sausages",
+          "measure_value": "8"
+        },
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "800g"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "50ml"
+        },
+        {
+          "ingredient_name": "beef stock",
+          "measure_value": "300ml"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "plain flour",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Peel and chop the potatoes and boil for 15-20 minutes until tender.",
+        "Meanwhile, fry the sausages over medium heat for 15 minutes, turning, until cooked through.",
+        "In another pan, cook the sliced onions in half the butter for 10 minutes until soft and golden. Stir in the flour, then gradually add the stock and simmer until thick.",
+        "Drain the potatoes and mash with the milk and the rest of the butter.",
+        "Serve the sausages on the mash with the onion gravy poured over."
+      ]
+    },
+    {
+      "external_id": "cwm-134",
+      "name": "Ground Pork and Cabbage Stir-Fry",
+      "source_category": "Pork",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "ground pork",
+          "measure_value": "400g"
+        },
+        {
+          "ingredient_name": "cabbage",
+          "measure_value": "1/2"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "ginger",
+          "measure_value": "thumb-sized piece"
+        },
+        {
+          "ingredient_name": "soy sauce",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "rice",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Cook the rice according to the packet.",
+        "Brown the pork in the oil over high heat for 6-8 minutes, breaking it up.",
+        "Add the grated garlic and ginger for 1 minute.",
+        "Add the shredded cabbage and stir-fry for 4-5 minutes until just tender.",
+        "Stir in the soy sauce and serve over the rice."
+      ]
+    },
+    {
+      "external_id": "cwm-135",
+      "name": "Pork Chops with Garlic Green Beans",
+      "source_category": "Pork",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "pork chops",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "green beans",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "lemon",
+          "measure_value": "1/2"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Season the pork chops well with salt and pepper.",
+        "Fry them in the oil over medium-high heat for 4-5 minutes on each side until cooked through. Rest on a plate.",
+        "Boil the green beans for 3 minutes and drain.",
+        "Melt the butter in the pork pan, add the sliced garlic for 1 minute, then toss in the beans.",
+        "Squeeze over the lemon and serve with the chops."
+      ]
+    },
+    {
+      "external_id": "cwm-136",
+      "name": "Lemon Salmon Traybake",
+      "source_category": "Seafood",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "salmon",
+          "measure_value": "2 fillets"
+        },
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "500g"
+        },
+        {
+          "ingredient_name": "broccoli",
+          "measure_value": "1 head"
+        },
+        {
+          "ingredient_name": "lemon",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan).",
+        "Cut the potatoes into small chunks, toss with half the oil and salt and roast for 25 minutes.",
+        "Add the broccoli florets, tossed in the rest of the oil, and nestle the salmon among the vegetables.",
+        "Lay lemon slices on the salmon and season.",
+        "Roast for 12-15 minutes until the salmon flakes easily."
+      ]
+    },
+    {
+      "external_id": "cwm-137",
+      "name": "Crispy Baked Fish with Peas",
+      "source_category": "Seafood",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "white fish fillets",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "breadcrumbs",
+          "measure_value": "60g"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "lemon",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "frozen peas",
+          "measure_value": "2 cups"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan) and line a baking tray.",
+        "Dip each fish fillet in beaten egg, then press into the breadcrumbs mixed with lemon zest and salt.",
+        "Bake for 15-18 minutes until golden and the fish flakes easily.",
+        "Meanwhile, boil the peas for 3 minutes, drain and crush lightly with the butter.",
+        "Serve the fish with the peas and lemon wedges."
+      ]
+    },
+    {
+      "external_id": "cwm-138",
+      "name": "Garlic Prawn Spaghetti",
+      "source_category": "Seafood",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "spaghetti",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "raw king prawns",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "3 cloves"
+        },
+        {
+          "ingredient_name": "chilli flakes",
+          "measure_value": "1/2 tsp"
+        },
+        {
+          "ingredient_name": "lemon",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "parsley",
+          "measure_value": "1 handful"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "3 tbsp"
+        }
+      ],
+      "instructions": [
+        "Cook the spaghetti according to the packet, keeping a mug of cooking water.",
+        "Gently fry the sliced garlic and chilli flakes in the oil for 1 minute.",
+        "Add the prawns and cook for 2-3 minutes until pink all over.",
+        "Add the drained spaghetti, lemon juice and a splash of pasta water and toss.",
+        "Stir through the chopped parsley and season."
+      ]
+    },
+    {
+      "external_id": "cwm-139",
+      "name": "Quick Veggie Noodles",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "egg noodles",
+          "measure_value": "2 nests"
+        },
+        {
+          "ingredient_name": "stir-fry vegetables",
+          "measure_value": "300g"
+        },
+        {
+          "ingredient_name": "soy sauce",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Cook the noodles according to the packet and drain.",
+        "Stir-fry the vegetables and garlic in the oil over high heat for 3-4 minutes.",
+        "Push them to the side, crack in the eggs and scramble them.",
+        "Add the noodles and soy sauce and toss everything together for 1-2 minutes."
+      ]
+    },
+    {
+      "external_id": "cwm-140",
+      "name": "Cheesy Potato and Onion Bake",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "800g"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "300ml"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "120g grated"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "1 clove"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 190C (170C fan) and butter a baking dish.",
+        "Thinly slice the potatoes and onion.",
+        "Layer them in the dish with most of the cheese, seasoning each layer.",
+        "Warm the milk with the crushed garlic and pour it over.",
+        "Top with the rest of the cheese, cover with foil and bake for 45 minutes, then uncover for 15 minutes until golden."
+      ]
+    },
+    {
+      "external_id": "cwm-141",
+      "name": "Black Bean and Avocado Tacos",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "corn tortillas",
+          "measure_value": "8"
+        },
+        {
+          "ingredient_name": "black beans",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "avocado",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "salsa",
+          "measure_value": "4 tbsp"
+        },
+        {
+          "ingredient_name": "cumin",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "lime",
+          "measure_value": "1"
+        }
+      ],
+      "instructions": [
+        "Warm the drained beans in a pan with the cumin, a pinch of salt and a splash of water, mashing lightly.",
+        "Slice the avocado and squeeze over a little lime juice.",
+        "Warm the tortillas in a dry pan.",
+        "Fill with beans, avocado and salsa, and serve with lime wedges."
+      ]
+    },
+    {
+      "external_id": "cwm-142",
+      "name": "Simple Egg Curry",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "6"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "canned tomatoes",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "curry powder",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "coconut milk",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "rice",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Boil the eggs for 9 minutes, cool in cold water and peel.",
+        "Soften the chopped onion in the oil for 5 minutes, then stir in the curry powder for 1 minute.",
+        "Add the tomatoes and coconut milk and simmer for 10 minutes.",
+        "Halve the eggs, add them to the sauce and simmer for 5 minutes more.",
+        "Serve with cooked rice."
+      ]
+    },
+    {
+      "external_id": "cwm-143",
+      "name": "Sweet Potato and Chickpea Traybake",
+      "source_category": "Vegan",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "sweet potatoes",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "chickpeas",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "red onions",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "cumin",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "spinach",
+          "measure_value": "2 handfuls"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan).",
+        "Cut the sweet potatoes into chunks and the onion into wedges.",
+        "Toss with the drained chickpeas, oil, cumin and salt on a large tray.",
+        "Roast for 30-35 minutes until the sweet potato is soft and the chickpeas are crisp.",
+        "Stir the spinach through while hot so it wilts, and serve."
+      ]
+    },
+    {
+      "external_id": "cwm-144",
+      "name": "Easy Salmon Fishcakes",
+      "source_category": "Seafood",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "salmon",
+          "measure_value": "2 fillets"
+        },
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "500g"
+        },
+        {
+          "ingredient_name": "scallions",
+          "measure_value": "3"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "breadcrumbs",
+          "measure_value": "60g"
+        },
+        {
+          "ingredient_name": "lemon",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "3 tbsp"
+        }
+      ],
+      "instructions": [
+        "Peel and boil the potatoes for 15 minutes until tender, then drain and mash.",
+        "Meanwhile, poach the salmon in simmering water for 8 minutes, then flake it, removing any skin.",
+        "Mix the salmon into the mash with the sliced scallions, lemon zest, salt and pepper, and shape into 6 cakes.",
+        "Dip each cake in beaten egg, then breadcrumbs.",
+        "Fry in the oil over medium heat for 3-4 minutes on each side until golden. Serve with lemon wedges."
+      ]
+    },
+    {
+      "external_id": "cwm-145",
+      "name": "Baked White Fish in Tomato Sauce",
+      "source_category": "Seafood",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "white fish fillets",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "canned tomatoes",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "black olives",
+          "measure_value": "1 handful"
+        },
+        {
+          "ingredient_name": "basil",
+          "measure_value": "1 handful"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan).",
+        "Fry the sliced garlic in the oil for 1 minute, add the tomatoes and olives and simmer for 10 minutes.",
+        "Pour the sauce into a baking dish and nestle the seasoned fish fillets into it.",
+        "Bake for 12-15 minutes until the fish flakes easily.",
+        "Scatter with torn basil and serve with bread, rice or potatoes."
+      ]
+    },
+    {
+      "external_id": "cwm-146",
+      "name": "Easy Fish Tacos with Slaw",
+      "source_category": "Seafood",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "white fish fillets",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "corn tortillas",
+          "measure_value": "8"
+        },
+        {
+          "ingredient_name": "cabbage",
+          "measure_value": "1/4"
+        },
+        {
+          "ingredient_name": "sour cream",
+          "measure_value": "4 tbsp"
+        },
+        {
+          "ingredient_name": "lime",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "paprika",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Finely shred the cabbage and toss it with the juice of half the lime and a pinch of salt.",
+        "Season the fish with paprika and salt and fry in the oil for 3 minutes on each side.",
+        "Break the fish into large flakes.",
+        "Warm the tortillas in a dry pan.",
+        "Fill with slaw and fish, add a spoonful of sour cream and serve with lime wedges."
+      ]
+    },
+    {
+      "external_id": "cwm-147",
+      "name": "Garlic Butter Prawns with Rice",
+      "source_category": "Seafood",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "raw king prawns",
+          "measure_value": "250g"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "3 cloves"
+        },
+        {
+          "ingredient_name": "lemon",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "parsley",
+          "measure_value": "1 handful"
+        },
+        {
+          "ingredient_name": "rice",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "3 tbsp"
+        }
+      ],
+      "instructions": [
+        "Cook the rice according to the packet.",
+        "Melt the butter in a frying pan over medium heat and add the chopped garlic for 1 minute.",
+        "Add the prawns and cook for 2-3 minutes, turning, until pink all over.",
+        "Squeeze in the lemon juice and stir in the chopped parsley.",
+        "Spoon the prawns and garlic butter over the rice."
+      ]
+    },
+    {
+      "external_id": "cwm-148",
+      "name": "Easy Pea and Parmesan Risotto",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "rice",
+          "measure_value": "200g risotto or short-grain"
+        },
+        {
+          "ingredient_name": "frozen peas",
+          "measure_value": "1 cup"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "vegetable stock",
+          "measure_value": "1 litre hot"
+        },
+        {
+          "ingredient_name": "parmesan",
+          "measure_value": "50g grated"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Finely chop the onion and soften it in half the butter for 5 minutes.",
+        "Stir in the rice for 1 minute until coated.",
+        "Add a ladle of hot stock and stir until absorbed. Keep adding stock a ladle at a time, stirring, for about 18 minutes.",
+        "Add the peas with the last ladle of stock and cook until the rice is creamy and just tender.",
+        "Stir in the parmesan and the rest of the butter and season."
+      ]
+    },
+    {
+      "external_id": "cwm-149",
+      "name": "Simple Mushroom Risotto",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "rice",
+          "measure_value": "200g risotto or short-grain"
+        },
+        {
+          "ingredient_name": "mushrooms",
+          "measure_value": "250g"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "vegetable stock",
+          "measure_value": "1 litre hot"
+        },
+        {
+          "ingredient_name": "parmesan",
+          "measure_value": "50g grated"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Slice the mushrooms and fry them in half the butter over high heat until golden. Set aside.",
+        "Soften the chopped onion and garlic in the rest of the butter for 5 minutes.",
+        "Stir in the rice for 1 minute, then add the stock a ladle at a time, stirring, until absorbed, for about 18-20 minutes.",
+        "Stir the mushrooms back in with the parmesan.",
+        "Season and leave to rest for 2 minutes before serving."
+      ]
+    },
+    {
+      "external_id": "cwm-150",
+      "name": "Honey Garlic Pork Chops",
+      "source_category": "Pork",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "pork chops",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "honey",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "soy sauce",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "rice",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Cook the rice according to the packet.",
+        "Season the chops and fry in the oil for 4-5 minutes on each side until cooked through.",
+        "Mix the honey, soy sauce and grated garlic.",
+        "Lower the heat, pour the sauce into the pan and let it bubble for 1-2 minutes, turning the chops to coat.",
+        "Serve the chops with rice and spoon over the sauce."
+      ]
+    },
+    {
+      "external_id": "cwm-151",
+      "name": "Ham, Leek and Potato Bake",
+      "source_category": "Pork",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "ham",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "leek",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "700g"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "300ml"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "100g grated"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 190C (170C fan). Peel and thinly slice the potatoes and boil them for 5 minutes, then drain.",
+        "Slice the leeks and soften in the butter for 8 minutes.",
+        "Layer potatoes, leeks, torn ham and most of the cheese in a baking dish.",
+        "Pour over the milk, season and top with the rest of the cheese.",
+        "Bake for 35-40 minutes until the potatoes are tender and the top is golden."
+      ]
+    },
+    {
+      "external_id": "cwm-152",
+      "name": "Bubble and Squeak with Bacon",
+      "source_category": "Pork",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner",
+        "breakfast"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "500g"
+        },
+        {
+          "ingredient_name": "cabbage",
+          "measure_value": "1/4"
+        },
+        {
+          "ingredient_name": "bacon",
+          "measure_value": "4 rashers"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Boil the peeled, chopped potatoes for 15 minutes, then drain and roughly mash. Leftover mash works too.",
+        "Shred the cabbage and boil it for 3 minutes, then drain well.",
+        "Fry the chopped bacon and onion in the oil for 6 minutes.",
+        "Add the mash and cabbage, press down into a flat cake and cook for 5 minutes until crusty underneath.",
+        "Turn it over in sections and cook for another 5 minutes."
+      ]
+    },
+    {
+      "external_id": "cwm-153",
+      "name": "Sausage and Lentil Stew",
+      "source_category": "Pork",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "sausages",
+          "measure_value": "6"
+        },
+        {
+          "ingredient_name": "lentils",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "canned tomatoes",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "carrots",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Brown the sausages in the oil, then slice them into chunks.",
+        "Add the chopped onion, carrots and garlic and cook for 5 minutes.",
+        "Stir in the rinsed lentils, tomatoes and 500ml water.",
+        "Simmer for 30 minutes until the lentils are tender, adding water if it gets too thick.",
+        "Season and serve with bread."
+      ]
+    },
+    {
+      "external_id": "cwm-154",
+      "name": "Chicken and Mushroom Puff Pie",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chicken thighs",
+          "measure_value": "500g boneless"
+        },
+        {
+          "ingredient_name": "mushrooms",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "puff pastry",
+          "measure_value": "1 sheet"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "200ml"
+        },
+        {
+          "ingredient_name": "chicken stock",
+          "measure_value": "200ml"
+        },
+        {
+          "ingredient_name": "plain flour",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan). Dice the chicken and slice the mushrooms and onion.",
+        "Brown the chicken in a little oil, then add the onion and mushrooms for 5 minutes.",
+        "Stir in the flour, then gradually add the stock and milk and simmer for 10 minutes until thick. Season.",
+        "Spoon into a pie dish and cover with the pastry, pressing the edges down.",
+        "Cut a small slit in the top and bake for 25 minutes until puffed and golden."
+      ]
+    },
+    {
+      "external_id": "cwm-155",
+      "name": "Easy Butter Chicken",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chicken thighs",
+          "measure_value": "500g boneless"
+        },
+        {
+          "ingredient_name": "passata",
+          "measure_value": "400g"
+        },
+        {
+          "ingredient_name": "greek yogurt",
+          "measure_value": "4 tbsp"
+        },
+        {
+          "ingredient_name": "garam masala",
+          "measure_value": "2 tsp"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "3 cloves"
+        },
+        {
+          "ingredient_name": "ginger",
+          "measure_value": "thumb-sized piece"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Cut the chicken into chunks and mix with half the yogurt and half the garam masala.",
+        "Melt the butter in a pan and cook the grated garlic and ginger for 1 minute.",
+        "Add the chicken and cook for 5 minutes.",
+        "Stir in the passata and the rest of the garam masala and simmer for 15 minutes.",
+        "Take off the heat, stir in the rest of the yogurt and serve with rice or naan."
+      ]
+    },
+    {
+      "external_id": "cwm-156",
+      "name": "Chicken and Broccoli Pasta",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "penne rigate",
+          "measure_value": "250g"
+        },
+        {
+          "ingredient_name": "chicken breast",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "broccoli",
+          "measure_value": "1 head"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "parmesan",
+          "measure_value": "40g grated"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Cook the pasta according to the packet, adding the broccoli florets for the last 3 minutes. Keep a mug of cooking water.",
+        "Slice the chicken and fry in the oil for 6-7 minutes until cooked through.",
+        "Add the sliced garlic for 1 minute.",
+        "Add the drained pasta and broccoli, the parmesan and a splash of cooking water and toss well.",
+        "Season with salt and pepper."
+      ]
+    },
+    {
+      "external_id": "cwm-157",
+      "name": "Sweet Chilli Chicken Noodles",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "egg noodles",
+          "measure_value": "2 nests"
+        },
+        {
+          "ingredient_name": "chicken breast",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "sweet chilli sauce",
+          "measure_value": "4 tbsp"
+        },
+        {
+          "ingredient_name": "red pepper",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "scallions",
+          "measure_value": "3"
+        },
+        {
+          "ingredient_name": "soy sauce",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Cook the noodles according to the packet and drain.",
+        "Slice the chicken and pepper and stir-fry the chicken in the oil for 5 minutes.",
+        "Add the pepper and cook for 2 minutes.",
+        "Add the noodles, sweet chilli sauce and soy sauce and toss until hot.",
+        "Scatter with sliced scallions."
+      ]
+    },
+    {
+      "external_id": "cwm-158",
+      "name": "Peanut Satay Chicken",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chicken breast",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "peanut butter",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "soy sauce",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "coconut milk",
+          "measure_value": "1/2 can"
+        },
+        {
+          "ingredient_name": "lime",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "rice",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Cook the rice according to the packet.",
+        "Cut the chicken into strips and fry in the oil for 6-7 minutes until cooked through.",
+        "Whisk the peanut butter, soy sauce, coconut milk and lime juice together.",
+        "Pour the sauce over the chicken and simmer for 2-3 minutes until thick.",
+        "Serve over the rice."
+      ]
+    },
+    {
+      "external_id": "cwm-159",
+      "name": "Easy Chicken Parmigiana",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chicken breast",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "breadcrumbs",
+          "measure_value": "60g"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "passata",
+          "measure_value": "300g"
+        },
+        {
+          "ingredient_name": "mozzarella",
+          "measure_value": "1 ball"
+        },
+        {
+          "ingredient_name": "dried oregano",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan). Bash the chicken until about 1cm thick.",
+        "Dip in beaten egg, then breadcrumbs, and fry in the oil for 3 minutes on each side until golden.",
+        "Put the chicken in a baking dish.",
+        "Spoon over the passata mixed with oregano and salt, and top with sliced mozzarella.",
+        "Bake for 15 minutes until the cheese is bubbling and the chicken is cooked through."
+      ]
+    },
+    {
+      "external_id": "cwm-160",
+      "name": "Chicken Legs with Sweet Potato Wedges",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chicken legs",
+          "measure_value": "4"
+        },
+        {
+          "ingredient_name": "sweet potatoes",
+          "measure_value": "3"
+        },
+        {
+          "ingredient_name": "red onions",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "paprika",
+          "measure_value": "2 tsp"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan).",
+        "Cut the sweet potatoes into wedges and the onions into quarters.",
+        "Toss them with half the oil, half the paprika and salt in a roasting tin.",
+        "Rub the chicken with the rest of the oil and paprika, season and place on top.",
+        "Roast for 45-50 minutes until the chicken is crisp and cooked through."
+      ]
+    },
+    {
+      "external_id": "cwm-161",
+      "name": "Potato and Pea Curry",
+      "source_category": "Vegan",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "600g"
+        },
+        {
+          "ingredient_name": "frozen peas",
+          "measure_value": "1 cup"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "canned tomatoes",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "curry powder",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "rice",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Peel the potatoes and cut into small cubes. Chop the onion.",
+        "Soften the onion in the oil for 5 minutes, then stir in the curry powder for 1 minute.",
+        "Add the potatoes, tomatoes and 200ml water. Cover and simmer for 20 minutes until the potatoes are tender.",
+        "Stir in the peas and cook for 3 minutes. Season with salt.",
+        "Serve with cooked rice."
+      ]
+    },
+    {
+      "external_id": "cwm-162",
+      "name": "Lemony Zucchini Spaghetti",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "spaghetti",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "zucchini",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "lemon",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "parmesan",
+          "measure_value": "40g grated"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Cook the spaghetti according to the packet, keeping a mug of cooking water.",
+        "Coarsely grate the zucchini.",
+        "Fry the sliced garlic in the oil for 1 minute, then add the zucchini and cook for 4 minutes.",
+        "Add the drained pasta, lemon zest and juice, parmesan and a splash of cooking water.",
+        "Toss well and season with plenty of black pepper."
+      ]
+    },
+    {
+      "external_id": "cwm-163",
+      "name": "Roasted Vegetable Couscous with Feta",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "couscous",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "zucchini",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "red pepper",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "red onions",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "chickpeas",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "feta",
+          "measure_value": "100g"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "3 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan).",
+        "Chop the zucchini, peppers and onion into chunks and toss with the drained chickpeas, oil and salt on a tray.",
+        "Roast for 25-30 minutes until soft and charred at the edges.",
+        "Meanwhile, put the couscous in a bowl, pour over 250ml boiling water, cover for 5 minutes and fluff with a fork.",
+        "Mix the vegetables into the couscous and crumble over the feta."
+      ]
+    },
+    {
+      "external_id": "cwm-164",
+      "name": "Roasted Butternut Squash Soup",
+      "source_category": "Vegan",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "butternut squash",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "vegetable stock",
+          "measure_value": "1 litre"
+        },
+        {
+          "ingredient_name": "bread",
+          "measure_value": "to serve"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan).",
+        "Peel, deseed and chop the squash. Toss it with the quartered onion, garlic cloves and oil on a tray.",
+        "Roast for 35 minutes until soft and caramelised.",
+        "Tip everything into a pan with the stock, simmer for 5 minutes and blend until smooth.",
+        "Season and serve with crusty bread."
+      ]
+    },
+    {
+      "external_id": "cwm-165",
+      "name": "Mushroom Stroganoff",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "mushrooms",
+          "measure_value": "400g"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "sour cream",
+          "measure_value": "150ml"
+        },
+        {
+          "ingredient_name": "paprika",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "rice",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Cook the rice according to the packet.",
+        "Slice the mushrooms and onion.",
+        "Melt the butter and cook the onion for 5 minutes, then add the mushrooms and garlic and cook for 8 minutes until browned.",
+        "Stir in the paprika, then the sour cream and a splash of water, and heat gently without boiling.",
+        "Season and serve over the rice."
+      ]
+    },
+    {
+      "external_id": "cwm-166",
+      "name": "Crispy Tofu and Broccoli Stir-Fry",
+      "source_category": "Vegan",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "tofu",
+          "measure_value": "400g firm"
+        },
+        {
+          "ingredient_name": "broccoli",
+          "measure_value": "1 head"
+        },
+        {
+          "ingredient_name": "soy sauce",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "honey",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "rice",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Cook the rice according to the packet.",
+        "Pat the tofu dry with kitchen paper and cut into cubes.",
+        "Fry the tofu in the oil over medium-high heat for 8-10 minutes, turning, until crisp all over.",
+        "Add the broccoli florets, garlic and 2 tablespoons of water and stir-fry for 4 minutes.",
+        "Stir in the soy sauce and honey and toss to coat. Serve over the rice."
+      ]
+    },
+    {
+      "external_id": "cwm-167",
+      "name": "Sweet Potato and Black Bean Chilli",
+      "source_category": "Vegan",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "sweet potatoes",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "black beans",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "canned tomatoes",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "chilli powder",
+          "measure_value": "2 tsp"
+        },
+        {
+          "ingredient_name": "cumin",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Peel the sweet potatoes and cut into small cubes. Chop the onion.",
+        "Soften the onion in the oil for 5 minutes, then stir in the chilli powder and cumin.",
+        "Add the sweet potato, tomatoes and 200ml water.",
+        "Simmer for 20 minutes until the sweet potato is tender.",
+        "Add the drained beans, heat through and season. Serve with rice or tortilla chips."
+      ]
+    },
+    {
+      "external_id": "cwm-168",
+      "name": "Black Bean Burgers",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "black beans",
+          "measure_value": "2 cans"
+        },
+        {
+          "ingredient_name": "breadcrumbs",
+          "measure_value": "60g"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "cumin",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "bun",
+          "measure_value": "4"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Drain the beans, pat them dry and mash them in a bowl, leaving some texture.",
+        "Finely chop the onion and mix it in with the breadcrumbs, egg, cumin and salt.",
+        "Shape into 4 patties and chill for 15 minutes if you have time.",
+        "Fry in the oil over medium heat for 4 minutes on each side until crisp.",
+        "Serve in toasted buns with your favourite toppings."
+      ]
+    },
+    {
+      "external_id": "cwm-169",
+      "name": "Easy Cheese and Onion Quiche",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "ready rolled shortcrust pastry",
+          "measure_value": "1 sheet"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "3"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "250ml"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "120g grated"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 190C (170C fan) and line a tart tin with the pastry.",
+        "Prick the base, line with baking paper and baking beans or rice and bake for 15 minutes. Remove the paper and beans.",
+        "Meanwhile, slice the onion and cook it in the butter for 10 minutes until soft.",
+        "Whisk the eggs and milk with salt and pepper. Scatter the onion and cheese in the pastry case and pour over the egg.",
+        "Lower the oven to 170C (150C fan) and bake for 30-35 minutes until just set."
+      ]
+    },
+    {
+      "external_id": "cwm-170",
+      "name": "Cauliflower Cheese",
+      "source_category": "Side",
+      "dish_role": "side",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "cauliflower",
+          "measure_value": "1 head"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "500ml"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "120g grated"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "plain flour",
+          "measure_value": "3 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan).",
+        "Cut the cauliflower into florets and boil for 5 minutes until just tender. Drain well and put in a baking dish.",
+        "Melt the butter, stir in the flour for 1 minute, then gradually whisk in the milk until thick.",
+        "Stir in most of the cheese and season, then pour over the cauliflower.",
+        "Top with the rest of the cheese and bake for 20-25 minutes until golden."
+      ]
+    },
+    {
+      "external_id": "cwm-171",
+      "name": "Classic Shepherd's Pie",
+      "source_category": "Lamb",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "lamb mince",
+          "measure_value": "500g"
+        },
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "800g"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "carrots",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "frozen peas",
+          "measure_value": "1/2 cup"
+        },
+        {
+          "ingredient_name": "beef stock",
+          "measure_value": "300ml"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan). Peel and boil the potatoes for 15-20 minutes until tender.",
+        "Brown the lamb, then add the chopped onion and diced carrots and cook for 5 minutes.",
+        "Pour in the stock and simmer for 15 minutes until thick. Stir in the peas and season.",
+        "Drain the potatoes and mash with the butter.",
+        "Spoon the lamb into a dish, spread the mash on top and bake for 25 minutes until golden."
+      ]
+    },
+    {
+      "external_id": "cwm-172",
+      "name": "Steak and Oven Chips with Garlic Butter",
+      "source_category": "Beef",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "sirloin steak",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "600g"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "1 clove"
+        },
+        {
+          "ingredient_name": "parsley",
+          "measure_value": "1 tbsp chopped"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "2 tbsp softened"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 220C (200C fan). Cut the potatoes into chips, toss with the oil and salt and roast for 35-40 minutes, turning halfway.",
+        "Mash the butter with the crushed garlic and parsley.",
+        "Take the steaks out of the fridge 15 minutes before cooking and season well.",
+        "Cook in a very hot pan for 2-3 minutes on each side for medium-rare, then rest for 5 minutes.",
+        "Serve the steaks topped with garlic butter alongside the chips."
+      ]
+    },
+    {
+      "external_id": "cwm-173",
+      "name": "Simple Beef and Carrot Stew",
+      "source_category": "Beef",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "beef",
+          "measure_value": "600g stewing"
+        },
+        {
+          "ingredient_name": "carrots",
+          "measure_value": "4"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "500g"
+        },
+        {
+          "ingredient_name": "beef stock",
+          "measure_value": "800ml"
+        },
+        {
+          "ingredient_name": "plain flour",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Cut the beef into chunks, toss in the seasoned flour and brown in batches in the oil.",
+        "Add the chopped onions and cook for 5 minutes.",
+        "Pour in the stock, cover and simmer gently for 1 hour 30 minutes.",
+        "Add the chunks of carrot and potato and simmer for 30-40 minutes more until everything is tender.",
+        "Season well before serving."
+      ]
+    },
+    {
+      "external_id": "cwm-174",
+      "name": "Easy Meatloaf",
+      "source_category": "Beef",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "minced beef",
+          "measure_value": "500g"
+        },
+        {
+          "ingredient_name": "breadcrumbs",
+          "measure_value": "50g"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "tomato ketchup",
+          "measure_value": "5 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 180C (160C fan) and line a loaf tin with baking paper.",
+        "Finely chop the onion and mix it with the beef, breadcrumbs, egg, 2 tablespoons of ketchup and plenty of salt and pepper.",
+        "Press into the tin.",
+        "Spread the rest of the ketchup over the top.",
+        "Bake for 50-60 minutes until cooked through. Rest for 10 minutes before slicing."
+      ]
+    },
+    {
+      "external_id": "cwm-175",
+      "name": "Beef and Bean Burritos",
+      "source_category": "Beef",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "minced beef",
+          "measure_value": "400g"
+        },
+        {
+          "ingredient_name": "kidney beans",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "flour tortilla",
+          "measure_value": "4 large"
+        },
+        {
+          "ingredient_name": "rice",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "80g grated"
+        },
+        {
+          "ingredient_name": "salsa",
+          "measure_value": "4 tbsp"
+        }
+      ],
+      "instructions": [
+        "Cook the rice according to the packet.",
+        "Brown the beef in a dry pan, then add the drained beans and half the salsa and simmer for 5 minutes.",
+        "Warm the tortillas.",
+        "Fill each with rice, beef and beans, cheese and the rest of the salsa.",
+        "Fold in the sides and roll up tightly."
+      ]
+    },
+    {
+      "external_id": "cwm-176",
+      "name": "Pantry Puttanesca",
+      "source_category": "Pasta",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "spaghetti",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "canned tomatoes",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "black olives",
+          "measure_value": "1 handful"
+        },
+        {
+          "ingredient_name": "capers",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "2 cloves"
+        },
+        {
+          "ingredient_name": "chilli flakes",
+          "measure_value": "1/2 tsp"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Cook the spaghetti according to the packet.",
+        "Fry the sliced garlic and chilli flakes in the oil for 1 minute.",
+        "Add the tomatoes, olives and capers and simmer for 10 minutes.",
+        "Toss the drained pasta in the sauce.",
+        "Season with black pepper; the olives and capers are already salty."
+      ]
+    },
+    {
+      "external_id": "cwm-177",
+      "name": "Chickpea Stew with Couscous",
+      "source_category": "Vegan",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chickpeas",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "canned tomatoes",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "carrots",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "cumin",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "couscous",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Chop the onion and slice the carrots.",
+        "Soften them in the oil for 8 minutes, then stir in the cumin.",
+        "Add the tomatoes, drained chickpeas and 200ml water and simmer for 15 minutes.",
+        "Meanwhile, cover the couscous with 200ml boiling water for 5 minutes and fluff with a fork.",
+        "Season the stew and serve over the couscous."
+      ]
+    },
+    {
+      "external_id": "cwm-178",
+      "name": "Lentil Cottage Pie",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "lentils",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "800g"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "carrots",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "canned tomatoes",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "vegetable stock",
+          "measure_value": "400ml"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan). Peel and boil the potatoes until tender.",
+        "Soften the chopped onion and carrots in a little oil for 8 minutes.",
+        "Add the rinsed lentils, tomatoes and stock and simmer for 25 minutes until thick.",
+        "Mash the potatoes with the butter and season.",
+        "Spoon the lentils into a dish, top with mash and bake for 20-25 minutes."
+      ]
+    },
+    {
+      "external_id": "cwm-179",
+      "name": "BBQ Pork Chops with Corn",
+      "source_category": "Pork",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "pork chops",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "barbeque sauce",
+          "measure_value": "4 tbsp"
+        },
+        {
+          "ingredient_name": "corn on the cob",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "400g"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan). Cut the potatoes into wedges, toss with the oil and salt and roast for 35 minutes.",
+        "Boil the corn for 6-8 minutes and drain.",
+        "Fry the chops in a hot pan for 4 minutes on each side.",
+        "Brush with the barbecue sauce and cook for 1 more minute on each side until sticky.",
+        "Serve with the wedges and buttered corn."
+      ]
+    },
+    {
+      "external_id": "cwm-180",
+      "name": "Chicken Burrito Bowl",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chicken breast",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "rice",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "black beans",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "sweetcorn",
+          "measure_value": "1/2 can"
+        },
+        {
+          "ingredient_name": "salsa",
+          "measure_value": "4 tbsp"
+        },
+        {
+          "ingredient_name": "cumin",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Cook the rice according to the packet.",
+        "Rub the chicken with cumin, salt and oil and fry for 6-7 minutes on each side until cooked through. Slice.",
+        "Warm the drained beans and sweetcorn in a pan.",
+        "Divide the rice between bowls and top with chicken, beans, corn and salsa."
+      ]
+    },
+    {
+      "external_id": "cwm-181",
+      "name": "BBQ Chicken Drumsticks with Coleslaw",
+      "source_category": "Chicken",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chicken drumsticks",
+          "measure_value": "8"
+        },
+        {
+          "ingredient_name": "barbeque sauce",
+          "measure_value": "6 tbsp"
+        },
+        {
+          "ingredient_name": "cabbage",
+          "measure_value": "1/4"
+        },
+        {
+          "ingredient_name": "carrots",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "mayonnaise",
+          "measure_value": "3 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan).",
+        "Season the drumsticks and roast for 30 minutes.",
+        "Brush generously with barbecue sauce and roast for 10-15 minutes more until sticky and cooked through.",
+        "Meanwhile, finely shred the cabbage and grate the carrot, then mix with the mayonnaise and a pinch of salt.",
+        "Serve the drumsticks with the coleslaw."
+      ]
+    },
+    {
+      "external_id": "cwm-182",
+      "name": "Creamy Salmon and Pea Pasta",
+      "source_category": "Seafood",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "penne rigate",
+          "measure_value": "250g"
+        },
+        {
+          "ingredient_name": "salmon",
+          "measure_value": "2 fillets"
+        },
+        {
+          "ingredient_name": "frozen peas",
+          "measure_value": "1 cup"
+        },
+        {
+          "ingredient_name": "cream cheese",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "lemon",
+          "measure_value": "1"
+        }
+      ],
+      "instructions": [
+        "Cook the pasta according to the packet, adding the peas for the last 2 minutes. Keep a mug of cooking water.",
+        "Meanwhile, pan-fry the salmon for 4 minutes on each side, then flake it, removing the skin.",
+        "Melt the cream cheese in the pasta pan with a splash of cooking water and the lemon zest and juice.",
+        "Add the pasta, peas and salmon and toss gently.",
+        "Season with plenty of black pepper."
+      ]
+    },
+    {
+      "external_id": "cwm-183",
+      "name": "Tuna Fried Rice",
+      "source_category": "Seafood",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "rice",
+          "measure_value": "2 cups cooked"
+        },
+        {
+          "ingredient_name": "tuna",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "frozen peas",
+          "measure_value": "1/2 cup"
+        },
+        {
+          "ingredient_name": "soy sauce",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "scallions",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oil in a large pan over high heat and stir-fry the peas for 1 minute.",
+        "Add the cold cooked rice and stir-fry for 3 minutes.",
+        "Push to one side and scramble the eggs in the space.",
+        "Add the drained tuna and soy sauce and toss everything together until hot.",
+        "Scatter with sliced scallions."
+      ]
+    },
+    {
+      "external_id": "cwm-184",
+      "name": "Baked Feta Pasta",
+      "source_category": "Vegetarian",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "penne rigate",
+          "measure_value": "250g"
+        },
+        {
+          "ingredient_name": "feta",
+          "measure_value": "200g block"
+        },
+        {
+          "ingredient_name": "cherry tomatoes",
+          "measure_value": "400g"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "3 cloves"
+        },
+        {
+          "ingredient_name": "basil",
+          "measure_value": "1 handful"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "3 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan).",
+        "Put the tomatoes and garlic in a baking dish, place the block of feta in the middle and drizzle with the oil.",
+        "Bake for 30 minutes until the tomatoes have burst.",
+        "Meanwhile, cook the pasta according to the packet.",
+        "Mash the feta and tomatoes into a sauce, stir in the drained pasta and torn basil."
+      ]
+    },
+    {
+      "external_id": "cwm-185",
+      "name": "Corn and Potato Chowder",
+      "source_category": "Pork",
+      "dish_role": "main",
+      "meal_types": [
+        "dinner",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "500g"
+        },
+        {
+          "ingredient_name": "sweetcorn",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "onion",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "bacon",
+          "measure_value": "3 rashers"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "300ml"
+        },
+        {
+          "ingredient_name": "vegetable stock",
+          "measure_value": "500ml"
+        }
+      ],
+      "instructions": [
+        "Chop the bacon and onion and fry them in a large pan for 6 minutes.",
+        "Add the diced potatoes and stock and simmer for 15 minutes until tender.",
+        "Mash some of the potatoes against the side of the pan to thicken the soup.",
+        "Add the drained sweetcorn and milk and heat through without boiling.",
+        "Season with salt and pepper and serve."
+      ]
+    },
+    {
+      "external_id": "cwm-186",
+      "name": "Baked Tortilla Nachos",
+      "source_category": "Vegetarian",
+      "dish_role": "snack",
+      "meal_types": [
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "corn tortillas",
+          "measure_value": "6"
+        },
+        {
+          "ingredient_name": "kidney beans",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "100g grated"
+        },
+        {
+          "ingredient_name": "salsa",
+          "measure_value": "4 tbsp"
+        },
+        {
+          "ingredient_name": "sour cream",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan).",
+        "Cut the tortillas into triangles, toss with the oil and a pinch of salt and bake on a tray for 8-10 minutes until crisp.",
+        "Scatter over the drained beans and the cheese.",
+        "Bake for 5 more minutes until the cheese melts.",
+        "Top with salsa and sour cream and eat straight away."
+      ]
+    },
+    {
+      "external_id": "cwm-187",
+      "name": "Easy Garlic Bread",
+      "source_category": "Side",
+      "dish_role": "side",
+      "meal_types": [
+        "snack",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "baguette",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "3 cloves"
+        },
+        {
+          "ingredient_name": "parsley",
+          "measure_value": "1 tbsp chopped"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "75g softened"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan).",
+        "Mash the butter with the crushed garlic, parsley and a pinch of salt.",
+        "Cut the baguette into thick slices without cutting all the way through.",
+        "Spread the garlic butter between the slices, wrap in foil and bake for 10 minutes.",
+        "Open the foil and bake for 5 more minutes until crisp."
+      ]
+    },
+    {
+      "external_id": "cwm-188",
+      "name": "Tomato Bruschetta",
+      "source_category": "Starter",
+      "dish_role": "snack",
+      "meal_types": [
+        "snack",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "baguette",
+          "measure_value": "1/2"
+        },
+        {
+          "ingredient_name": "tomatoes",
+          "measure_value": "3"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "1 clove"
+        },
+        {
+          "ingredient_name": "basil",
+          "measure_value": "1 handful"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Finely dice the tomatoes and mix them with torn basil, half the oil and a pinch of salt.",
+        "Slice the baguette, brush with the rest of the oil and toast under the grill until golden.",
+        "Rub each warm toast with the cut side of the garlic clove.",
+        "Spoon the tomatoes on top just before serving."
+      ]
+    },
+    {
+      "external_id": "cwm-189",
+      "name": "Crispy Paprika Potato Wedges",
+      "source_category": "Side",
+      "dish_role": "side",
+      "meal_types": [
+        "snack",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "600g"
+        },
+        {
+          "ingredient_name": "paprika",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "garlic powder",
+          "measure_value": "1/2 tsp"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "salt",
+          "measure_value": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 220C (200C fan).",
+        "Cut the potatoes into wedges, leaving the skin on.",
+        "Toss with the oil, paprika, garlic powder and salt.",
+        "Spread out on a tray in a single layer and roast for 35-40 minutes, turning halfway, until crisp."
+      ]
+    },
+    {
+      "external_id": "cwm-190",
+      "name": "Loaded Potato Skins",
+      "source_category": "Pork",
+      "dish_role": "snack",
+      "meal_types": [
+        "snack",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "potatoes",
+          "measure_value": "4 medium"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "80g grated"
+        },
+        {
+          "ingredient_name": "bacon",
+          "measure_value": "3 rashers"
+        },
+        {
+          "ingredient_name": "sour cream",
+          "measure_value": "4 tbsp"
+        },
+        {
+          "ingredient_name": "scallions",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Prick the potatoes and microwave for 10-12 minutes until soft, or bake at 200C for an hour.",
+        "Halve them and scoop out most of the flesh, leaving a thin layer (save the flesh for mash).",
+        "Brush the skins with oil and bake at 220C (200C fan) for 10 minutes until crisp.",
+        "Fry and chop the bacon, then fill the skins with cheese and bacon and bake for 5 more minutes.",
+        "Top with sour cream and sliced scallions."
+      ]
+    },
+    {
+      "external_id": "cwm-191",
+      "name": "Devilled Eggs",
+      "source_category": "Starter",
+      "dish_role": "snack",
+      "meal_types": [
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "6"
+        },
+        {
+          "ingredient_name": "mayonnaise",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "mustard",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "paprika",
+          "measure_value": "pinch"
+        },
+        {
+          "ingredient_name": "salt",
+          "measure_value": "pinch"
+        }
+      ],
+      "instructions": [
+        "Boil the eggs for 10 minutes, cool in cold water and peel.",
+        "Halve them lengthways and scoop the yolks into a bowl.",
+        "Mash the yolks with the mayonnaise, mustard and salt until smooth.",
+        "Spoon the mixture back into the whites and sprinkle with paprika."
+      ]
+    },
+    {
+      "external_id": "cwm-192",
+      "name": "Puff Pastry Pizza Pinwheels",
+      "source_category": "Pork",
+      "dish_role": "snack",
+      "meal_types": [
+        "snack",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "puff pastry",
+          "measure_value": "1 sheet"
+        },
+        {
+          "ingredient_name": "passata",
+          "measure_value": "4 tbsp"
+        },
+        {
+          "ingredient_name": "mozzarella",
+          "measure_value": "1 ball"
+        },
+        {
+          "ingredient_name": "ham",
+          "measure_value": "3 slices"
+        },
+        {
+          "ingredient_name": "dried oregano",
+          "measure_value": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan) and line a baking tray.",
+        "Unroll the pastry and spread with passata, leaving a border along one long edge.",
+        "Scatter over the oregano, chopped ham and grated or torn mozzarella.",
+        "Roll up tightly from the long edge and cut into 12 slices.",
+        "Lay them flat on the tray and bake for 15-18 minutes until golden."
+      ]
+    },
+    {
+      "external_id": "cwm-193",
+      "name": "Easy Sausage Rolls",
+      "source_category": "Pork",
+      "dish_role": "snack",
+      "meal_types": [
+        "snack",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "sausages",
+          "measure_value": "6"
+        },
+        {
+          "ingredient_name": "puff pastry",
+          "measure_value": "1 sheet"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "1 beaten"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan) and line a baking tray.",
+        "Squeeze the sausage meat out of the skins and shape it into a long sausage.",
+        "Cut the pastry in half lengthways, lay the meat along each strip and roll the pastry over to enclose it.",
+        "Brush with egg, cut into bite-sized rolls and place on the tray.",
+        "Bake for 20-25 minutes until golden and cooked through."
+      ]
+    },
+    {
+      "external_id": "cwm-194",
+      "name": "Crunchy Roasted Chickpeas",
+      "source_category": "Vegan",
+      "dish_role": "snack",
+      "meal_types": [
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "chickpeas",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "paprika",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "salt",
+          "measure_value": "1/2 tsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan).",
+        "Drain and rinse the chickpeas, then pat them very dry with kitchen paper.",
+        "Toss with the oil, paprika and salt.",
+        "Roast on a tray for 25-30 minutes, shaking halfway, until crunchy. They crisp up more as they cool."
+      ]
+    },
+    {
+      "external_id": "cwm-195",
+      "name": "Peanut Butter Apple Rings",
+      "source_category": "Snack",
+      "dish_role": "snack",
+      "meal_types": [
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "apples",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "peanut butter",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "raisins",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "oats",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Core the apple and slice it into thick rings.",
+        "Spread each ring with peanut butter.",
+        "Sprinkle with raisins and oats and eat straight away."
+      ]
+    },
+    {
+      "external_id": "cwm-196",
+      "name": "Peanut Butter Oat Energy Bites",
+      "source_category": "Snack",
+      "dish_role": "snack",
+      "meal_types": [
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "oats",
+          "measure_value": "100g"
+        },
+        {
+          "ingredient_name": "peanut butter",
+          "measure_value": "4 tbsp"
+        },
+        {
+          "ingredient_name": "honey",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "chocolate chips",
+          "measure_value": "3 tbsp"
+        }
+      ],
+      "instructions": [
+        "Mix all the ingredients in a bowl until they come together.",
+        "If the mixture is too dry add a little more peanut butter; if too sticky add more oats.",
+        "Roll into about 12 small balls.",
+        "Chill in the fridge for 30 minutes to firm up. Keep in the fridge for up to a week."
+      ]
+    },
+    {
+      "external_id": "cwm-197",
+      "name": "Tzatziki with Warm Pitta",
+      "source_category": "Vegetarian",
+      "dish_role": "snack",
+      "meal_types": [
+        "snack",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "greek yogurt",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "cucumber",
+          "measure_value": "1/2"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "1 small clove"
+        },
+        {
+          "ingredient_name": "mint",
+          "measure_value": "1 tbsp chopped"
+        },
+        {
+          "ingredient_name": "pita bread",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Grate the cucumber and squeeze out as much liquid as you can.",
+        "Stir it into the yogurt with the grated garlic, mint and a pinch of salt.",
+        "Drizzle with the olive oil.",
+        "Warm the pittas, cut into strips and serve for dipping."
+      ]
+    },
+    {
+      "external_id": "cwm-198",
+      "name": "Quick Guacamole with Tortilla Chips",
+      "source_category": "Vegan",
+      "dish_role": "snack",
+      "meal_types": [
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "avocado",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "lime",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "tomatoes",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "red onions",
+          "measure_value": "1/4"
+        },
+        {
+          "ingredient_name": "corn tortillas",
+          "measure_value": "4"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan). Cut the tortillas into triangles, toss with the oil and salt and bake for 8-10 minutes until crisp.",
+        "Mash the avocados with the lime juice and a pinch of salt.",
+        "Finely dice the tomato and onion and stir them in.",
+        "Serve the guacamole with the warm tortilla chips."
+      ]
+    },
+    {
+      "external_id": "cwm-199",
+      "name": "Banana Oat Cookies",
+      "source_category": "Dessert",
+      "dish_role": "snack",
+      "meal_types": [
+        "snack",
+        "breakfast"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "banana",
+          "measure_value": "2 ripe"
+        },
+        {
+          "ingredient_name": "oats",
+          "measure_value": "120g"
+        },
+        {
+          "ingredient_name": "chocolate chips",
+          "measure_value": "3 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 180C (160C fan) and line a baking tray.",
+        "Mash the bananas well, then stir in the oats and chocolate chips.",
+        "Drop spoonfuls onto the tray and flatten slightly.",
+        "Bake for 12-15 minutes until golden at the edges. Cool on the tray."
+      ]
+    },
+    {
+      "external_id": "cwm-200",
+      "name": "Berry Yogurt Bark",
+      "source_category": "Dessert",
+      "dish_role": "snack",
+      "meal_types": [
+        "snack",
+        "dessert"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "greek yogurt",
+          "measure_value": "300g"
+        },
+        {
+          "ingredient_name": "frozen mixed berries",
+          "measure_value": "1 cup"
+        },
+        {
+          "ingredient_name": "honey",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Line a small tray with baking paper.",
+        "Stir the honey into the yogurt and spread it over the tray about 1cm thick.",
+        "Scatter the berries over the top and press them in lightly.",
+        "Freeze for at least 3 hours, then break into pieces. Keep in the freezer."
+      ]
+    },
+    {
+      "external_id": "cwm-201",
+      "name": "Easy Cheese Scones",
+      "source_category": "Vegetarian",
+      "dish_role": "snack",
+      "meal_types": [
+        "snack",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "self-raising flour",
+          "measure_value": "250g"
+        },
+        {
+          "ingredient_name": "cheddar cheese",
+          "measure_value": "100g grated"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "150ml"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "50g cold"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 220C (200C fan) and line a baking tray.",
+        "Rub the butter into the flour with your fingertips until it looks like breadcrumbs, then stir in most of the cheese.",
+        "Add the milk and mix to a soft dough.",
+        "Pat out to about 3cm thick and cut out 8 rounds.",
+        "Top with the rest of the cheese and bake for 12-15 minutes until risen and golden."
+      ]
+    },
+    {
+      "external_id": "cwm-202",
+      "name": "Cinnamon Sugar Tortilla Crisps",
+      "source_category": "Snack",
+      "dish_role": "snack",
+      "meal_types": [
+        "snack",
+        "dessert"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "flour tortilla",
+          "measure_value": "3"
+        },
+        {
+          "ingredient_name": "cinnamon",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "sugar",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "2 tbsp melted"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan) and line a baking tray.",
+        "Mix the sugar and cinnamon.",
+        "Brush the tortillas with melted butter and sprinkle generously with the cinnamon sugar.",
+        "Cut each tortilla into 8 triangles and spread them out on the tray.",
+        "Bake for 8-10 minutes until crisp and golden. They crisp up more as they cool."
+      ]
+    },
+    {
+      "external_id": "cwm-203",
+      "name": "Spiced Sweet Potato Fries",
+      "source_category": "Side",
+      "dish_role": "side",
+      "meal_types": [
+        "snack",
+        "dinner"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "sweet potatoes",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "paprika",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "cornstarch",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 220C (200C fan).",
+        "Cut the sweet potatoes into thin fries.",
+        "Toss with the cornstarch first, then the oil, paprika and a pinch of salt.",
+        "Spread out on a lined tray so they don't touch and roast for 25-30 minutes, turning halfway, until crisp at the edges."
+      ]
+    },
+    {
+      "external_id": "cwm-204",
+      "name": "White Bean Dip with Pitta",
+      "source_category": "Vegan",
+      "dish_role": "snack",
+      "meal_types": [
+        "snack",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "cannellini beans",
+          "measure_value": "1 can"
+        },
+        {
+          "ingredient_name": "garlic",
+          "measure_value": "1 clove"
+        },
+        {
+          "ingredient_name": "lemon",
+          "measure_value": "1/2"
+        },
+        {
+          "ingredient_name": "pita bread",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "olive oil",
+          "measure_value": "3 tbsp"
+        }
+      ],
+      "instructions": [
+        "Drain the beans, keeping a little of the liquid.",
+        "Blend or mash the beans with the garlic, lemon juice, olive oil and salt until smooth, adding a splash of the liquid if needed.",
+        "Warm the pittas and cut into strips.",
+        "Serve the dip with an extra drizzle of oil and the pitta for dipping."
+      ]
+    },
+    {
+      "external_id": "cwm-205",
+      "name": "Ham and Cream Cheese Pinwheels",
+      "source_category": "Pork",
+      "dish_role": "snack",
+      "meal_types": [
+        "snack",
+        "lunch"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "flour tortilla",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "cream cheese",
+          "measure_value": "4 tbsp"
+        },
+        {
+          "ingredient_name": "ham",
+          "measure_value": "4 slices"
+        },
+        {
+          "ingredient_name": "spinach",
+          "measure_value": "1 handful"
+        }
+      ],
+      "instructions": [
+        "Spread the cream cheese evenly over the tortillas.",
+        "Lay the ham and spinach on top.",
+        "Roll up tightly and wrap in cling film. Chill for 20 minutes if you have time.",
+        "Trim the ends and slice into rounds."
+      ]
+    },
+    {
+      "external_id": "cwm-206",
+      "name": "Chocolate Mug Cake",
+      "source_category": "Dessert",
+      "dish_role": "dessert",
+      "meal_types": [
+        "dessert"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "plain flour",
+          "measure_value": "4 tbsp"
+        },
+        {
+          "ingredient_name": "cocoa powder",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "sugar",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "baking powder",
+          "measure_value": "1/4 tsp"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Mix the flour, cocoa, sugar and baking powder in a large mug.",
+        "Stir in the milk and oil until smooth.",
+        "Microwave on high for 60-90 seconds until risen and just set on top.",
+        "Leave to cool for a minute before eating."
+      ]
+    },
+    {
+      "external_id": "cwm-207",
+      "name": "Simple Banana Bread",
+      "source_category": "Dessert",
+      "dish_role": "dessert",
+      "meal_types": [
+        "dessert",
+        "breakfast",
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "banana",
+          "measure_value": "3 ripe"
+        },
+        {
+          "ingredient_name": "plain flour",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "bicarbonate of soda",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "sugar",
+          "measure_value": "100g"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "100g melted"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 180C (160C fan) and line a loaf tin.",
+        "Mash the bananas, then whisk in the melted butter, sugar and eggs.",
+        "Fold in the flour, bicarbonate of soda and a pinch of salt.",
+        "Pour into the tin and bake for 50-60 minutes until a skewer comes out clean.",
+        "Cool in the tin for 10 minutes before turning out."
+      ]
+    },
+    {
+      "external_id": "cwm-208",
+      "name": "Simple Apple Crumble",
+      "source_category": "Dessert",
+      "dish_role": "dessert",
+      "meal_types": [
+        "dessert"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "apples",
+          "measure_value": "4"
+        },
+        {
+          "ingredient_name": "cinnamon",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "plain flour",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "100g cold"
+        },
+        {
+          "ingredient_name": "sugar",
+          "measure_value": "100g"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 190C (170C fan).",
+        "Peel, core and chop the apples, toss with the cinnamon and 2 tablespoons of the sugar and put them in a baking dish.",
+        "Rub the butter into the flour until it looks like breadcrumbs, then stir in the rest of the sugar.",
+        "Scatter the crumble over the apples.",
+        "Bake for 35-40 minutes until golden and bubbling."
+      ]
+    },
+    {
+      "external_id": "cwm-209",
+      "name": "Classic Chocolate Chip Cookies",
+      "source_category": "Dessert",
+      "dish_role": "dessert",
+      "meal_types": [
+        "dessert",
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "plain flour",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "chocolate chips",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "vanilla extract",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "bicarbonate of soda",
+          "measure_value": "1/2 tsp"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "125g softened"
+        },
+        {
+          "ingredient_name": "sugar",
+          "measure_value": "150g"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 180C (160C fan) and line two baking trays.",
+        "Beat the butter and sugar until creamy, then beat in the egg and vanilla.",
+        "Stir in the flour, bicarbonate of soda and a pinch of salt, then the chocolate chips.",
+        "Roll into walnut-sized balls and space them out on the trays.",
+        "Bake for 10-12 minutes until golden at the edges but still soft in the middle. Cool on the trays."
+      ]
+    },
+    {
+      "external_id": "cwm-210",
+      "name": "Chocolate Crispy Cakes",
+      "source_category": "Dessert",
+      "dish_role": "dessert",
+      "meal_types": [
+        "dessert",
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "rice krispies",
+          "measure_value": "100g"
+        },
+        {
+          "ingredient_name": "dark chocolate",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "golden syrup",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "50g"
+        }
+      ],
+      "instructions": [
+        "Melt the chocolate, golden syrup and butter in a bowl over a pan of simmering water, or in the microwave in short bursts.",
+        "Stir in the rice krispies until coated.",
+        "Spoon into 12 paper cases.",
+        "Chill for 1 hour until set."
+      ]
+    },
+    {
+      "external_id": "cwm-211",
+      "name": "Honey Lime Fruit Salad",
+      "source_category": "Dessert",
+      "dish_role": "dessert",
+      "meal_types": [
+        "dessert",
+        "snack",
+        "breakfast"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "strawberries",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "banana",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "apples",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "orange",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "honey",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "lime",
+          "measure_value": "1"
+        }
+      ],
+      "instructions": [
+        "Hull and halve the strawberries, slice the bananas and core and dice the apple.",
+        "Peel the oranges and cut into pieces.",
+        "Whisk the honey with the lime juice.",
+        "Toss the fruit in the dressing and serve straight away."
+      ]
+    },
+    {
+      "external_id": "cwm-212",
+      "name": "Easy Baked Apples",
+      "source_category": "Dessert",
+      "dish_role": "dessert",
+      "meal_types": [
+        "dessert"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "apples",
+          "measure_value": "4"
+        },
+        {
+          "ingredient_name": "raisins",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "cinnamon",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "honey",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 180C (160C fan).",
+        "Core the apples and score a line around the middle of each so they don't burst.",
+        "Mix the raisins, cinnamon and honey and stuff into the apples.",
+        "Put a little butter on top of each and bake in a dish for 30-40 minutes until soft."
+      ]
+    },
+    {
+      "external_id": "cwm-213",
+      "name": "Chocolate-Dipped Strawberries",
+      "source_category": "Dessert",
+      "dish_role": "dessert",
+      "meal_types": [
+        "dessert",
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "strawberries",
+          "measure_value": "300g"
+        },
+        {
+          "ingredient_name": "dark chocolate",
+          "measure_value": "100g"
+        }
+      ],
+      "instructions": [
+        "Line a tray with baking paper and make sure the strawberries are completely dry.",
+        "Melt the chocolate in a bowl over simmering water or in the microwave in short bursts.",
+        "Dip each strawberry halfway into the chocolate and let the excess drip off.",
+        "Place on the tray and chill for 20 minutes until set."
+      ]
+    },
+    {
+      "external_id": "cwm-214",
+      "name": "Cinnamon Bananas with Yogurt",
+      "source_category": "Dessert",
+      "dish_role": "dessert",
+      "meal_types": [
+        "dessert",
+        "breakfast"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "banana",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "greek yogurt",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "cinnamon",
+          "measure_value": "1/2 tsp"
+        },
+        {
+          "ingredient_name": "honey",
+          "measure_value": "1 tbsp"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Peel the bananas and halve them lengthways.",
+        "Melt the butter in a frying pan and fry the bananas cut-side down for 2 minutes until golden.",
+        "Turn them over, sprinkle with cinnamon and drizzle with honey, then cook for 1 more minute.",
+        "Serve warm with the yogurt."
+      ]
+    },
+    {
+      "external_id": "cwm-215",
+      "name": "Golden Syrup Flapjacks",
+      "source_category": "Dessert",
+      "dish_role": "dessert",
+      "meal_types": [
+        "dessert",
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "oats",
+          "measure_value": "250g"
+        },
+        {
+          "ingredient_name": "golden syrup",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "125g"
+        },
+        {
+          "ingredient_name": "sugar",
+          "measure_value": "100g"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 180C (160C fan) and line a 20cm square tin.",
+        "Melt the butter, sugar and golden syrup in a pan over low heat.",
+        "Stir in the oats and a pinch of salt until coated.",
+        "Press firmly into the tin and bake for 20-25 minutes until golden at the edges.",
+        "Cut into squares while warm, then leave to cool completely in the tin."
+      ]
+    },
+    {
+      "external_id": "cwm-216",
+      "name": "Fudgy Cocoa Brownies",
+      "source_category": "Dessert",
+      "dish_role": "dessert",
+      "meal_types": [
+        "dessert"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "dark chocolate",
+          "measure_value": "100g"
+        },
+        {
+          "ingredient_name": "cocoa powder",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "plain flour",
+          "measure_value": "60g"
+        },
+        {
+          "ingredient_name": "butter",
+          "measure_value": "125g"
+        },
+        {
+          "ingredient_name": "sugar",
+          "measure_value": "200g"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 180C (160C fan) and line a 20cm square tin.",
+        "Melt the butter and chocolate together, then stir in the sugar.",
+        "Beat in the eggs one at a time.",
+        "Sift in the flour, cocoa and a pinch of salt and fold until just combined.",
+        "Pour into the tin and bake for 20-25 minutes until just set with a slight wobble in the middle. Cool before cutting."
+      ]
+    },
+    {
+      "external_id": "cwm-217",
+      "name": "Lemon Yogurt Cake",
+      "source_category": "Dessert",
+      "dish_role": "dessert",
+      "meal_types": [
+        "dessert",
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "self-raising flour",
+          "measure_value": "200g"
+        },
+        {
+          "ingredient_name": "greek yogurt",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "eggs",
+          "measure_value": "2"
+        },
+        {
+          "ingredient_name": "lemon",
+          "measure_value": "1"
+        },
+        {
+          "ingredient_name": "sugar",
+          "measure_value": "150g"
+        },
+        {
+          "ingredient_name": "vegetable oil",
+          "measure_value": "80ml"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 180C (160C fan) and line a loaf tin.",
+        "Whisk the yogurt, eggs, sugar, oil and lemon zest together.",
+        "Fold in the flour until smooth.",
+        "Pour into the tin and bake for 40-45 minutes until a skewer comes out clean.",
+        "Mix the lemon juice with 2 tablespoons of sugar and spoon over the warm cake."
+      ]
+    },
+    {
+      "external_id": "cwm-218",
+      "name": "Quick Chocolate Pudding",
+      "source_category": "Dessert",
+      "dish_role": "dessert",
+      "meal_types": [
+        "dessert"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "milk",
+          "measure_value": "500ml"
+        },
+        {
+          "ingredient_name": "cocoa powder",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "cornstarch",
+          "measure_value": "3 tbsp"
+        },
+        {
+          "ingredient_name": "vanilla extract",
+          "measure_value": "1 tsp"
+        },
+        {
+          "ingredient_name": "sugar",
+          "measure_value": "4 tbsp"
+        }
+      ],
+      "instructions": [
+        "Whisk the cocoa, cornstarch and sugar together in a pan.",
+        "Gradually whisk in the milk until smooth.",
+        "Cook over medium heat, whisking constantly, until it bubbles and thickens, about 5 minutes.",
+        "Stir in the vanilla and pour into small bowls.",
+        "Serve warm, or chill for 2 hours until set."
+      ]
+    },
+    {
+      "external_id": "cwm-219",
+      "name": "Peanut Butter Banana Nice Cream",
+      "source_category": "Dessert",
+      "dish_role": "dessert",
+      "meal_types": [
+        "dessert",
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "banana",
+          "measure_value": "3 frozen"
+        },
+        {
+          "ingredient_name": "peanut butter",
+          "measure_value": "2 tbsp"
+        },
+        {
+          "ingredient_name": "milk",
+          "measure_value": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Slice the bananas and freeze them for at least 4 hours.",
+        "Blend the frozen banana with the peanut butter and milk, scraping down the sides, until smooth and creamy.",
+        "Eat straight away as soft-serve, or freeze for 1 hour for a firmer scoop."
+      ]
+    },
+    {
+      "external_id": "cwm-220",
+      "name": "Easy Jam Tarts",
+      "source_category": "Dessert",
+      "dish_role": "dessert",
+      "meal_types": [
+        "dessert",
+        "snack"
+      ],
+      "measurements": [
+        {
+          "ingredient_name": "ready rolled shortcrust pastry",
+          "measure_value": "1 sheet"
+        },
+        {
+          "ingredient_name": "jam",
+          "measure_value": "6 tbsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200C (180C fan) and grease a 12-hole tart tin.",
+        "Cut out 12 rounds of pastry and press them into the holes.",
+        "Spoon a teaspoon of jam into each one; don't overfill or it will bubble over.",
+        "Bake for 12-15 minutes until the pastry is golden. Let the jam cool before eating, as it gets very hot."
+      ]
     }
   ]
 }
