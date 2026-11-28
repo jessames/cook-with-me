@@ -1,4 +1,5 @@
 class MessagesController < ApplicationController
+  include CookingAssistant
 
   SYSTEM_PROMPT = <<~PROMPT
     You are a helpful cooking assistant.
@@ -26,13 +27,7 @@ class MessagesController < ApplicationController
     If you suggest a recipe modification, explain
     what should change and why.
 
-    Format your replies in Markdown so they are easy
-    to scan while cooking:
-    - Keep paragraphs to 1-3 sentences.
-    - Use bullet lists for options or substitutions.
-    - Use numbered lists for steps that happen in order.
-    - Bold key quantities, times and temperatures.
-    - Do not use headings or tables.
+    #{CookingAssistant::FORMAT_PROMPT}
 
     You have access to one tool:
       - instruction_update:
@@ -56,7 +51,8 @@ class MessagesController < ApplicationController
       params[:instruction_id]
     )
 
-    @messages = @cook_session.messages.order(:created_at)
+    @chat_owner = @cook_session
+    @messages = @cook_session.conversation.order(:created_at)
   end
 
   def create
@@ -64,7 +60,9 @@ class MessagesController < ApplicationController
 
     @message = Message.new(message_params)
     @message.cook_session = @cook_session
+    @message.suggestion_chat = @cook_session.suggestion_chat
     @message.role = "user"
+    @chat_owner = @cook_session
 
     if @message.instruction_id.present?
       @message.instruction = @cook_session.recipe.instructions.find(@message.instruction_id)
@@ -77,6 +75,7 @@ class MessagesController < ApplicationController
         role: "assistant",
         content: assistant_reply,
         cook_session: @cook_session,
+        suggestion_chat: @cook_session.suggestion_chat,
         instruction: @instruction
       )
 
@@ -94,36 +93,11 @@ class MessagesController < ApplicationController
   private
 
   def assistant_reply
-    @ruby_llm_chat = RubyLLM.chat
-    build_conversation_history
-
     tool = InstructionUpdateTool.new(cook_session: @cook_session, current_instruction: @instruction)
-    response = @ruby_llm_chat
-               .with_tools(tool)
-               .with_instructions(instructions)
-               .ask(@message.content)
-    response.content
-  rescue RubyLLM::Error => e
-    Rails.logger.error("Cooking assistant failed: #{e.class}: #{e.message}")
-    "Sorry, I couldn't answer just now. Please try again."
+    ask_cat(conversation: @cook_session.conversation, system_prompt: instructions, tools: [tool])
   ensure
     # Set even on failure: the tool may have saved before a later request failed.
     @instruction_updated = tool&.updated?
-  end
-
-  def build_conversation_history
-    @cook_session.messages
-                 .where.not(id: @message.id)
-                 .order(:created_at)
-                 .last(20)
-                 .each do |msg|
-      next if msg.content.blank?
-
-      @ruby_llm_chat.add_message(
-        role: msg.role.to_sym,
-        content: msg.content
-      )
-    end
   end
 
   def cooking_context
@@ -145,9 +119,7 @@ class MessagesController < ApplicationController
   end
 
   def ingredient_list
-    @cook_session.recipe.measurements.includes(:ingredient).map do |measurement|
-      [measurement.measure_value, measurement.measure_unit, measurement.ingredient.name].compact_blank.join(" ")
-    end.join("\n")
+    @cook_session.recipe.ingredient_lines.join("\n")
   end
 
   def step_list

@@ -1,8 +1,11 @@
-<%= form_with model: [@cook_session, message],
+<%= form_with model: [@chat_owner, message],
     html: { class: "d-flex gap-2 align-items-center" } do |f| %>
 
-  <%= f.hidden_field :instruction_id,
-      value: @instruction&.id %>
+  <% if @instruction %>
+    <%= f.hidden_field :instruction_id, value: @instruction.id %>
+  <% elsif @recipe %>
+    <%= hidden_field_tag :recipe_id, @recipe.id %>
+  <% end %>
 
   <%= f.text_field :content,
       class: "form-control form-control-lg",
