@@ -55,7 +55,7 @@ egg yolks,egg yolks,egg yolks,standalone,false,false,protein
 lemon zest,lemon zest,lemon zest,standalone,false,false,seasoning
 dulce de leche,dulce de leche,dulce de leche,standalone,false,false,seasoning
 desiccated coconut,shredded coconut,desiccated coconut,related_variant,false,false,seasoning
-red pepper,sweet peppers,red pepper,related_variant,true,false,produce
+red pepper,sweet peppers,red pepper,related_variant,false,false,produce
 tomato,fresh tomatoes,tomato,canonical,false,false,produce
 jalapeno,fresh hot chile,jalapeno,related_variant,false,false,aromatic
 semolina,semolina,semolina,canonical,false,false,starch
@@ -66,7 +66,7 @@ ground cumin,cumin,ground cumin,related_variant,false,false,seasoning
 thyme,thyme,thyme,related_variant,false,false,aromatic
 bay leaf,bay leaves,bay leaves,exact_equivalent,false,false,seasoning
 lemon juice,lemon juice,lemon juice,standalone,false,false,seasoning
-green pepper,sweet peppers,green pepper,related_variant,true,false,produce
+green pepper,sweet peppers,green pepper,related_variant,false,false,produce
 pepper,pepper,pepper,standalone,true,true,seasoning
 ground beef,ground beef,ground beef,canonical,false,false,protein
 parsley,fresh parsley,parsley,canonical,false,false,aromatic
@@ -117,7 +117,7 @@ ground nutmeg,nutmeg,ground nutmeg,canonical,false,false,seasoning
 cinnamon stick,cinnamon,cinnamon stick,related_variant,false,false,seasoning
 maple syrup,maple syrup,maple syrup,standalone,false,false,seasoning
 bacon,bacon,bacon,canonical,false,false,protein
-cheese,cheese,cheese,standalone,true,false,dairy
+cheese,cheddar,cheese,related_variant,false,false,dairy
 sesame seed,sesame seed,sesame seed,standalone,false,false,seasoning
 mascarpone,mascarpone,mascarpone,standalone,false,false,dairy
 greek yogurt,plain yogurt,greek yogurt,related_variant,false,false,dairy
@@ -154,7 +154,7 @@ saffron,saffron,saffron,standalone,false,false,seasoning
 white wine,white wine,white wine,canonical,false,false,seasoning
 seafood stock,seafood stock,seafood stock,standalone,false,false,seasoning
 squid,squid,squid,canonical,false,false,protein
-rice,rice,rice,standalone,true,false,starch
+rice,long grain rice,rice,canonical,false,false,starch
 condensed milk,condensed milk,sweetened condensed milk,exact_equivalent,false,false,dairy
 mixed beef cuts,beef cuts unspecified,mixed beef cuts,related_variant,false,false,protein
 chorizo,chorizo,chorizo,standalone,false,false,protein
@@ -180,7 +180,7 @@ natural yoghurt,plain yogurt,natural yoghurt,canonical,false,false,dairy
 baby new potatoes,potatoes,baby new potatoes,related_variant,false,false,starch
 hot chilli powder,ground chile,hot chilli powder,related_variant,false,false,seasoning
 cumin seeds,cumin,cumin seeds,canonical,false,false,seasoning
-tortillas,tortillas,tortillas,standalone,true,false,starch
+tortillas,wheat tortillas,tortillas,related_variant,false,false,starch
 chicken thighs,chicken meat,chicken thighs,related_variant,false,false,protein
 challots,shallots,shallots,exact_equivalent,false,false,aromatic
 cayenne pepper,ground chile,cayenne pepper,related_variant,false,false,seasoning
@@ -196,7 +196,7 @@ spring onions,scallions,scallions,exact_equivalent,false,false,aromatic
 pork shoulder,pork meat cuts,pork shoulder,related_variant,false,false,protein
 oyster sauce,oyster sauce,oyster sauce,standalone,false,false,seasoning
 honey,honey,honey,canonical,false,false,seasoning
-jasmine rice,aromatic long grain rice,jasmine rice,related_variant,false,false,starch
+jasmine rice,long grain rice,jasmine rice,related_variant,false,false,starch
 cucumber,cucumber,cucumber,standalone,false,false,produce
 cilantro leaves,cilantro,cilantro,exact_equivalent,false,false,aromatic
 tomatoes,fresh tomatoes,tomato,exact_equivalent,false,false,produce
@@ -233,9 +233,9 @@ nutmeg,nutmeg,nutmeg,related_variant,false,false,seasoning
 raspberries,raspberries,raspberries,standalone,false,false,produce
 rice noodles,rice noodles,rice noodles,canonical,false,false,starch
 sweet chilli sauce,sweet chilli sauce,sweet chilli sauce,standalone,false,false,seasoning
-bean sprouts,mung bean sprouts,bean sprouts,related_variant,true,false,produce
+bean sprouts,mung bean sprouts,mung bean sprouts,exact_equivalent,false,false,produce
 prawns,shrimp and prawns,shrimp,exact_equivalent,false,false,protein
-white fish,white fish fillets,white fish,related_variant,true,false,protein
+white fish,white fish fillets,white fish,related_variant,false,false,protein
 daikon radish,radishes,daikon radish,related_variant,false,false,produce
 ground turmeric,turmeric powder,turmeric powder,exact_equivalent,false,false,seasoning
 ground coriander,coriander seed,ground coriander,related_variant,false,false,seasoning
@@ -262,6 +262,7 @@ english mustard,prepared mustard,english mustard,related_variant,false,false,sea
 dry sherry,sherry,dry sherry,related_variant,false,false,seasoning
 sirloin steak,beef steaks,sirloin steak,canonical,false,false,protein
 broccoli,broccoli,broccoli,canonical,false,false,produce
+cauliflower,cauliflower,cauliflower,canonical,false,false,produce
 high heat cooking oil,neutral cooking oil,high heat cooking oil,related_variant,false,true,seasoning
 rapeseed oil,neutral cooking oil,rapeseed oil,related_variant,false,true,seasoning
 red wine,red wine,red wine,standalone,false,false,seasoning
@@ -292,7 +293,7 @@ egg wash,egg wash,egg wash,standalone,false,false,seasoning
 chimichurri sauce,chimichurri sauce,chimichurri sauce,standalone,false,false,seasoning
 sesame seed oil,sesame seed oil,sesame seed oil,standalone,false,false,seasoning
 starch,starch,starch,standalone,true,false,seasoning
-noodles,noodles,noodles,standalone,true,false,starch
+noodles,egg noodles,noodles,related_variant,false,false,starch
 minced garlic,fresh garlic,minced garlic,related_variant,false,false,aromatic
 mushrooms,fresh mushrooms,mushrooms,canonical,false,false,produce
 beef tenderloin,beef steaks,beef tenderloin,related_variant,false,false,protein
@@ -300,7 +301,7 @@ palm sugar,palm sugar,palm sugar,canonical,false,false,seasoning
 sea salt,salt,sea salt,related_variant,false,true,seasoning
 lettuce,lettuce,lettuce,canonical,false,false,produce
 kampot pepper,black pepper,kampot pepper,related_variant,false,false,seasoning
-basmati rice,aromatic long grain rice,basmati rice,canonical,false,false,starch
+basmati rice,long grain rice,basmati rice,related_variant,false,false,starch
 turmeric powder,turmeric powder,turmeric powder,canonical,false,false,seasoning
 star anise,star anise,star anise,standalone,false,false,seasoning
 coriander seeds,coriander seed,coriander seeds,canonical,false,false,seasoning
@@ -342,7 +343,7 @@ garlic powder,dried garlic,garlic powder,canonical,false,false,seasoning
 kielbasa,kielbasa,kielbasa,standalone,false,false,protein
 sauerkraut,sauerkraut,sauerkraut,canonical,false,false,seasoning
 marjoram,marjoram,marjoram,standalone,false,false,seasoning
-diced tomatoes,canned tomatoes,diced tomatoes,related_variant,true,false,produce
+diced tomatoes,canned tomatoes,canned tomatoes,exact_equivalent,false,false,produce
 white cabbage,headed cabbage,white cabbage,related_variant,false,false,produce
 german sausages,german sausages,german sausages,standalone,false,false,protein
 prunes,prunes,prunes,standalone,false,false,produce
@@ -482,12 +483,12 @@ dark chocolate chips,chocolate chips,dark chocolate chips,related_variant,false,
 unsweetened cocoa,cocoa powder,cocoa powder,exact_equivalent,false,false,seasoning
 milk chocolate,milk chocolate,milk chocolate,standalone,false,false,seasoning
 cacao,cocoa powder,cacao,related_variant,true,false,seasoning
-vanilla,vanilla flavoring,vanilla,related_variant,true,false,seasoning
+vanilla,vanilla flavoring,vanilla,related_variant,false,false,seasoning
 mars bar,mars bar,mars bar,standalone,false,false,seasoning
 rice krispies,rice krispies,rice krispies,standalone,false,false,starch
 golden caster sugar,granulated sugar,golden caster sugar,related_variant,false,false,seasoning
-plain chocolate,dark chocolate,plain chocolate,related_variant,true,false,seasoning
-cocoa,cocoa powder,cocoa,related_variant,true,false,seasoning
+plain chocolate,dark chocolate,dark chocolate,exact_equivalent,false,false,seasoning
+cocoa,cocoa powder,cocoa powder,exact_equivalent,false,false,seasoning
 freekeh,freekeh,freekeh,standalone,false,false,starch
 lamb,lamb cuts,lamb,canonical,false,false,protein
 zucchini,zucchini,zucchini,canonical,false,false,produce
@@ -525,7 +526,7 @@ freshly chopped parsley,fresh parsley,parsley,exact_equivalent,false,false,aroma
 cottage cheese,cottage cheese,cottage cheese,standalone,false,false,dairy
 mango,mango,mango,standalone,false,false,produce
 ice cubes,ice cubes,ice cubes,standalone,false,false,seasoning
-chopped tomatoes,canned tomatoes,chopped tomatoes,related_variant,true,false,produce
+chopped tomatoes,canned tomatoes,canned tomatoes,exact_equivalent,false,false,produce
 orange zest,orange zest,orange zest,standalone,false,false,seasoning
 tempura flour,tempura flour,tempura flour,standalone,false,false,starch
 italian fennel sausages,italian fennel sausages,italian fennel sausages,standalone,false,false,protein
@@ -765,7 +766,7 @@ lemongrass,lemongrass,lemongrass,canonical,false,false,aromatic
 blueberries,blueberries,blueberries,standalone,false,false,produce
 green papaya,green papaya,green papaya,standalone,false,false,produce
 unsalted peanuts,peanuts,unsalted peanuts,related_variant,false,false,seasoning
-oatmeal,oats,oatmeal,related_variant,true,false,starch
+oatmeal,oats,oatmeal,related_variant,false,false,starch
 unflavoured gelatin,gelatin,unflavoured gelatin,canonical,false,false,seasoning
 passion fruit pulp,passion fruit pulp,passion fruit pulp,standalone,false,false,produce
 panquehue cheese,panquehue cheese,panquehue cheese,standalone,false,false,dairy
@@ -786,7 +787,7 @@ unsalted pistachio,pistachios,unsalted pistachio,related_variant,false,false,sea
 oreo cream biscuits,oreo cream biscuits,oreo cream biscuits,standalone,false,false,starch
 sevaiiya,sevaiiya,sevaiiya,standalone,true,false,starch
 malai,malai,malai,standalone,true,false,dairy
-mixed peppers,sweet peppers,mixed peppers,related_variant,true,false,produce
+mixed peppers,sweet peppers,mixed peppers,related_variant,false,false,produce
 coco sugar,palm sugar,coco sugar,related_variant,false,false,seasoning
 bread rolls,bread,bread rolls,related_variant,false,false,starch
 stale bread,bread,stale bread,related_variant,false,false,starch
@@ -866,7 +867,7 @@ cashews,cashews,cashews,canonical,false,false,seasoning
 lean minced beef,ground beef,lean minced beef,related_variant,false,false,protein
 hot beef stock,beef stock,hot beef stock,related_variant,false,false,seasoning
 pinto beans,pinto beans,pinto beans,standalone,false,false,protein
-roasted pepper,sweet peppers,roasted pepper,related_variant,true,false,produce
+roasted pepper,sweet peppers,roasted pepper,related_variant,false,false,produce
 serrano ham,dry cured ham,serrano ham,related_variant,false,false,protein
 vine tomatoes,fresh tomatoes,vine tomatoes,related_variant,false,false,produce
 hot smoked paprika,smoked paprika,hot smoked paprika,related_variant,false,false,seasoning
@@ -875,8 +876,8 @@ italian seasoning,italian seasoning,italian seasoning,standalone,false,false,sea
 parmigiano-reggiano,parmesan,parmigiano-reggiano,related_variant,false,false,dairy
 can of chickpeas,chickpeas,can of chickpeas,related_variant,false,false,protein
 brown rice noodle,rice noodles,brown rice noodle,related_variant,false,false,starch
-fillet of steak,beef steaks,fillet of steak,related_variant,true,false,protein
-chinese cabbage,napa cabbage,chinese cabbage,related_variant,true,false,produce
+fillet of steak,beef steaks,beef tenderloin,exact_equivalent,false,false,protein
+chinese cabbage,napa cabbage,napa cabbage,exact_equivalent,false,false,produce
 tabasco sauce,hot sauce,tabasco sauce,related_variant,false,false,seasoning
 chicken drumsticks,chicken meat,chicken drumsticks,related_variant,false,false,protein
 medjool dates,dates,medjool dates,related_variant,false,false,produce
@@ -893,7 +894,7 @@ egg noodles,egg noodles,egg noodles,standalone,false,false,starch
 chinese leaf,napa cabbage,napa cabbage,exact_equivalent,false,false,produce
 thai green curry paste,thai green curry paste,thai green curry paste,standalone,false,false,seasoning
 udon noodles,udon noodles,udon noodles,standalone,false,false,starch
-lime leaves,makrut lime leaves,lime leaves,related_variant,true,false,aromatic
+lime leaves,makrut lime leaves,makrut lime leaves,exact_equivalent,false,false,aromatic
 thai fish sauce,fish sauce,thai fish sauce,related_variant,false,false,seasoning
 pork tenderloin,pork meat cuts,pork tenderloin,related_variant,false,false,protein
 raw frozen prawns,shrimp and prawns,raw frozen prawns,related_variant,false,false,protein
@@ -917,7 +918,7 @@ vegan white wine vinegar,white wine vinegar,white wine vinegar,exact_equivalent,
 tempeh,tempeh,tempeh,standalone,false,false,protein
 flax eggs,flax eggs,flax eggs,standalone,false,false,seasoning
 almond milk,almond milk,almond milk,standalone,false,false,dairy
-green red lentils,green red lentils,green red lentils,standalone,true,false,protein
+green red lentils,whole lentils,green red lentils,related_variant,false,false,protein
 vegan butter,vegan butter,vegan butter,standalone,false,false,seasoning
 soya milk,soya milk,soya milk,standalone,false,false,dairy
 roasted vegetables,roasted vegetables,roasted vegetables,standalone,false,false,produce

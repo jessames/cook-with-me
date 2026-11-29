@@ -5,5 +5,6 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
   has_many :favorites
   has_many :cook_sessions
+  has_many :suggestion_chats, dependent: :destroy
   has_many :recipes, through: :cook_sessions
 end

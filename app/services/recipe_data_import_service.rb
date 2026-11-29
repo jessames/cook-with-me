@@ -153,34 +153,11 @@ class RecipeDataImportService
         name: data.fetch("name")
       )
 
-      sync_measurements(recipe, data.fetch("measurements"))
-      sync_instructions(recipe, reviewed_instructions(data))
+      RecipeContentSync.sync_measurements(recipe, data.fetch("measurements"))
+      RecipeContentSync.sync_instructions(recipe, reviewed_instructions(data))
     end
 
     puts "Recipe repairs applied: #{@recipe_repairs.fetch("recipes").size}"
-  end
-
-  def sync_measurements(recipe, measurements)
-    retained_ids = []
-
-    measurements.each do |data|
-      ingredient = Ingredient.find_by!(
-        name: data.fetch("ingredient_name")
-      )
-
-      measurement = recipe.measurements.find_or_initialize_by(
-        ingredient: ingredient
-      )
-
-      measurement.update!(
-        measure_value: data["measure_value"],
-        measure_unit: data["measure_unit"]
-      )
-
-      retained_ids << measurement.id
-    end
-
-    recipe.measurements.where.not(id: retained_ids).destroy_all
   end
 
   def reviewed_instructions(data)
@@ -192,24 +169,6 @@ class RecipeDataImportService
     cleaned.each_with_index.map do |text, index|
       { "instruction_number" => index + 1, "instruction_content" => text }
     end
-  end
-
-  def sync_instructions(recipe, instructions)
-    retained_ids = []
-
-    instructions.each do |data|
-      instruction = recipe.instructions.find_or_initialize_by(
-        instruction_number: data.fetch("instruction_number")
-      )
-
-      instruction.update!(
-        instruction_content: data.fetch("instruction_content")
-      )
-
-      retained_ids << instruction.id
-    end
-
-    recipe.instructions.where.not(id: retained_ids).destroy_all
   end
 
   def import_recipe_classifications

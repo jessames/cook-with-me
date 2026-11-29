@@ -1,5 +1,5 @@
 <main
-  class="app-page"
+  class="app-page <%= "app-page--with-chat" if @suggestion_chat %>"
   data-controller="recipe-suggestions"
   data-recipe-suggestions-recipes-value="<%= @results.map { |result|
     {
@@ -32,7 +32,7 @@
 
             <div class="card h-100">
 
-              <%= image_tag result[:recipe].image_url,
+              <%= image_tag recipe_image_source(result[:recipe]),
                   class: "card-img-top",
                   alt: result[:recipe].name %>
 
@@ -64,6 +64,10 @@
       No matching recipes found. Try selecting different ingredients.
     </p>
 
+  <% end %>
+
+  <% if @suggestion_chat %>
+    <%= render "shared/cooking_cat", chat_src: suggestion_chat_messages_path(@suggestion_chat) %>
   <% end %>
 
 </main>

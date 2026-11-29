@@ -1,4 +1,4 @@
-<main class="app-page recipe-show-page">
+<main class="app-page recipe-show-page <%= "app-page--with-chat" if @suggestion_chat %>">
 
   <% if params[:ingredients].present? %>
   <%= link_to "← Back to Suggestions",
@@ -15,7 +15,7 @@
 
   <h1><%= @recipe.name %></h1>
 
-  <%= image_tag @recipe.image_url,
+  <%= image_tag recipe_image_source(@recipe),
       alt: @recipe.name,
       class: "recipe-show-image" %>
 
@@ -81,7 +81,16 @@
   </section>
 
   <%= button_to "Cook With Me",
-      recipe_cook_sessions_path(@recipe),
+      recipe_cook_sessions_path(
+        @recipe,
+        ingredients: params[:ingredients],
+        meal_type: params[:meal_type]
+      ),
       class: "recipes-submit-button recipe-cook-button" %>
+
+  <% if @suggestion_chat %>
+    <%= render "shared/cooking_cat",
+        chat_src: suggestion_chat_messages_path(@suggestion_chat, recipe_id: @recipe.id) %>
+  <% end %>
 
 </main>

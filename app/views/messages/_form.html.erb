@@ -1,8 +1,11 @@
-<%= form_with model: [@cook_session, message],
+<%= form_with model: [@chat_owner, message],
     html: { class: "d-flex gap-2 align-items-center" } do |f| %>
 
-  <%= f.hidden_field :instruction_id,
-      value: @instruction&.id %>
+  <% if @instruction %>
+    <%= f.hidden_field :instruction_id, value: @instruction.id %>
+  <% elsif @recipe %>
+    <%= hidden_field_tag :recipe_id, @recipe.id %>
+  <% end %>
 
   <%= f.text_field :content,
       class: "form-control form-control-lg",
@@ -13,6 +16,7 @@
   <%= f.button type: "submit",
       class: "recipes-submit-button chat-send-button" do %>
     <i class="fa-solid fa-paper-plane"></i>
+    <span class="spinner-border spinner-border-sm chat-send-spinner" aria-hidden="true"></span>
   <% end %>
 
 <% end %>

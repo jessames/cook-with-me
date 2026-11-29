@@ -28,6 +28,14 @@
           cook_session_instruction_path(@cook_session, @prev_instruction),
           class: "recipe-secondary-button" %>
 
+    <% else %>
+
+      <%# The search is passed along so the recipe page can link back to the suggestions %>
+      <% chat = @cook_session.suggestion_chat %>
+      <%= link_to "← Back to Recipe Page",
+          recipe_path(@recipe, ingredients: chat&.ingredient_ids, meal_type: chat&.meal_type),
+          class: "recipe-secondary-button" %>
+
     <% end %>
 
     <% if @next_instruction %>
@@ -47,62 +55,7 @@
 
   </div>
 
-  <!-- Chat Button -->
-  <div class="cooking-chat-bottom">
-
-    <button
-      type="button"
-      class="recipes-submit-button cooking-chat-button"
-      data-bs-toggle="modal"
-      data-bs-target="#cookChatModal">
-
-      ✨ Ask Cooking Cat
-
-    </button>
-
-  </div>
-
-  <!-- Chat Modal -->
-  <div
-    class="modal fade"
-    id="cookChatModal"
-    tabindex="-1"
-    aria-labelledby="cookChatModalLabel"
-    aria-hidden="true">
-
-    <div class="modal-dialog modal-fullscreen">
-
-      <div class="modal-content">
-
-        <div class="modal-header">
-
-          <h5 class="modal-title" id="cookChatModalLabel">
-            ✨ Ask Cooking Cat
-          </h5>
-
-          <button
-            type="button"
-            class="btn-close"
-            data-bs-dismiss="modal"
-            aria-label="Close">
-          </button>
-
-        </div>
-
-        <div class="modal-body p-0">
-
-          <%= turbo_frame_tag "cook_chat_frame",
-              src: cook_session_messages_path(
-                @cook_session,
-                instruction_id: @instruction.id
-              ) %>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
+  <%= render "shared/cooking_cat",
+      chat_src: cook_session_messages_path(@cook_session, instruction_id: @instruction.id) %>
 
 </main>

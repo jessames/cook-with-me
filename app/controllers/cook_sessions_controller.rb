@@ -9,7 +9,7 @@ class CookSessionsController < ApplicationController
 
   def create
     recipe = Recipe.find(params[:recipe_id])
-    @cook_session = current_user.cook_sessions.build(recipe: recipe)
+    @cook_session = current_user.cook_sessions.build(recipe: recipe, suggestion_chat: suggestion_chat)
 
   if @cook_session.save
     instruction = recipe.instructions.order(:instruction_number, :id).first!
@@ -24,13 +24,24 @@ end
 
   def destroy
     CookSession.transaction do
+      chat = @cook_session.suggestion_chat
       @cook_session.recipe.update!(cooked: true)
       @cook_session.destroy!
+      chat&.destroy!
       redirect_to recipes_path, notice: "Recipe added to recent recipes."
     end
   end
 
   private
+
+  # The conversation to carry over when cooking starts from a suggestion.
+  def suggestion_chat
+    return if params[:ingredients].blank?
+
+    current_user.suggestion_chats.find_by(
+      SuggestionChat.search_attributes(params[:ingredients], params[:meal_type])
+    )
+  end
 
   def set_cook_session
     @cook_session = current_user.cook_sessions.find(params[:id])

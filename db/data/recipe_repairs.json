@@ -30,6 +30,14 @@
       "is_pantry_staple": false,
       "review_needed": false,
       "image_url": null
+    },
+    {
+      "name": "cauliflower",
+      "family_name": "cauliflower",
+      "relationship_type": "canonical",
+      "is_pantry_staple": false,
+      "review_needed": false,
+      "image_url": "https://www.themealdb.com/images/ingredients/Cauliflower.png"
     }
   ],
   "recipes": [
