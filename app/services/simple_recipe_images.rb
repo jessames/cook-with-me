@@ -22,7 +22,7 @@ module SimpleRecipeImages
       url = image_url_for(recipe.external_id, dir: dir)
       next false if recipe.image_url == url
 
-      recipe.update_columns(image_url: url) # rubocop:disable Rails/SkipsModelValidations
+      recipe.update_columns(image_url: url)
     end
   end
 end
