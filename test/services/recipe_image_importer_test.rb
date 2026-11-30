@@ -27,6 +27,21 @@ class RecipeImageImporterTest < ActiveSupport::TestCase
     assert_nil RecipeImageImporter.id_from("photo.png")
   end
 
+  test "id_from rejects ids with extra digits instead of truncating them" do
+    assert_nil RecipeImageImporter.id_from("cwm-2001.png")
+    assert_nil RecipeImageImporter.id_from("cwm-0011.png")
+  end
+
+  test "a broken image is skipped and the rest still import" do
+    File.write(@inbox.join("cwm-001.png"), "half a download")
+    png("cwm-002.png")
+
+    result = importer.call
+
+    assert_equal ["cwm-002"], result[:imported]
+    assert_includes result[:skipped].map(&:first), "cwm-001.png"
+  end
+
   test "crops a portrait image to a 700x700 jpg" do
     png("cwm-001.png")
 

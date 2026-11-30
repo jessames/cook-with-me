@@ -8,7 +8,7 @@ class RecipeImageImporter
   EXTENSIONS = %w[.png .jpg .jpeg .webp].freeze
 
   def self.id_from(filename)
-    filename[/cwm-\d{3}/i]&.downcase
+    filename[/cwm-\d{3}(?!\d)/i]&.downcase
   end
 
   def initialize(inbox:, known_ids:, dir: SimpleRecipeImages::DIR)
@@ -23,6 +23,8 @@ class RecipeImageImporter
     latest_files(skipped).each do |id, file|
       convert(file, SimpleRecipeImages.path_for(id, dir: @dir))
       imported << id
+    rescue MiniMagick::Error, ImageProcessing::Error
+      skipped << [file.basename.to_s, "could not read image (re-download it)"]
     end
     { imported: imported.sort, skipped: skipped, missing: missing }
   end
