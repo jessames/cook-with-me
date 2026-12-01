@@ -1,4 +1,5 @@
 require "test_helper"
+require "tmpdir"
 require "tempfile"
 
 class SimpleRecipeImportServiceTest < ActiveSupport::TestCase
@@ -22,11 +23,20 @@ class SimpleRecipeImportServiceTest < ActiveSupport::TestCase
     }.merge(overrides.transform_keys(&:to_s))
   end
 
-  def service(*recipes)
+  def service(*recipes, images_dir: Dir.mktmpdir)
     file = Tempfile.new(["simple_recipes", ".json"])
     file.write({ "version" => 1, "recipes" => recipes }.to_json)
     file.close
-    SimpleRecipeImportService.new(file.path)
+    SimpleRecipeImportService.new(file.path, images_dir: images_dir)
+  end
+
+  test "stores the photo path when the recipe has an image file" do
+    Dir.mktmpdir do |dir|
+      FileUtils.touch(File.join(dir, "cwm-001.jpg"))
+      quietly { service(entry, images_dir: dir).call }
+    end
+
+    assert_equal "recipes/cwm-001.jpg", Recipe.find_by!(external_id: "cwm-001").image_url
   end
 
   def quietly(&) = capture_io(&)
