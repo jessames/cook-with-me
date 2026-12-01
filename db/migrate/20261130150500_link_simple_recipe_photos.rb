@@ -1,6 +1,6 @@
-# Links photos committed after AttachSimpleRecipeImages already ran (which found none).
-# Add another migration like this after each later batch of photos.
-class LinkFirstSimpleRecipePhotos < ActiveRecord::Migration[8.1]
+# Links the simple recipe photos in app/assets/images/recipes/ (AttachSimpleRecipeImages ran before
+# any were committed). Add another migration like this if more photos are committed later.
+class LinkSimpleRecipePhotos < ActiveRecord::Migration[8.1]
   def up
     if Recipe.none?
       say "Empty database — simple recipe images will be attached during seeding."
