@@ -10,8 +10,9 @@ class SimpleRecipeImportService
 
   attr_reader :recipes
 
-  def initialize(path = DEFAULT_PATH)
+  def initialize(path = DEFAULT_PATH, images_dir: SimpleRecipeImages::DIR)
     @recipes = JSON.parse(File.read(path)).fetch("recipes")
+    @images_dir = images_dir
   end
 
   def errors
@@ -33,7 +34,7 @@ class SimpleRecipeImportService
     recipe = Recipe.find_or_initialize_by(external_id: data.fetch("external_id"))
     recipe.cooked = false if recipe.new_record?
     recipe.update!(
-      name: data.fetch("name"), image_url: nil,
+      name: data.fetch("name"), image_url: SimpleRecipeImages.image_url_for(recipe.external_id, dir: @images_dir),
       source_category: data["source_category"], dish_role: data.fetch("dish_role"),
       meal_types: data.fetch("meal_types"), recommendation_eligible: true, review_needed: false
     )
