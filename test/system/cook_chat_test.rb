@@ -136,7 +136,7 @@ class CookChatTest < ApplicationSystemTestCase
       assert_selector "[data-chat-pending]", count: 2
 
       close_chat
-      click_link "Next Step →"
+      click_link "Next Step"
       assert_text "Pour the batter."
       go_back
       assert_text "Melt the butter."

@@ -10,13 +10,17 @@
   }.to_json %>"
 >
 
+  <%= link_to root_path, class: "recipe-back-button" do %>
+    <i class="fa-solid fa-arrow-left me-2"></i>Back to Ingredients
+  <% end %>
+
   <h1>What can you cook?</h1>
 
   <% if @results.any? %>
 
     <%= link_to "← Back to Ingredients",
       root_path,
-      class: "recipe-secondary-button recipe-back-button" %>
+      class: "recipe-secondary-button recipe-back-button mb-4" %>
 
     <div class="row g-4">
 
@@ -45,7 +49,7 @@
                 </h5>
 
                 <% if result[:recipe].cooked %>
-                  <span class="text-success small">✓ Cooked</span>
+                  <span class="text-success small"><i class="fa-solid fa-check me-1"></i>Cooked</span>
                 <% end %>
 
               </div>

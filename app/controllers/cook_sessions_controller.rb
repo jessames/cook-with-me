@@ -18,7 +18,7 @@ class CookSessionsController < ApplicationController
 
   if @cook_session.save
     instruction = recipe.instructions.order(:instruction_number, :id).first!
-    redirect_to cook_session_instruction_path(@cook_session, instruction, step: 1),
+    redirect_to cook_session_instruction_path(@cook_session, instruction, step: 1, from: from_param),
                 notice: "Let's get cooking!"
   else
     @recipes = current_user.recipes
@@ -35,6 +35,8 @@ end
       save_cooked_version(recipe)
       @cook_session.destroy!
       chat&.destroy!
+      forget_resume_path
+      session[:reset_picker] = true
       redirect_to recipes_path, notice: "Recipe added to recent recipes."
     end
   end

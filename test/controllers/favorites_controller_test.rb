@@ -25,4 +25,17 @@ class FavoritesControllerTest < ActionDispatch::IntegrationTest
     delete favorite_path(favorite, ingredients: [@egg.id], meal_type: "any", set: 2)
     assert_includes response.location, "set=2"
   end
+
+  test "toggling a favourite keeps the favorites origin" do
+    post recipe_favorites_path(@recipe, from: "favorites")
+    assert_includes response.location, "from=favorites"
+
+    delete favorite_path(@user.favorites.last, from: "favorites")
+    assert_includes response.location, "from=favorites"
+  end
+
+  test "a junk origin is not carried into the redirect" do
+    post recipe_favorites_path(@recipe, from: "evil")
+    assert_not_includes response.location, "from="
+  end
 end

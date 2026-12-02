@@ -1,22 +1,36 @@
-<%# Chat messages can be added on a later page, so Back must not show a cached copy %>
-<% content_for :head do %>
-  <meta name="turbo-cache-control" content="no-cache">
+<%# Sticky bottom bar. `trailing_action` is an optional button shown to the right of the
+    chat button; `chat_src` can be omitted for a page with no chat. %>
+<% chat_src = local_assigns[:chat_src] %>
+<% trailing_action = local_assigns[:trailing_action] %>
+
+<% if chat_src %>
+  <%# Chat messages can be added on a later page, so Back must not show a cached copy %>
+  <% content_for :head do %>
+    <meta name="turbo-cache-control" content="no-cache">
+  <% end %>
 <% end %>
 
-<!-- Chat Button -->
 <div class="cooking-chat-bottom">
+  <div class="cooking-chat-actions">
 
-  <button
-    type="button"
-    class="recipes-submit-button cooking-chat-button"
-    data-bs-toggle="modal"
-    data-bs-target="#cookChatModal">
+    <% if chat_src %>
+      <button
+        type="button"
+        class="recipes-submit-button cooking-chat-button"
+        data-bs-toggle="modal"
+        data-bs-target="#cookChatModal">
 
-    ✨ Ask Cooking Cat
+        ✨ Ask Cooking Cat
 
-  </button>
+      </button>
+    <% end %>
 
+    <%= trailing_action %>
+
+  </div>
 </div>
+
+<% if chat_src %>
 
 <!-- Chat Modal -->
 <div
@@ -32,8 +46,9 @@
 
       <div class="modal-header">
 
-        <h5 class="modal-title" id="cookChatModalLabel">
-          ✨ Ask Cooking Cat
+        <h5 class="modal-title d-flex align-items-center gap-2" id="cookChatModalLabel">
+          <%= image_tag "cooking-cat-vector.png", alt: "", style: "width: 2.25rem; height: auto;" %>
+          Cooking Cat
         </h5>
 
         <button
@@ -56,3 +71,4 @@
   </div>
 
 </div>
+<% end %>

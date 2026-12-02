@@ -19,6 +19,7 @@ class RecipesController < ApplicationController
       )
     end
     @favorite_ids = current_user.favorites.pluck(:recipe_id)
+    remember_resume_path
   end
 
   def show

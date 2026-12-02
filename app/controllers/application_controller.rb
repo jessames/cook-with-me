@@ -1,9 +1,18 @@
 class ApplicationController < ActionController::Base
+  include Resumable
+
   before_action :authenticate_user!
+
+  RECIPE_ORIGINS = %w[favorites recents].freeze
 
   private
 
-  helper_method :current_set, :set_param
+  helper_method :current_set, :set_param, :from_param
+
+  # Where a recipe page was opened from (for its back button); anything else is nil.
+  def from_param
+    params[:from].presence_in(RECIPE_ORIGINS)
+  end
 
   # Which set of recipe suggestions the user is on (see RecipeMatcher); junk or missing means the first.
   def current_set

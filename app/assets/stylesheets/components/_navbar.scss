@@ -114,11 +114,14 @@
       justify-content: center;
     }
 
+    // The three page links and the log out button each get an equal quarter of
+    // the bar (3 + 1 shares), so all four icons are evenly spaced.
     .navbar-nav {
+      flex: 3 1 0;
       flex-direction: row;
       align-items: center;
-      justify-content: center;
-      gap: 2em;
+      justify-content: space-around;
+      gap: 0;
     }
 
     .nav-link {
@@ -129,6 +132,9 @@
     }
 
     .navbar-account {
+      flex: 1 1 0;
+      display: flex;
+      justify-content: center;
       margin: 0;
     }
   }
