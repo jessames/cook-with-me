@@ -28,6 +28,8 @@ end
       @cook_session.recipe.update!(cooked: true)
       @cook_session.destroy!
       chat&.destroy!
+      forget_resume_path
+      session[:reset_picker] = true
       redirect_to recipes_path, notice: "Recipe added to recent recipes."
     end
   end

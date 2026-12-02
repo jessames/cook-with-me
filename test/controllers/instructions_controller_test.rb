@@ -14,12 +14,12 @@ class InstructionsControllerTest < ActionDispatch::IntegrationTest
     post recipe_cook_sessions_path(@recipe, from: "favorites")
     assert_includes response.location, "from=favorites"
     follow_redirect!
-    assert_select "a[href*='from=favorites']", text: "Next Step →"
+    assert_select "a[href*='from=favorites']", text: "Next Step"
 
     get cook_session_instruction_path(CookSession.last, @second, from: "favorites")
-    assert_select "a[href*='from=favorites']", text: "← Previous Step"
+    assert_select "a[href*='from=favorites']", text: "Previous Step"
 
     get cook_session_instruction_path(CookSession.last, @first, from: "favorites")
-    assert_select "a[href*='from=favorites']", text: "← Back to Recipe Page"
+    assert_select "a[href*='from=favorites']", text: "Back to Recipe Page"
   end
 end

@@ -1,6 +1,23 @@
-<main class="app-page cooking-page text-center">
+<main class="app-page app-page--with-chat cooking-page">
 
-  <h1 class="mb-4"><%= @recipe.name %></h1>
+  <div class="cooking-topbar">
+
+    <%# The search is passed along so the recipe page can link back to the suggestions %>
+    <% chat = @cook_session.suggestion_chat %>
+    <%= link_to recipe_path(@recipe, ingredients: chat&.ingredient_ids, meal_type: chat&.meal_type, from: from_param),
+        class: "recipe-back-button" do %>
+      <i class="fa-solid fa-arrow-left me-2"></i>Back to Recipe Page
+    <% end %>
+
+    <%= button_to work_session_path,
+        method: :delete,
+        form: { data: { turbo_confirm: "End this session and start over? Your chat and any adapted steps will be cleared." } },
+        class: "recipe-secondary-button end-session-button" do %>
+      <i class="fa-solid fa-xmark me-2"></i>End Session
+    <% end %>
+  </div>
+
+  <h1 class="cooking-title"><%= @recipe.name %></h1>
 
   <div class="card cooking-instruction-card">
     <div class="card-body">
@@ -20,32 +37,26 @@
 
     <% if @prev_instruction %>
 
-      <%= link_to "← Previous Step",
-          cook_session_instruction_path(@cook_session, @prev_instruction, from: from_param),
-          class: "recipe-secondary-button" %>
-
-    <% else %>
-
-      <%# The search is passed along so the recipe page can link back to the suggestions %>
-      <% chat = @cook_session.suggestion_chat %>
-      <%= link_to "← Back to Recipe Page",
-          recipe_path(@recipe, ingredients: chat&.ingredient_ids, meal_type: chat&.meal_type, from: from_param),
-          class: "recipe-secondary-button" %>
+      <%= link_to cook_session_instruction_path(@cook_session, @prev_instruction, from: from_param),
+          class: "recipe-secondary-button" do %>
+        <i class="fa-solid fa-arrow-left me-2"></i>Previous Step
+      <% end %>
 
     <% end %>
 
     <% if @next_instruction %>
 
-      <%= link_to "Next Step →",
-          cook_session_instruction_path(@cook_session, @next_instruction, from: from_param),
-          class: "recipe-secondary-button" %>
+      <%= link_to cook_session_instruction_path(@cook_session, @next_instruction, from: from_param),
+          class: "recipe-secondary-button recipe-forward-button" do %>
+        Next Step<i class="fa-solid fa-arrow-right ms-2"></i>
+      <% end %>
 
     <% else %>
 
       <%= link_to "Finish Cooking!",
           cook_session_path(@cook_session),
           data: { turbo_method: :delete },
-          class: "recipe-secondary-button" %>
+          class: "recipe-secondary-button recipe-forward-button" %>
 
     <% end %>
 

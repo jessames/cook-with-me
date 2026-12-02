@@ -1,4 +1,6 @@
 class ApplicationController < ActionController::Base
+  include Resumable
+
   before_action :authenticate_user!
 
   RECIPE_ORIGINS = %w[favorites recents].freeze

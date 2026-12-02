@@ -60,20 +60,20 @@ class RecipesControllerTest < ActionDispatch::IntegrationTest
 
   test "a recipe opened from favorites links back to favorites" do
     get recipe_path(Recipe.first, from: "favorites")
-    assert_select "a[href=?]", favorites_path, text: "← Back to Favorites"
+    assert_select "a[href=?]", favorites_path, text: "Back to Favorites"
   end
 
   test "a recipe opened from recents, or from nowhere known, links back to recent recipes" do
     [{ from: "recents" }, {}, { from: "junk" }].each do |extra|
       get recipe_path(Recipe.first, **extra)
-      assert_select "a[href=?]", recipes_path, text: "← Back to Recent Recipes"
+      assert_select "a[href=?]", recipes_path, text: "Back to Recent Recipes"
     end
   end
 
   test "a recipe opened from a search still links back to the suggestions" do
     get recipe_path(Recipe.first, ingredients: [@chicken.id], meal_type: "dinner", from: "favorites")
-    assert_select "a", text: "← Back to Suggestions"
-    assert_select "a", text: "← Back to Favorites", count: 0
+    assert_select "a", text: "Back to Suggestions"
+    assert_select "a", text: "Back to Favorites", count: 0
   end
 
   test "recent recipe cards say they came from recents" do
