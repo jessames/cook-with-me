@@ -14,11 +14,17 @@ class FavoritesController < ApplicationController
     @favorite.assign_attributes(adapted_source_for(@recipe)&.adaptations_for(@recipe) || {})
 
     if @favorite.save
+<<<<<<< HEAD
       redirect_to recipe_path(@recipe, **version_params),
               notice: "Recipe added to favorites!"
     else
       redirect_to recipe_path(@recipe, **version_params),
               alert: "Could not add recipe to favorites."
+=======
+      redirect_to back_to_recipe_path, notice: "Recipe added to favorites!"
+    else
+      redirect_to back_to_recipe_path, alert: "Could not add recipe to favorites."
+>>>>>>> f92e594686d62b0241679583a9cb0d6b39079786
     end
   end
 
@@ -28,8 +34,19 @@ class FavoritesController < ApplicationController
 
     @favorite.destroy
 
+<<<<<<< HEAD
     redirect_to recipe_path(@recipe, **version_params),
               notice: "Recipe removed from favorites."
+=======
+    redirect_to back_to_recipe_path, notice: "Recipe removed from favorites."
+  end
+
+  private
+
+  # The recipe page, keeping the search (and suggestion set) it was opened from.
+  def back_to_recipe_path
+    recipe_path(@recipe, ingredients: params[:ingredients], meal_type: params[:meal_type], set: set_param)
+>>>>>>> f92e594686d62b0241679583a9cb0d6b39079786
   end
 
   private

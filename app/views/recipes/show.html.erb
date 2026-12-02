@@ -1,11 +1,17 @@
 <main class="app-page recipe-show-page <%= "app-page--with-chat" if @suggestion_chat %>">
 
   <% if params[:ingredients].present? %>
+
     <%= link_to "← Back to Suggestions",
         results_recipes_path(
           ingredients: params[:ingredients],
-          meal_type: params[:meal_type]
+          meal_type: params[:meal_type],
+          set: set_param
         ),
+        class: "recipe-secondary-button recipe-back-button" %>
+  <% else %>
+    <%= link_to "← Back to Recents",
+        recipes_path,
         class: "recipe-secondary-button recipe-back-button" %>
   <% end %>
 
@@ -31,7 +37,11 @@
             favorite,
             ingredients: params[:ingredients],
             meal_type: params[:meal_type],
+<<<<<<< HEAD
             from: params[:from]
+=======
+            set: set_param
+>>>>>>> f92e594686d62b0241679583a9cb0d6b39079786
           ),
           method: :delete,
           class: "recipe-secondary-button recipe-favorite-button" %>
@@ -43,7 +53,11 @@
             @recipe,
             ingredients: params[:ingredients],
             meal_type: params[:meal_type],
+<<<<<<< HEAD
             from: params[:from]
+=======
+            set: set_param
+>>>>>>> f92e594686d62b0241679583a9cb0d6b39079786
           ),
           method: :post,
           class: "recipe-secondary-button recipe-favorite-button" %>
@@ -83,7 +97,7 @@
 
   <% if @suggestion_chat %>
     <%= render "shared/cooking_cat",
-        chat_src: suggestion_chat_messages_path(@suggestion_chat, recipe_id: @recipe.id) %>
+        chat_src: suggestion_chat_messages_path(@suggestion_chat, recipe_id: @recipe.id, set: set_param) %>
   <% end %>
 
 </main>
