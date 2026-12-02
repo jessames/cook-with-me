@@ -3,7 +3,7 @@ class ApplicationController < ActionController::Base
 
   before_action :authenticate_user!
 
-  RECIPE_ORIGINS = %w[favorites recents].freeze
+  RECIPE_ORIGINS = %w[favorite cooked].freeze
 
   private
 
