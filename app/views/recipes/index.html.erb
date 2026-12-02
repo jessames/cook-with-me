@@ -26,7 +26,7 @@
 
                 <div class="d-flex justify-content-between align-items-center mt-auto">
 
-                  <span class="text-success small">✓ Cooked</span>
+                  <span class="text-success small"><i class="fa-solid fa-check me-1"></i>Cooked</span>
 
                   <div class="favorite-toggle">
 
@@ -36,7 +36,7 @@
                           method: :delete,
                           class: "btn btn-link btn-sm p-0 text-danger",
                           title: "Remove from Favorites" do %>
-                        ♥ Favorited
+                        <i class="fa-solid fa-heart favorite-heart me-1"></i>Favorited
                       <% end %>
 
                     <% else %>
@@ -45,7 +45,7 @@
                           method: :post,
                           class: "btn btn-link btn-sm p-0 text-muted",
                           title: "Add to Favorites" do %>
-                        ♡ Favorite
+                        <i class="fa-regular fa-heart favorite-heart me-1"></i>Favorite
                       <% end %>
 
                     <% end %>

@@ -1,18 +1,17 @@
-<main class="app-page recipe-show-page <%= "app-page--with-chat" if @suggestion_chat %>">
+<main class="app-page app-page--with-chat recipe-show-page">
 
   <% if params[:ingredients].present? %>
-
-    <%= link_to "← Back to Suggestions",
-        results_recipes_path(
+    <%= link_to results_recipes_path(
           ingredients: params[:ingredients],
           meal_type: params[:meal_type],
           set: set_param
-        ),
-        class: "recipe-secondary-button recipe-back-button" %>
+        ), class: "recipe-back-button" do %>
+      <i class="fa-solid fa-arrow-left me-2"></i>Back to Suggestions
+    <% end %>
   <% else %>
-    <%= link_to "← Back to Recents",
-        recipes_path,
-        class: "recipe-secondary-button recipe-back-button" %>
+    <%= link_to recipes_path, class: "recipe-back-button" do %>
+      <i class="fa-solid fa-arrow-left me-2"></i>Back to Recents
+    <% end %>
   <% end %>
 
   <h1><%= @recipe.name %></h1>
@@ -27,27 +26,29 @@
 
     <% if favorite %>
 
-      <%= button_to "♥ Remove from Favorites",
-          favorite_path(
+      <%= button_to favorite_path(
             favorite,
             ingredients: params[:ingredients],
             meal_type: params[:meal_type],
             set: set_param
           ),
           method: :delete,
-          class: "recipe-secondary-button recipe-favorite-button" %>
+          class: "recipe-secondary-button recipe-favorite-button" do %>
+        <i class="fa-solid fa-heart favorite-heart me-2"></i>Remove from Favorites
+      <% end %>
 
     <% else %>
 
-      <%= button_to "♡ Add to Favorites",
-          recipe_favorites_path(
+      <%= button_to recipe_favorites_path(
             @recipe,
             ingredients: params[:ingredients],
             meal_type: params[:meal_type],
             set: set_param
           ),
           method: :post,
-          class: "recipe-secondary-button recipe-favorite-button" %>
+          class: "recipe-secondary-button recipe-favorite-button" do %>
+        <i class="fa-regular fa-heart favorite-heart me-2"></i>Add to Favorites
+      <% end %>
 
     <% end %>
 
@@ -84,7 +85,7 @@
     </div>
   </section>
 
-  <%= button_to "Cook With Me",
+  <% cook_button = button_to "Cook With Me",
       recipe_cook_sessions_path(
         @recipe,
         ingredients: params[:ingredients],
@@ -92,9 +93,8 @@
       ),
       class: "recipes-submit-button recipe-cook-button" %>
 
-  <% if @suggestion_chat %>
-    <%= render "shared/cooking_cat",
-        chat_src: suggestion_chat_messages_path(@suggestion_chat, recipe_id: @recipe.id, set: set_param) %>
-  <% end %>
+  <%= render "shared/cooking_cat",
+      chat_src: (suggestion_chat_messages_path(@suggestion_chat, recipe_id: @recipe.id, set: set_param) if @suggestion_chat),
+      trailing_action: cook_button %>
 
 </main>

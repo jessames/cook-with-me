@@ -2,11 +2,75 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["input", "suggestions", "selected", "emptyMessage"]
-  static values = { ingredients: Array }
+  static targets = ["input", "suggestions", "selected", "emptyMessage", "mealType", "servings"]
+  static values = { ingredients: Array, reset: Boolean }
+
+  static storageKey = "cookWithMe.home"
 
   connect() {
     this.selectedIngredients = []
+
+    if (this.resetValue) {
+      this.clearSaved()
+      this.dropFreshParam()
+    } else {
+      this.restore()
+    }
+
+    this.renderSelected()
+  }
+
+  // Keeps the picks in this tab so visiting other pages doesn't lose them.
+  save() {
+    this.write({
+      ids: this.selectedIngredients.map(ingredient => ingredient.id),
+      mealType: this.mealTypeTarget.value,
+      servings: this.servingsTarget.value
+    })
+  }
+
+  restore() {
+    const saved = this.read()
+    if (!saved) return
+
+    const ids = Array.isArray(saved.ids) ? saved.ids : []
+    this.selectedIngredients = ids
+      .map(id => this.ingredientsValue.find(ingredient => ingredient.id === id))
+      .filter(Boolean)
+
+    if (saved.mealType) this.mealTypeTarget.value = saved.mealType
+    if (saved.servings) this.servingsTarget.value = saved.servings
+  }
+
+  read() {
+    try {
+      return JSON.parse(sessionStorage.getItem(this.constructor.storageKey))
+    } catch {
+      return null
+    }
+  }
+
+  write(state) {
+    try {
+      sessionStorage.setItem(this.constructor.storageKey, JSON.stringify(state))
+    } catch {
+      // Storage can be unavailable (e.g. private mode); the page still works.
+    }
+  }
+
+  clearSaved() {
+    try {
+      sessionStorage.removeItem(this.constructor.storageKey)
+    } catch {
+      // See write().
+    }
+  }
+
+  // So reloading the page later restores picks instead of clearing them again.
+  dropFreshParam() {
+    const url = new URL(window.location.href)
+    url.searchParams.delete("fresh")
+    window.history.replaceState(window.history.state, "", url)
   }
 
   search() {
@@ -45,6 +109,7 @@ export default class extends Controller {
     this.suggestionsTarget.innerHTML = ""
 
     this.renderSelected()
+    this.save()
   }
 
   removeIngredient(event) {
@@ -55,6 +120,7 @@ export default class extends Controller {
     )
 
     this.renderSelected()
+    this.save()
   }
 
   renderSelected() {

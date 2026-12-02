@@ -10,6 +10,7 @@
         class="ingredient-search-wrapper"
         data-controller="ingredient-search"
         data-ingredient-search-ingredients-value="<%= @ingredients.as_json(only: [:id, :name, :image_url]).to_json %>"
+        data-ingredient-search-reset-value="<%= @reset_picker %>"
       >
 
         <!-- Search -->
@@ -75,7 +76,8 @@
                   ["Dessert", "dessert"],
                   ["Snack", "snack"]
                 ], "any"),
-                class: "meal-type-select" %>
+                class: "meal-type-select",
+                data: { ingredient_search_target: "mealType", action: "change->ingredient-search#save" } %>
 
             </div>
 
@@ -92,6 +94,7 @@
                 <button
                   type="button"
                   class="serving-button"
+                  data-action="click->ingredient-search#save"
                   onclick="this.nextElementSibling.stepDown()">
                   −
                 </button>
@@ -104,11 +107,14 @@
                   min="1"
                   required
                   class="serving-size-input"
+                  data-ingredient-search-target="servings"
+                  data-action="input->ingredient-search#save"
                 >
 
                 <button
                   type="button"
                   class="serving-button"
+                  data-action="click->ingredient-search#save"
                   onclick="this.previousElementSibling.stepUp()">
                   +
                 </button>

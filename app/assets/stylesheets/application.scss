@@ -262,7 +262,7 @@ h2 {
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 20px 8px 20px 0;
+  padding: 36px 8px 20px 0;
 
   h2 {
     color: white;
@@ -668,7 +668,7 @@ h2 {
   }
 
   .selected-ingredients-section {
-    padding: 16px 0;
+    padding: 28px 0 16px;
   }
 
   .selected-ingredients-section h2 {
@@ -838,8 +838,93 @@ h2 {
   gap: 24px;
 }
 
+// The flex gap already spaces the children, so trim the margins other pages
+// use; otherwise the gap stacks on top of them and this page looks looser.
+.recipe-show-page > .recipe-back-button {
+  margin-bottom: -8px;
+}
+
+.recipe-show-page > h1 {
+  margin-bottom: 8px;
+}
+
+// Back links are plain text with an arrow, not outlined buttons
 .recipe-back-button {
   align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 8px 0;
+  background: none;
+  border: none;
+  color: #002d1c;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.recipe-back-button:hover {
+  color: #002d1c;
+  text-decoration: underline;
+}
+
+.cooking-navigation .recipe-back-button {
+  margin-bottom: 0;
+}
+
+// Back link on the left, End Session on the right, above the recipe title
+.cooking-topbar {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+
+  .recipe-back-button {
+    margin-bottom: 0;
+  }
+
+  form {
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+}
+
+// Gold, like "Cook With Me": Next Step (and Finish Cooking! on the last step)
+.recipe-secondary-button.recipe-forward-button {
+  background: #FFB52E;
+  border-color: #FFB52E;
+  color: #002d1c;
+
+  &:hover {
+    background: #E89F10;
+    border-color: #E89F10;
+    color: #002d1c;
+  }
+}
+
+// White button with red text and outline so ending the session stands out from
+// the green page without shouting
+.recipe-secondary-button.end-session-button {
+  background: #ffffff;
+  color: #A8141E;
+  border-color: #A8141E;
+
+  &:hover {
+    background: #A8141E;
+    border-color: #A8141E;
+    color: #ffffff;
+  }
+}
+
+.cooking-title {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 24px;
+  text-align: left;
 }
 
 .recipe-show-image {
@@ -940,6 +1025,11 @@ h2 {
 
 .recipe-actions form {
   margin: 0;
+}
+
+// Hearts stay red wherever recipes are favorited
+.favorite-heart {
+  color: #E02B3A;
 }
 
 .recipe-favorite-button {
@@ -1044,6 +1134,61 @@ h2 {
   border: none;
   border-radius: 14px;
   padding: 15px 24px;
+}
+
+// Gold "Cook With Me" button, so it reads as a different action from the
+// dark green "Ask Cooking Cat" button beside it
+.recipes-submit-button.recipe-cook-button {
+  background-color: #FFB52E;
+  color: #002d1c;
+  font-weight: 600;
+
+  &:hover {
+    background-color: #E89F10;
+  }
+}
+
+// Holds the chat button and, on the recipe page, the Cook With Me button beside it
+.cooking-chat-actions {
+  display: flex;
+  gap: 12px;
+  max-width: 1320px;
+  margin: 0 auto;
+
+  form {
+    flex: 1;
+    margin: 0;
+  }
+
+  .recipes-submit-button {
+    flex: 1;
+    max-width: none;
+    margin: 0;
+    padding: 15px 24px;
+  }
+}
+
+// On small screens the two buttons stack, so the page needs more room beneath
+// its content to stay clear of the taller sticky bar
+@media (max-width: 767px) {
+  .cooking-chat-actions {
+    flex-direction: column;
+  }
+
+  // The bar sits 70px above the bottom (clear of the nav) and is ~88px tall,
+  // so pages with it need more than the desktop 140px beneath their content.
+  main.app-page.app-page--with-chat {
+    padding-bottom: 180px;
+  }
+
+  main.app-page.app-page--with-chat.recipe-show-page {
+    padding-bottom: 250px;
+  }
+}
+
+// On cooking steps the bar matches the 900px content column
+.cooking-page .cooking-chat-actions {
+  max-width: 900px;
 }
 
 // Suggestion and recipe pages are wider than the cooking step card:

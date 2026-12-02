@@ -74,14 +74,14 @@ class SuggestionChatTest < ApplicationSystemTestCase
       assert_selector "[data-message-role='assistant']", count: 2
       close_chat
 
-      click_link "← Back to Recipe Page"
+      click_link "Back to Recipe Page"
       assert_selector "h1", text: "Pancakes"
       assert_button "Cook With Me"
       open_chat
       assert_text "during step one"
       close_chat
 
-      click_link "← Back to Suggestions"
+      click_link "Back to Suggestions"
       assert_selector "h1", text: "What can you cook?"
       assert_text "Omelette"
       open_chat
@@ -90,15 +90,15 @@ class SuggestionChatTest < ApplicationSystemTestCase
     end
   end
 
-  test "only step one offers the way back" do
+  test "every step offers the way back to the recipe page" do
     visit_suggestions
     start_cooking "Pancakes"
-    within(".cooking-navigation") { assert_link "← Back to Recipe Page" }
-    assert_no_link "← Back to Suggestions"
+    within(".cooking-topbar") { assert_link "Back to Recipe Page" }
+    assert_no_link "Back to Suggestions"
 
-    click_link "Next Step →"
+    click_link "Next Step"
     assert_text "Fry it."
-    assert_no_link "← Back to Recipe Page"
+    within(".cooking-topbar") { assert_link "Back to Recipe Page" }
   end
 
   test "browser back shows messages sent on a later page" do
