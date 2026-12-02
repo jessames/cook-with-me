@@ -1,7 +1,8 @@
 class InstructionUpdateTool < RubyLLM::Tool
-  description "Saves adapted recipe steps for the user's current cooking session when they report a cooking " \
-              "problem, a missing ingredient or a limitation. Examples: 'I burnt the chicken' or " \
-              "'I don't have enough cream'. Pass only the steps that change, from the current step onwards."
+  description "Saves adapted recipe steps for this user, either for the recipe they are previewing or the one " \
+              "they are cooking, when they report a cooking problem, a missing ingredient, a limitation or a " \
+              "requested change. Examples: 'I burnt the chicken', 'I don't have enough cream' or " \
+              "'I'd like to make it vegetarian'. Pass only the steps that change."
 
   parameters do
     string :situation, description: "The problem, limitation, or missing ingredient the user reported"
@@ -13,9 +14,12 @@ class InstructionUpdateTool < RubyLLM::Tool
     end
   end
 
-  def initialize(cook_session:, current_instruction:)
-    @cook_session = cook_session
-    @current_instruction = current_instruction
+  # +adaptations+ is the record the steps are saved on (see AdaptedSteps).
+  # Steps before +from_step+ are already behind the user and cannot change.
+  def initialize(recipe:, adaptations:, from_step: 1)
+    @recipe = recipe
+    @adaptations = adaptations
+    @from_step = from_step
     @updated = false
   end
 
@@ -58,16 +62,11 @@ class InstructionUpdateTool < RubyLLM::Tool
   # Steps from the current one onwards, by number.
   def editable_instructions
     @editable_instructions ||=
-      @cook_session.recipe.instructions
-                   .where(instruction_number: @current_instruction.instruction_number..)
-                   .index_by(&:instruction_number)
+      @recipe.instructions.where(instruction_number: @from_step..).index_by(&:instruction_number)
   end
 
   def save(steps)
     changes = steps.to_h { |step| [editable_instructions[step[:step_number]].id.to_s, step[:content]] }
-
-    @cook_session.with_lock do
-      @cook_session.update!(adapted_instructions: @cook_session.adapted_instructions.merge(changes))
-    end
+    @adaptations.adapt_steps!(changes)
   end
 end

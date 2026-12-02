@@ -29,19 +29,7 @@ class MessagesController < ApplicationController
 
     #{CookingAssistant::FORMAT_PROMPT}
 
-    You have access to one tool:
-      - instruction_update:
-        - Use the tool when the user reports a problem, missing ingredient, requested recipe change, or limitation that makes a recipe step difficult or impossible for them.
-        - Do not use it for unrelated cooking questions.
-        - Combine related information from the current message and relevant earlier messages.
-        - Adapt the affected step and any remaining steps that depend on it. Preserve unaffected steps, and do not assume a step is unfinished if the user says they completed it.
-        - Make the smallest change that solves the user's problem. Keep every time, temperature, quantity, and technique exactly as written unless the problem directly requires changing it or the user asks for it. An ingredient swap alone is not a reason to change cooking times.
-        - If a time, temperature, or quantity must change, tell the user what changed and why.
-        - Never change ingredients or steps the problem does not affect, and do not add new steps, garnishes, tips, or commentary to the step text.
-        - Your reply must match the saved steps: do not suggest a different time, temperature, or quantity from the one you saved.
-        - If the tool returns an error, fix the arguments and try again, or tell the user that the steps were not changed. Never claim a change was saved unless the tool succeeded.
-        - Respect the user's stated needs without making assumptions about their abilities or circumstances.
-        - Do not invent ingredients, quantities, equipment, or details about what happened. Suggest an alternative method only when it can be done with information already available; otherwise, ask what tools or ingredients the user has.
+    #{CookingAssistant::ADAPT_PROMPT}
   PROMPT
 
   def index
@@ -93,7 +81,8 @@ class MessagesController < ApplicationController
   private
 
   def assistant_reply
-    tool = InstructionUpdateTool.new(cook_session: @cook_session, current_instruction: @instruction)
+    tool = InstructionUpdateTool.new(recipe: @cook_session.recipe, adaptations: @cook_session,
+                                     from_step: @instruction.instruction_number)
     ask_cat(conversation: @cook_session.conversation, system_prompt: instructions, tools: [tool])
   ensure
     # Set even on failure: the tool may have saved before a later request failed.

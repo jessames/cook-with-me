@@ -63,6 +63,22 @@ class SuggestionChatTest < ApplicationSystemTestCase
     end
   end
 
+  test "the cat can adapt the previewed recipe's steps, which carry into cooking" do
+    tool_args = { situation: "No milk", revised_steps: [{ step_number: 1, content: "Whisk the batter with water." }] }
+    with_fake_llm(reply: "Use water instead.", tool_args:) do |llm|
+      visit_suggestions
+      preview "Pancakes"
+      ask "I have no milk", expect: "Use water instead."
+      assert_equal [InstructionUpdateTool], llm.tools.map(&:class)
+      assert_includes llm.system_prompt, "You can adapt the steps of Pancakes"
+      close_chat
+
+      within("#recipe_instructions") { assert_text "Whisk the batter with water." }
+      click_button "Cook With Me"
+      assert_text "Whisk the batter with water."
+    end
+  end
+
   test "step one goes back to the recipe, then the suggestions, keeping the conversation" do
     with_fake_llm(reply: "Noted.") do
       visit_suggestions

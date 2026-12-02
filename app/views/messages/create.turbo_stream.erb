@@ -15,3 +15,9 @@
     <%= @cook_session.text_for(@instruction) %>
   <% end %>
 <% end %>
+
+<% if @recipe_updated %>
+  <%= turbo_stream.replace "recipe_instructions",
+      partial: "recipes/instructions",
+      locals: { recipe: @recipe, chat: @suggestion_chat } %>
+<% end %>

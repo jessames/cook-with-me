@@ -1,0 +1,6 @@
+<%# Steps as adapted in the suggestion chat, if any, so Cooking Cat's edits show before cooking %>
+<ol id="recipe_instructions" class="recipe-instructions-list">
+  <% recipe.instructions.order(:instruction_number).each do |instruction| %>
+    <li><%= chat ? chat.text_for(instruction) : instruction.instruction_content %></li>
+  <% end %>
+</ol>

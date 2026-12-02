@@ -9,7 +9,7 @@ class InstructionUpdateToolTest < ActiveSupport::TestCase
     end
     @user = User.create!(email: "cook@example.com", password: "password")
     @cook_session = CookSession.create!(recipe: @recipe, user: @user)
-    @tool = InstructionUpdateTool.new(cook_session: @cook_session, current_instruction: @steps[1])
+    @tool = InstructionUpdateTool.new(recipe: @recipe, adaptations: @cook_session, from_step: 2)
   end
 
   def call(*steps, situation: "No cream")
@@ -82,5 +82,25 @@ class InstructionUpdateToolTest < ActiveSupport::TestCase
 
   test "rejects the same step twice" do
     assert_rejected call([2, "A"], [2, "B"])
+  end
+
+  test "before cooking, every step of the previewed recipe can change and is saved on the chat" do
+    chat = @user.suggestion_chats.create!(ingredient_key: "1", meal_type: "any")
+    tool = InstructionUpdateTool.new(recipe: @recipe, adaptations: chat)
+    result = tool.call(situation: "Vegetarian", revised_steps: [{ "step_number" => 1, "content" => "Use tofu" }])
+
+    assert result[:success]
+    assert tool.updated?
+    assert_equal ["Use tofu", "Original 2", "Original 4"], texts(chat)
+    assert_equal ["Original 1", "Original 2", "Original 4"], texts
+  end
+
+  test "the chat hands over only the given recipe's adapted steps" do
+    other = Recipe.create!(name: "Stew")
+    other_step = other.instructions.create!(instruction_number: 1, instruction_content: "Stew it")
+    chat = @user.suggestion_chats.create!(ingredient_key: "1", meal_type: "any")
+    chat.adapt_steps!(@steps[0].id.to_s => "Use tofu", other_step.id.to_s => "Stew less")
+
+    assert_equal({ @steps[0].id.to_s => "Use tofu" }, chat.adaptations_for(@recipe))
   end
 end

@@ -67,11 +67,7 @@
 
       <h2>Instructions</h2>
 
-      <ol class="recipe-instructions-list">
-        <% @recipe.instructions.order(:instruction_number).each do |instruction| %>
-          <li><%= instruction.instruction_content %></li>
-        <% end %>
-      </ol>
+      <%= render "recipes/instructions", recipe: @recipe, chat: @suggestion_chat %>
 
     </div>
   </section>

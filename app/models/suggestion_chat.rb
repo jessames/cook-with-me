@@ -1,6 +1,8 @@
 # The conversation with Cooking Cat for one recipe search. It starts on the
 # suggestions page and carries into any cooking session begun from it.
 class SuggestionChat < ApplicationRecord
+  include AdaptedSteps
+
   belongs_to :user
   has_many :messages, dependent: :destroy
   has_many :cook_sessions, dependent: :nullify
@@ -19,5 +21,10 @@ class SuggestionChat < ApplicationRecord
 
   def suggestions
     RecipeMatcher.new(ingredient_ids, meal_type: meal_type).call
+  end
+
+  # Steps adapted for +recipe+ before cooking, to carry into its cook session.
+  def adaptations_for(recipe)
+    adapted_instructions.slice(*recipe.instruction_ids.map(&:to_s))
   end
 end

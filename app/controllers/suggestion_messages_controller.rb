@@ -19,12 +19,28 @@ class SuggestionMessagesController < ApplicationController
     Do not assume ingredients or equipment the user
     has not mentioned.
 
-    You cannot change a recipe's saved steps yet. Never
-    claim that you did. Steps can be adapted once they
-    start cooking.
-
     #{CookingAssistant::FORMAT_PROMPT}
   PROMPT
+
+  # While the user is looking at the suggestions list.
+  NO_RECIPE_PROMPT = <<~PROMPT
+    You cannot change a recipe's saved steps from here.
+    Never claim that you did. Steps can be adapted once
+    the user opens one of the recipes.
+  PROMPT
+
+  # While the user is previewing one recipe, before cooking it.
+  def self.recipe_prompt(recipe)
+    <<~PROMPT
+      You can adapt the steps of #{recipe.name}, the recipe
+      the user is looking at, before they start cooking.
+      Every step of it can change. The adapted steps are
+      kept when they start cooking. Only adapt #{recipe.name},
+      never the other suggestions.
+
+      #{CookingAssistant::ADAPT_PROMPT}
+    PROMPT
+  end
 
   before_action :set_chat
 
@@ -52,8 +68,16 @@ class SuggestionMessagesController < ApplicationController
   end
 
   def reply
-    ask_cat(conversation: @suggestion_chat.messages,
-            system_prompt: [SYSTEM_PROMPT, search_context].join("\n\n"))
+    tool = InstructionUpdateTool.new(recipe: @recipe, adaptations: @suggestion_chat) if @recipe
+    ask_cat(conversation: @suggestion_chat.messages, system_prompt:, tools: [tool].compact)
+  ensure
+    # Set even on failure: the tool may have saved before a later request failed.
+    @recipe_updated = tool&.updated?
+  end
+
+  def system_prompt
+    adapt_prompt = @recipe ? self.class.recipe_prompt(@recipe) : NO_RECIPE_PROMPT
+    [SYSTEM_PROMPT, adapt_prompt, search_context].join("\n\n")
   end
 
   def search_context
@@ -79,7 +103,7 @@ class SuggestionMessagesController < ApplicationController
       Ingredients:
       #{recipe.ingredient_lines.join("\n")}
       Steps:
-      #{steps.map { |step| "Step #{step.instruction_number}: #{step.instruction_content}" }.join("\n")}
+      #{steps.map { |step| "Step #{step.instruction_number}: #{@suggestion_chat.text_for(step)}" }.join("\n")}
     CONTEXT
   end
 end
