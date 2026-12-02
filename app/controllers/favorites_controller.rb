@@ -29,6 +29,7 @@ class FavoritesController < ApplicationController
 
   # The recipe page, keeping the search (and suggestion set) it was opened from.
   def back_to_recipe_path
-    recipe_path(@recipe, ingredients: params[:ingredients], meal_type: params[:meal_type], set: set_param)
+    recipe_path(@recipe, ingredients: params[:ingredients], meal_type: params[:meal_type],
+                         set: set_param, from: from_param)
   end
 end
