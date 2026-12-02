@@ -17,7 +17,7 @@ class SuggestionChat < ApplicationRecord
     ingredient_key.split(",").map(&:to_i)
   end
 
-  def suggestions
-    RecipeMatcher.new(ingredient_ids, meal_type: meal_type).call
+  def suggestions(set: 1)
+    RecipeMatcher.new(ingredient_ids, meal_type: meal_type, set:).call
   end
 end

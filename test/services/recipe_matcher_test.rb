@@ -153,4 +153,30 @@ class RecipeMatcherTest < ActiveSupport::TestCase
     assert_equal "Buttered toast", result[:recipe].name
     assert_in_delta 1.0, result[:score]
   end
+
+  def seven_recipes
+    chicken = ing("chicken", role: "protein")
+    7.times { |i| recipe("R#{i + 1}", chicken, *Array.new(i) { |j| ing("extra#{i}-#{j}", role: "produce") }) }
+    [chicken]
+  end
+
+  test "later sets continue the ranking three at a time" do
+    selected = seven_recipes
+    assert_equal %w[R1 R2 R3], names(selected)
+    assert_equal %w[R4 R5 R6], names(selected, set: 2)
+    assert_equal %w[R7], names(selected, set: 3)
+    assert_empty names(selected, set: 4)
+  end
+
+  test "more? is true until the last set" do
+    ids = seven_recipes.map(&:id)
+    assert RecipeMatcher.new(ids, set: 1).more?
+    assert RecipeMatcher.new(ids, set: 2).more?
+    assert_not RecipeMatcher.new(ids, set: 3).more?
+  end
+
+  test "a missing, zero or negative set means the first set" do
+    selected = seven_recipes
+    [nil, 0, -1, "abc"].each { |set| assert_equal %w[R1 R2 R3], names(selected, set:) }
+  end
 end

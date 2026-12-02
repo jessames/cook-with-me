@@ -10,22 +10,36 @@ class RecipeMatcher
   FILLING_ROLES = %w[protein starch].freeze
   NON_MEAL_DISH_ROLES = %w[dessert condiment].freeze
 
-  def initialize(ingredient_ids, meal_type: nil)
+  # `set` picks which group of RESULT_LIMIT results to return: 1 is the best
+  # matches, 2 the next best, and so on. Anything below 1 means the first set.
+  def initialize(ingredient_ids, meal_type: nil, set: 1)
     @ingredient_ids = ingredient_ids.map(&:to_i).uniq
     @meal_type = meal_type
+    @set = [set.to_i, 1].max
   end
 
   def call
-    selected = Ingredient.where(id: @ingredient_ids).to_a
-    return [] if selected.empty?
+    ranked.slice((@set - 1) * RESULT_LIMIT, RESULT_LIMIT) || []
+  end
 
-    results = candidate_recipes.map { |recipe| evaluate(recipe, selected) }
-    ranked = rank(results.select { |result| result[:matching_count].positive? })
-    ranked = filling_first(ranked) if meal_sized?
-    ranked.first(RESULT_LIMIT)
+  def more?
+    ranked.size > @set * RESULT_LIMIT
   end
 
   private
+
+  def ranked
+    @ranked ||= begin
+      selected = Ingredient.where(id: @ingredient_ids).to_a
+      selected.empty? ? [] : rank_all(selected)
+    end
+  end
+
+  def rank_all(selected)
+    results = candidate_recipes.map { |recipe| evaluate(recipe, selected) }
+    ranked = rank(results.select { |result| result[:matching_count].positive? })
+    meal_sized? ? filling_first(ranked) : ranked
+  end
 
   def candidate_recipes
     recipes = Recipe.where(recommendation_eligible: true)
