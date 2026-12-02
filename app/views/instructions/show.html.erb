@@ -21,7 +21,7 @@
     <% if @prev_instruction %>
 
       <%= link_to "← Previous Step",
-          cook_session_instruction_path(@cook_session, @prev_instruction),
+          cook_session_instruction_path(@cook_session, @prev_instruction, from: from_param),
           class: "recipe-secondary-button" %>
 
     <% else %>
@@ -29,7 +29,7 @@
       <%# The search is passed along so the recipe page can link back to the suggestions %>
       <% chat = @cook_session.suggestion_chat %>
       <%= link_to "← Back to Recipe Page",
-          recipe_path(@recipe, ingredients: chat&.ingredient_ids, meal_type: chat&.meal_type),
+          recipe_path(@recipe, ingredients: chat&.ingredient_ids, meal_type: chat&.meal_type, from: from_param),
           class: "recipe-secondary-button" %>
 
     <% end %>
@@ -37,7 +37,7 @@
     <% if @next_instruction %>
 
       <%= link_to "Next Step →",
-          cook_session_instruction_path(@cook_session, @next_instruction),
+          cook_session_instruction_path(@cook_session, @next_instruction, from: from_param),
           class: "recipe-secondary-button" %>
 
     <% else %>
