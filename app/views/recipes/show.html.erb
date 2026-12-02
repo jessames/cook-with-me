@@ -20,6 +20,11 @@
 
   <h1><%= @recipe.name %></h1>
 
+  <%# Replaced when Cooking Cat edits the recipe on this page %>
+  <div id="recipe_adapted_badge">
+    <%= render "recipes/adapted_badge" if @adaptations&.adapted_for?(@recipe) %>
+  </div>
+
   <%= image_tag recipe_image_source(@recipe),
       alt: @recipe.name,
       class: "recipe-show-image" %>
@@ -34,8 +39,8 @@
             favorite,
             ingredients: params[:ingredients],
             meal_type: params[:meal_type],
-            set: set_param,
-            from: from_param
+            from: params[:from],
+            set: set_param
           ),
           method: :delete,
           class: "recipe-secondary-button recipe-favorite-button" do %>
@@ -48,8 +53,8 @@
             @recipe,
             ingredients: params[:ingredients],
             meal_type: params[:meal_type],
-            set: set_param,
-            from: from_param
+            from: params[:from],
+            set: set_param
           ),
           method: :post,
           class: "recipe-secondary-button recipe-favorite-button" do %>
@@ -65,14 +70,7 @@
 
       <h2>Ingredients</h2>
 
-      <ul class="recipe-ingredients-list">
-        <% @recipe.measurements.includes(:ingredient).each do |measurement| %>
-          <li>
-            <%= measurement.measure_value %>
-            <%= measurement.ingredient.name %>
-          </li>
-        <% end %>
-      </ul>
+      <%= render "recipes/ingredients", recipe: @recipe, adaptations: @adaptations %>
 
     </div>
   </section>
@@ -82,11 +80,7 @@
 
       <h2>Instructions</h2>
 
-      <ol class="recipe-instructions-list">
-        <% @recipe.instructions.order(:instruction_number).each do |instruction| %>
-          <li><%= instruction.instruction_content %></li>
-        <% end %>
-      </ol>
+      <%= render "recipes/instructions", recipe: @recipe, adaptations: @adaptations %>
 
     </div>
   </section>
@@ -96,7 +90,7 @@
         @recipe,
         ingredients: params[:ingredients],
         meal_type: params[:meal_type],
-        from: from_param
+        from: params[:from]
       ),
       class: "recipes-submit-button recipe-cook-button" %>
 

@@ -1,4 +1,6 @@
 class Favorite < ApplicationRecord
+  include AdaptedSteps
+
   belongs_to :user
   belongs_to :recipe
 

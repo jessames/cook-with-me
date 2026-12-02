@@ -2,11 +2,13 @@
 module ChatTestHelpers
   # Stands in for RubyLLM.chat so no OpenAI calls are made, and records what it
   # was given. Pass a Queue as +gate+ to hold the reply until something is pushed.
+  # Pass +tool_args+ to have it call its first tool with them before replying.
   class FakeChat
     attr_reader :system_prompt, :history, :tools
 
-    def initialize(reply:, error:, gate:)
+    def initialize(reply:, error:, gate:, tool_args: nil)
       @reply = reply
+      @tool_args = tool_args
       @error = error
       @gate = gate
       @history = []
@@ -31,13 +33,15 @@ module ChatTestHelpers
       @gate&.pop
       raise @error if @error
 
+      @tools.first.call(**@tool_args) if @tool_args && @tools.any?
+
       Struct.new(:content).new(@reply)
     end
   end
 
-  def with_fake_llm(reply: "Use oil.", error: nil, gate: nil)
+  def with_fake_llm(reply: "Use oil.", error: nil, gate: nil, tool_args: nil)
     original = RubyLLM.method(:chat)
-    fake = FakeChat.new(reply:, error:, gate:)
+    fake = FakeChat.new(reply:, error:, gate:, tool_args:)
     RubyLLM.define_singleton_method(:chat) { |*, **| fake }
     yield fake
   ensure

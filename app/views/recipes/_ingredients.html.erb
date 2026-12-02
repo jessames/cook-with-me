@@ -1,0 +1,6 @@
+<%# Ingredients as adapted for this user, if they have edits (see AdaptedSteps) %>
+<ul id="recipe_ingredients" class="recipe-ingredients-list">
+  <% (adaptations ? adaptations.ingredient_lines_for(recipe) : recipe.ingredient_lines).each do |line| %>
+    <li><%= line %></li>
+  <% end %>
+</ul>

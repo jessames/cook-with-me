@@ -963,6 +963,17 @@ h2 {
   margin-bottom: 8px;
 }
 
+// Shown when the recipe has Cooking Cat's edits for this user
+.recipe-adapted-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: #e5efad;
+  color: #002d1c;
+  font-size: 14px;
+  font-weight: 600;
+}
+
 // ==========================================
 // Recent recipe cards
 // ==========================================

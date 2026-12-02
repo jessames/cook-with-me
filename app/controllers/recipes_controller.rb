@@ -1,6 +1,8 @@
 class RecipesController < ApplicationController
+  include RecipeVersion
+
   def index
-    @recipes = Recipe.where(cooked: true).limit(15)
+    @cooked_recipes = current_user.cooked_recipes.includes(:recipe).order(updated_at: :desc).limit(15)
     @favorite_ids = current_user.favorites.pluck(:recipe_id)
   end
 
@@ -22,12 +24,8 @@ class RecipesController < ApplicationController
 
   def show
     @recipe = Recipe.find(params[:id])
-    return if params[:ingredients].blank?
-
-    remember_resume_path
-    @suggestion_chat = current_user.suggestion_chats.find_by(
-      SuggestionChat.search_attributes(params[:ingredients], params[:meal_type])
-    )
+    @suggestion_chat = search_chat
+    @adaptations = adapted_source_for(@recipe)
   end
 
   private

@@ -1,0 +1,6 @@
+<%# Steps as adapted for this user, if they have edits (see AdaptedSteps) %>
+<ol id="recipe_instructions" class="recipe-instructions-list">
+  <% recipe.instructions.order(:instruction_number).each do |instruction| %>
+    <li><%= adaptations ? adaptations.text_for(instruction) : instruction.instruction_content %></li>
+  <% end %>
+</ol>

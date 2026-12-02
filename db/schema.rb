@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_150500) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_011025) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -21,9 +21,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_150500) do
     t.datetime "updated_at", null: false
     t.jsonb "adapted_instructions", default: {}, null: false
     t.bigint "suggestion_chat_id"
+    t.jsonb "adapted_ingredients", default: {}, null: false
     t.index ["recipe_id"], name: "index_cook_sessions_on_recipe_id"
     t.index ["suggestion_chat_id"], name: "index_cook_sessions_on_suggestion_chat_id"
     t.index ["user_id"], name: "index_cook_sessions_on_user_id"
+  end
+
+  create_table "cooked_recipes", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "recipe_id", null: false
+    t.jsonb "adapted_instructions", default: {}, null: false
+    t.jsonb "adapted_ingredients", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["recipe_id"], name: "index_cooked_recipes_on_recipe_id"
+    t.index ["user_id", "recipe_id"], name: "index_cooked_recipes_on_user_id_and_recipe_id", unique: true
+    t.index ["user_id"], name: "index_cooked_recipes_on_user_id"
   end
 
   create_table "favorites", force: :cascade do |t|
@@ -31,6 +44,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_150500) do
     t.bigint "recipe_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.jsonb "adapted_instructions", default: {}, null: false
+    t.jsonb "adapted_ingredients", default: {}, null: false
     t.index ["recipe_id"], name: "index_favorites_on_recipe_id"
     t.index ["user_id", "recipe_id"], name: "index_favorites_on_user_id_and_recipe_id", unique: true
     t.index ["user_id"], name: "index_favorites_on_user_id"
@@ -112,6 +127,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_150500) do
     t.string "meal_type", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.jsonb "adapted_instructions", default: {}, null: false
+    t.jsonb "adapted_ingredients", default: {}, null: false
     t.index ["user_id", "ingredient_key", "meal_type"], name: "index_suggestion_chats_on_search", unique: true
     t.index ["user_id"], name: "index_suggestion_chats_on_user_id"
   end
@@ -131,6 +148,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_150500) do
   add_foreign_key "cook_sessions", "recipes"
   add_foreign_key "cook_sessions", "suggestion_chats", on_delete: :nullify
   add_foreign_key "cook_sessions", "users"
+  add_foreign_key "cooked_recipes", "recipes"
+  add_foreign_key "cooked_recipes", "users"
   add_foreign_key "favorites", "recipes"
   add_foreign_key "favorites", "users"
   add_foreign_key "ingredients", "ingredient_families"

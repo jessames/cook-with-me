@@ -15,3 +15,13 @@
     <%= @cook_session.text_for(@instruction) %>
   <% end %>
 <% end %>
+
+<% if @recipe_updated %>
+  <%= turbo_stream.update "recipe_adapted_badge", partial: "recipes/adapted_badge" %>
+  <%= turbo_stream.replace "recipe_ingredients",
+      partial: "recipes/ingredients",
+      locals: { recipe: @recipe, adaptations: @suggestion_chat } %>
+  <%= turbo_stream.replace "recipe_instructions",
+      partial: "recipes/instructions",
+      locals: { recipe: @recipe, adaptations: @suggestion_chat } %>
+<% end %>

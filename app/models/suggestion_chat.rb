@@ -1,6 +1,8 @@
 # The conversation with Cooking Cat for one recipe search. It starts on the
 # suggestions page and carries into any cooking session begun from it.
 class SuggestionChat < ApplicationRecord
+  include AdaptedSteps
+
   belongs_to :user
   has_many :messages, dependent: :destroy
   has_many :cook_sessions, dependent: :nullify

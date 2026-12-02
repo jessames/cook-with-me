@@ -1,4 +1,6 @@
 class FavoritesController < ApplicationController
+  include RecipeVersion
+
   before_action :authenticate_user!
 
   def index
@@ -8,6 +10,8 @@ class FavoritesController < ApplicationController
   def create
     @recipe = Recipe.find(params[:recipe_id])
     @favorite = current_user.favorites.find_or_initialize_by(recipe: @recipe)
+    # Keep the version the user is looking at, with any edits Cooking Cat made
+    @favorite.assign_attributes(adapted_source_for(@recipe)&.adaptations_for(@recipe) || {})
 
     if @favorite.save
       redirect_to back_to_recipe_path, notice: "Recipe added to favorites!"
@@ -27,9 +31,10 @@ class FavoritesController < ApplicationController
 
   private
 
-  # The recipe page, keeping the search (and suggestion set) it was opened from.
+  # The recipe page, keeping the search (and suggestion set) it was opened from,
+  # and the saved version of the recipe being shown (see RecipeVersion).
   def back_to_recipe_path
     recipe_path(@recipe, ingredients: params[:ingredients], meal_type: params[:meal_type],
-                         set: set_param, from: from_param)
+                         from: params[:from], set: set_param)
   end
 end

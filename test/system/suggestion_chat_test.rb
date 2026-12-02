@@ -63,6 +63,70 @@ class SuggestionChatTest < ApplicationSystemTestCase
     end
   end
 
+  test "the cat can adapt the previewed recipe's steps and ingredients, which carry into cooking" do
+    tool_args = { situation: "No milk", revised_steps: [{ step_number: 1, content: "Whisk the batter with water." }],
+                  revised_ingredients: ["1 egg", "1 cup water"] }
+    with_fake_llm(reply: "Use water instead.", tool_args:) do |llm|
+      visit_suggestions
+      preview "Pancakes"
+      ask "I have no milk", expect: "Use water instead."
+      assert_equal [InstructionUpdateTool], llm.tools.map(&:class)
+      assert_includes llm.system_prompt, "You can adapt the steps and ingredients of Pancakes"
+      close_chat
+
+      within("#recipe_instructions") { assert_text "Whisk the batter with water." }
+      within("#recipe_ingredients") do
+        assert_text "1 cup water"
+        assert_no_text "milk"
+      end
+      click_button "Cook With Me"
+      assert_text "Whisk the batter with water."
+      assert_equal ["1 egg", "1 cup water"], CookSession.last.ingredient_lines_for(CookSession.last.recipe)
+    end
+  end
+
+  test "favoriting after the cat's edits saves the edited recipe" do
+    tool_args = { situation: "No milk", revised_steps: [{ step_number: 1, content: "Whisk the batter with water." }],
+                  revised_ingredients: [] }
+    with_fake_llm(reply: "Use water instead.", tool_args:) do
+      visit_suggestions
+      preview "Pancakes"
+      ask "I have no milk", expect: "Use water instead."
+      close_chat
+      assert_text "Adapted for you"
+
+      click_button "♡ Add to Favorites"
+      assert_text "Recipe added to favorites!"
+      assert_text "Whisk the batter with water."
+
+      visit favorites_path
+      click_link "Pancakes"
+      assert_text "Adapted for you"
+      assert_text "Whisk the batter with water."
+      assert_no_text "Whisk the batter."
+    end
+  end
+
+  test "finishing cooking keeps the edited recipe in recent recipes" do
+    tool_args = { situation: "No pan", revised_steps: [{ step_number: 2, content: "Bake it instead." }],
+                  revised_ingredients: [] }
+    with_fake_llm(reply: "Bake it.", tool_args:) do
+      visit_suggestions
+      start_cooking "Pancakes"
+      ask "I have no pan", expect: "Bake it."
+      close_chat
+      click_link "Next Step →"
+      assert_text "Bake it instead."
+      click_link "Finish Cooking!"
+      assert_text "Recipe added to recent recipes."
+
+      click_link "Pancakes"
+      assert_text "Adapted for you"
+      assert_text "Bake it instead."
+      assert_no_text "Fry it."
+    end
+  end
+
   test "step one goes back to the recipe, then the suggestions, keeping the conversation" do
     with_fake_llm(reply: "Noted.") do
       visit_suggestions
