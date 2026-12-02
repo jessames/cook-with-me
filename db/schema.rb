@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_003955) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_004946) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -21,6 +21,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_003955) do
     t.datetime "updated_at", null: false
     t.jsonb "adapted_instructions", default: {}, null: false
     t.bigint "suggestion_chat_id"
+    t.jsonb "adapted_ingredients", default: {}, null: false
     t.index ["recipe_id"], name: "index_cook_sessions_on_recipe_id"
     t.index ["suggestion_chat_id"], name: "index_cook_sessions_on_suggestion_chat_id"
     t.index ["user_id"], name: "index_cook_sessions_on_user_id"
@@ -113,6 +114,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_003955) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.jsonb "adapted_instructions", default: {}, null: false
+    t.jsonb "adapted_ingredients", default: {}, null: false
     t.index ["user_id", "ingredient_key", "meal_type"], name: "index_suggestion_chats_on_search", unique: true
     t.index ["user_id"], name: "index_suggestion_chats_on_user_id"
   end

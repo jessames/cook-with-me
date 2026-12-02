@@ -17,6 +17,9 @@
 <% end %>
 
 <% if @recipe_updated %>
+  <%= turbo_stream.replace "recipe_ingredients",
+      partial: "recipes/ingredients",
+      locals: { recipe: @recipe, chat: @suggestion_chat } %>
   <%= turbo_stream.replace "recipe_instructions",
       partial: "recipes/instructions",
       locals: { recipe: @recipe, chat: @suggestion_chat } %>

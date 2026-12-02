@@ -1,0 +1,6 @@
+<%# Ingredients as adapted in the suggestion chat, if any, so Cooking Cat's edits show before cooking %>
+<ul id="recipe_ingredients" class="recipe-ingredients-list">
+  <% (chat ? chat.ingredient_lines_for(recipe) : recipe.ingredient_lines).each do |line| %>
+    <li><%= line %></li>
+  <% end %>
+</ul>

@@ -63,19 +63,25 @@ class SuggestionChatTest < ApplicationSystemTestCase
     end
   end
 
-  test "the cat can adapt the previewed recipe's steps, which carry into cooking" do
-    tool_args = { situation: "No milk", revised_steps: [{ step_number: 1, content: "Whisk the batter with water." }] }
+  test "the cat can adapt the previewed recipe's steps and ingredients, which carry into cooking" do
+    tool_args = { situation: "No milk", revised_steps: [{ step_number: 1, content: "Whisk the batter with water." }],
+                  revised_ingredients: ["1 egg", "1 cup water"] }
     with_fake_llm(reply: "Use water instead.", tool_args:) do |llm|
       visit_suggestions
       preview "Pancakes"
       ask "I have no milk", expect: "Use water instead."
       assert_equal [InstructionUpdateTool], llm.tools.map(&:class)
-      assert_includes llm.system_prompt, "You can adapt the steps of Pancakes"
+      assert_includes llm.system_prompt, "You can adapt the steps and ingredients of Pancakes"
       close_chat
 
       within("#recipe_instructions") { assert_text "Whisk the batter with water." }
+      within("#recipe_ingredients") do
+        assert_text "1 cup water"
+        assert_no_text "milk"
+      end
       click_button "Cook With Me"
       assert_text "Whisk the batter with water."
+      assert_equal ["1 egg", "1 cup water"], CookSession.last.ingredient_lines_for(CookSession.last.recipe)
     end
   end
 

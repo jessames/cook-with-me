@@ -94,7 +94,7 @@ class MessagesController < ApplicationController
       The user is currently cooking:
       #{@cook_session.recipe.name}
 
-      Ingredients:
+      Ingredients, as adapted for this user so far:
       #{ingredient_list}
 
       Steps, as adapted for this user so far:
@@ -108,7 +108,7 @@ class MessagesController < ApplicationController
   end
 
   def ingredient_list
-    @cook_session.recipe.ingredient_lines.join("\n")
+    @cook_session.ingredient_lines_for(@cook_session.recipe).join("\n")
   end
 
   def step_list

@@ -1,5 +1,6 @@
-# Recipe steps adapted by Cooking Cat for one user, stored as
-# { "instruction_id" => "new text" } so the shared recipe never changes.
+# A recipe as adapted by Cooking Cat for one user, so the shared recipe never changes.
+# Steps are stored as { "instruction_id" => "new text" } and ingredients as
+# { "recipe_id" => ["full", "ingredient", "list"] }.
 module AdaptedSteps
   extend ActiveSupport::Concern
 
@@ -8,10 +9,18 @@ module AdaptedSteps
     adapted_instructions[instruction.id.to_s] || instruction.instruction_content
   end
 
-  # Merges { "instruction_id" => "new text" } into the saved adaptations.
-  def adapt_steps!(changes)
+  # The ingredient list as adapted here, or the recipe's original one.
+  def ingredient_lines_for(recipe)
+    adapted_ingredients[recipe.id.to_s] || recipe.ingredient_lines
+  end
+
+  # Merges step changes ({ "instruction_id" => "new text" }) and, if given,
+  # replaces the recipe's ingredient list.
+  def adapt!(recipe:, steps: {}, ingredients: nil)
     with_lock do
-      update!(adapted_instructions: adapted_instructions.merge(changes))
+      changes = { adapted_instructions: adapted_instructions.merge(steps) }
+      changes[:adapted_ingredients] = adapted_ingredients.merge(recipe.id.to_s => ingredients) if ingredients
+      update!(changes)
     end
   end
 end

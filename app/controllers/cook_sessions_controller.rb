@@ -10,9 +10,9 @@ class CookSessionsController < ApplicationController
   def create
     recipe = Recipe.find(params[:recipe_id])
     chat = suggestion_chat
-    # Steps Cooking Cat adapted on the recipe page carry into cooking
+    # Steps and ingredients Cooking Cat adapted on the recipe page carry into cooking
     @cook_session = current_user.cook_sessions.build(recipe: recipe, suggestion_chat: chat,
-                                                     adapted_instructions: chat&.adaptations_for(recipe) || {})
+                                                     **(chat&.adaptations_for(recipe) || {}))
 
   if @cook_session.save
     instruction = recipe.instructions.order(:instruction_number, :id).first!

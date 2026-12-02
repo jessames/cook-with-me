@@ -54,7 +54,8 @@ class MessagesControllerTest < ActionDispatch::IntegrationTest
 
   def adapting_chat
     FakeChat.new(tool_arguments: { situation: "No cream",
-                                   revised_steps: [{ "step_number" => 2, "content" => "Pour <milk>" }] })
+                                   revised_steps: [{ "step_number" => 2, "content" => "Pour <milk>" }],
+                                   revised_ingredients: [] })
   end
 
   test "appends both messages and keeps the form on the current step" do

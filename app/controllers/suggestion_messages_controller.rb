@@ -32,10 +32,10 @@ class SuggestionMessagesController < ApplicationController
   # While the user is previewing one recipe, before cooking it.
   def self.recipe_prompt(recipe)
     <<~PROMPT
-      You can adapt the steps of #{recipe.name}, the recipe
-      the user is looking at, before they start cooking.
-      Every step of it can change. The adapted steps are
-      kept when they start cooking. Only adapt #{recipe.name},
+      You can adapt the steps and ingredients of #{recipe.name},
+      the recipe the user is looking at, before they start
+      cooking. Every step of it can change. The adapted recipe
+      is kept when they start cooking. Only adapt #{recipe.name},
       never the other suggestions.
 
       #{CookingAssistant::ADAPT_PROMPT}
@@ -101,7 +101,7 @@ class SuggestionMessagesController < ApplicationController
       Recipe: #{recipe.name}
       Missing: #{missing.join(', ').presence || 'nothing'}
       Ingredients:
-      #{recipe.ingredient_lines.join("\n")}
+      #{@suggestion_chat.ingredient_lines_for(recipe).join("\n")}
       Steps:
       #{steps.map { |step| "Step #{step.instruction_number}: #{@suggestion_chat.text_for(step)}" }.join("\n")}
     CONTEXT

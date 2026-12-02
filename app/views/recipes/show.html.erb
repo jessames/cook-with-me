@@ -50,14 +50,7 @@
 
       <h2>Ingredients</h2>
 
-      <ul class="recipe-ingredients-list">
-        <% @recipe.measurements.includes(:ingredient).each do |measurement| %>
-          <li>
-            <%= measurement.measure_value %>
-            <%= measurement.ingredient.name %>
-          </li>
-        <% end %>
-      </ul>
+      <%= render "recipes/ingredients", recipe: @recipe, chat: @suggestion_chat %>
 
     </div>
   </section>
