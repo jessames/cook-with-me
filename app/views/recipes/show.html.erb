@@ -8,7 +8,7 @@
         ), class: "recipe-back-button" do %>
       <i class="fa-solid fa-arrow-left me-2"></i>Back to Suggestions
     <% end %>
-  <% elsif from_param == "favorites" %>
+  <% elsif from_param == "favorite" %>
     <%= link_to favorites_path, class: "recipe-back-button" do %>
       <i class="fa-solid fa-arrow-left me-2"></i>Back to Favorites
     <% end %>
@@ -39,7 +39,7 @@
             favorite,
             ingredients: params[:ingredients],
             meal_type: params[:meal_type],
-            from: params[:from],
+            from: from_param,
             set: set_param
           ),
           method: :delete,
@@ -53,7 +53,7 @@
             @recipe,
             ingredients: params[:ingredients],
             meal_type: params[:meal_type],
-            from: params[:from],
+            from: from_param,
             set: set_param
           ),
           method: :post,
@@ -90,7 +90,7 @@
         @recipe,
         ingredients: params[:ingredients],
         meal_type: params[:meal_type],
-        from: params[:from]
+        from: from_param
       ),
       class: "recipes-submit-button recipe-cook-button" %>
 

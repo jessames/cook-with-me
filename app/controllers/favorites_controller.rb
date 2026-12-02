@@ -35,6 +35,6 @@ class FavoritesController < ApplicationController
   # and the saved version of the recipe being shown (see RecipeVersion).
   def back_to_recipe_path
     recipe_path(@recipe, ingredients: params[:ingredients], meal_type: params[:meal_type],
-                         from: params[:from], set: set_param)
+                         from: from_param, set: set_param)
   end
 end

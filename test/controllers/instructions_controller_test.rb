@@ -11,15 +11,15 @@ class InstructionsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "the favorites origin lasts through cooking and back to the recipe page" do
-    post recipe_cook_sessions_path(@recipe, from: "favorites")
-    assert_includes response.location, "from=favorites"
+    post recipe_cook_sessions_path(@recipe, from: "favorite")
+    assert_includes response.location, "from=favorite"
     follow_redirect!
-    assert_select "a[href*='from=favorites']", text: "Next Step"
+    assert_select "a[href*='from=favorite']", text: "Next Step"
 
-    get cook_session_instruction_path(CookSession.last, @second, from: "favorites")
-    assert_select "a[href*='from=favorites']", text: "Previous Step"
+    get cook_session_instruction_path(CookSession.last, @second, from: "favorite")
+    assert_select "a[href*='from=favorite']", text: "Previous Step"
 
-    get cook_session_instruction_path(CookSession.last, @first, from: "favorites")
-    assert_select "a[href*='from=favorites']", text: "Back to Recipe Page"
+    get cook_session_instruction_path(CookSession.last, @first, from: "favorite")
+    assert_select "a[href*='from=favorite']", text: "Back to Recipe Page"
   end
 end
