@@ -22,12 +22,4 @@ class SuggestionChat < ApplicationRecord
   def suggestions
     RecipeMatcher.new(ingredient_ids, meal_type: meal_type).call
   end
-
-  # What was adapted for +recipe+ before cooking, as attributes for its cook session.
-  def adaptations_for(recipe)
-    {
-      adapted_instructions: adapted_instructions.slice(*recipe.instruction_ids.map(&:to_s)),
-      adapted_ingredients: adapted_ingredients.slice(recipe.id.to_s)
-    }
-  end
 end

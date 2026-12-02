@@ -85,6 +85,48 @@ class SuggestionChatTest < ApplicationSystemTestCase
     end
   end
 
+  test "favoriting after the cat's edits saves the edited recipe" do
+    tool_args = { situation: "No milk", revised_steps: [{ step_number: 1, content: "Whisk the batter with water." }],
+                  revised_ingredients: [] }
+    with_fake_llm(reply: "Use water instead.", tool_args:) do
+      visit_suggestions
+      preview "Pancakes"
+      ask "I have no milk", expect: "Use water instead."
+      close_chat
+      assert_text "Adapted for you"
+
+      click_button "♡ Add to Favorites"
+      assert_text "Recipe added to favorites!"
+      assert_text "Whisk the batter with water."
+
+      visit favorites_path
+      click_link "Pancakes"
+      assert_text "Adapted for you"
+      assert_text "Whisk the batter with water."
+      assert_no_text "Whisk the batter."
+    end
+  end
+
+  test "finishing cooking keeps the edited recipe in recent recipes" do
+    tool_args = { situation: "No pan", revised_steps: [{ step_number: 2, content: "Bake it instead." }],
+                  revised_ingredients: [] }
+    with_fake_llm(reply: "Bake it.", tool_args:) do
+      visit_suggestions
+      start_cooking "Pancakes"
+      ask "I have no pan", expect: "Bake it."
+      close_chat
+      click_link "Next Step →"
+      assert_text "Bake it instead."
+      click_link "Finish Cooking!"
+      assert_text "Recipe added to recent recipes."
+
+      click_link "Pancakes"
+      assert_text "Adapted for you"
+      assert_text "Bake it instead."
+      assert_no_text "Fry it."
+    end
+  end
+
   test "step one goes back to the recipe, then the suggestions, keeping the conversation" do
     with_fake_llm(reply: "Noted.") do
       visit_suggestions

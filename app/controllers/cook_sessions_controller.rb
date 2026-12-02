@@ -1,4 +1,6 @@
 class CookSessionsController < ApplicationController
+  include RecipeVersion
+
   before_action :set_cook_session, only: :destroy
 
   def new
@@ -9,10 +11,10 @@ class CookSessionsController < ApplicationController
 
   def create
     recipe = Recipe.find(params[:recipe_id])
-    chat = suggestion_chat
-    # Steps and ingredients Cooking Cat adapted on the recipe page carry into cooking
-    @cook_session = current_user.cook_sessions.build(recipe: recipe, suggestion_chat: chat,
-                                                     **(chat&.adaptations_for(recipe) || {}))
+    # Steps and ingredients adapted on the recipe page, or saved with a favorite
+    # or a recently cooked recipe, carry into cooking
+    @cook_session = current_user.cook_sessions.build(recipe: recipe, suggestion_chat: search_chat,
+                                                     **(adapted_source_for(recipe)&.adaptations_for(recipe) || {}))
 
   if @cook_session.save
     instruction = recipe.instructions.order(:instruction_number, :id).first!
@@ -28,7 +30,9 @@ end
   def destroy
     CookSession.transaction do
       chat = @cook_session.suggestion_chat
-      @cook_session.recipe.update!(cooked: true)
+      recipe = @cook_session.recipe
+      recipe.update!(cooked: true)
+      save_cooked_version(recipe)
       @cook_session.destroy!
       chat&.destroy!
       redirect_to recipes_path, notice: "Recipe added to recent recipes."
@@ -37,13 +41,12 @@ end
 
   private
 
-  # The conversation to carry over when cooking starts from a suggestion.
-  def suggestion_chat
-    return if params[:ingredients].blank?
-
-    current_user.suggestion_chats.find_by(
-      SuggestionChat.search_attributes(params[:ingredients], params[:meal_type])
-    )
+  # Keeps the version the user just cooked, edits included, for Recent Recipes.
+  def save_cooked_version(recipe)
+    cooked = current_user.cooked_recipes.find_or_initialize_by(recipe:)
+    cooked.assign_attributes(@cook_session.adaptations_for(recipe))
+    cooked.save!
+    cooked.touch # moves it to the top even when nothing changed
   end
 
   def set_cook_session

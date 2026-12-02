@@ -2,15 +2,16 @@
 
   <h1>Recent Recipes</h1>
 
-  <% if @recipes.any? %>
+  <% if @cooked_recipes.any? %>
 
     <div class="row g-4">
 
-      <% @recipes.each do |recipe| %>
+      <% @cooked_recipes.each do |cooked| %>
+        <% recipe = cooked.recipe %>
 
         <div class="col-md-4">
 
-          <%= link_to recipe_path(recipe), class: "text-decoration-none" do %>
+          <%= link_to recipe_path(recipe, from: "cooked"), class: "text-decoration-none" do %>
 
             <div class="card h-100 shadow-sm">
 
@@ -35,7 +36,7 @@
 
                     <% else %>
 
-                      <%= button_to recipe_favorites_path(recipe),
+                      <%= button_to recipe_favorites_path(recipe, from: "cooked"),
                           method: :post,
                           class: "btn btn-link p-0 text-muted",
                           title: "Add to Favorites" do %>
@@ -49,6 +50,7 @@
                 </div>
 
                 <span class="text-success small">✓ Cooked</span>
+                <%= render "recipes/adapted_badge" if cooked.adapted_for?(recipe) %>
 
               </div>
 

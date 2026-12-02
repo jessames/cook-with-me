@@ -10,7 +10,7 @@
 
         <div class="col-md-4">
 
-          <%= link_to recipe_path(favorite.recipe),
+          <%= link_to recipe_path(favorite.recipe, from: "favorite"),
               class: "text-decoration-none" do %>
 
             <div class="card h-100">
@@ -27,6 +27,7 @@
                 </h5>
 
                 <span class="text-danger">♥ Favorited</span>
+                <%= render "recipes/adapted_badge" if favorite.adapted_for?(favorite.recipe) %>
 
               </div>
 
