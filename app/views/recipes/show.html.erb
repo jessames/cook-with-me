@@ -5,7 +5,7 @@
         results_recipes_path(
           ingredients: params[:ingredients],
           meal_type: params[:meal_type],
-          set: params[:set]
+          set: set_param
         ),
         class: "recipe-secondary-button recipe-back-button" %>
   <% end %>
@@ -27,7 +27,7 @@
             favorite,
             ingredients: params[:ingredients],
             meal_type: params[:meal_type],
-            set: params[:set]
+            set: set_param
           ),
           method: :delete,
           class: "recipe-secondary-button recipe-favorite-button" %>
@@ -39,7 +39,7 @@
             @recipe,
             ingredients: params[:ingredients],
             meal_type: params[:meal_type],
-            set: params[:set]
+            set: set_param
           ),
           method: :post,
           class: "recipe-secondary-button recipe-favorite-button" %>
@@ -89,7 +89,7 @@
 
   <% if @suggestion_chat %>
     <%= render "shared/cooking_cat",
-        chat_src: suggestion_chat_messages_path(@suggestion_chat, recipe_id: @recipe.id, set: params[:set]) %>
+        chat_src: suggestion_chat_messages_path(@suggestion_chat, recipe_id: @recipe.id, set: set_param) %>
   <% end %>
 
 </main>

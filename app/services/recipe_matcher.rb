@@ -19,7 +19,9 @@ class RecipeMatcher
   end
 
   def call
-    ranked.slice((@set - 1) * RESULT_LIMIT, RESULT_LIMIT) || []
+    start = (@set - 1) * RESULT_LIMIT
+    # Checked before slicing: a huge set number would overflow Array#slice.
+    start < ranked.size ? ranked.slice(start, RESULT_LIMIT) : []
   end
 
   def more?
@@ -29,13 +31,12 @@ class RecipeMatcher
   private
 
   def ranked
-    @ranked ||= begin
-      selected = Ingredient.where(id: @ingredient_ids).to_a
-      selected.empty? ? [] : rank_all(selected)
-    end
+    @ranked ||= rank_all(Ingredient.where(id: @ingredient_ids).to_a)
   end
 
   def rank_all(selected)
+    return [] if selected.empty?
+
     results = candidate_recipes.map { |recipe| evaluate(recipe, selected) }
     ranked = rank(results.select { |result| result[:matching_count].positive? })
     # For meal-sized requests, filling recipes always outrank non-filling ones;

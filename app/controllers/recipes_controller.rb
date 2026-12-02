@@ -33,7 +33,7 @@ class RecipesController < ApplicationController
   helper_method :start_over_path
 
   def find_suggestions(ingredient_ids)
-    @set = [params[:set].to_i, 1].max
+    @set = current_set
     matcher = RecipeMatcher.new(ingredient_ids, meal_type: @meal_type, set: @set)
     @results = matcher.call
     @more = matcher.more?

@@ -57,6 +57,23 @@ class SuggestionMessagesControllerTest < ActionDispatch::IntegrationTest
     assert_no_match(/Recipe: Omelette/, prompt)
   end
 
+  test "a stale set still tells the cat about the best matches" do
+    search [@egg]
+    prompt = capturing_prompt do
+      post suggestion_chat_messages_path(SuggestionChat.last),
+           params: { set: 99, message: { content: "which?" } }, as: :turbo_stream
+    end
+    assert_match "Recipe: Omelette", prompt
+  end
+
+  test "recipe page drops a junk set from its links" do
+    search [@egg]
+    get recipe_path(@recipe, ingredients: [@egg.id], meal_type: "any", set: "abc")
+    assert_select "a", text: /Back to Suggestions/ do |links|
+      assert_no_match(/set=/, links.first["href"])
+    end
+  end
+
   test "the chat form keeps the set" do
     search [@egg]
     get suggestion_chat_messages_path(SuggestionChat.last, set: 2)

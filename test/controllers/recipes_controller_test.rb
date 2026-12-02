@@ -40,6 +40,11 @@ class RecipesControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to results_recipes_path(ingredients: [@chicken.id], meal_type: "dinner")
   end
 
+  test "a huge set goes back to the first set" do
+    results(set: "99999999999999999999")
+    assert_redirected_to results_recipes_path(ingredients: [@chicken.id], meal_type: "dinner")
+  end
+
   test "a junk set is the first set" do
     results(set: "abc")
     assert_response :success

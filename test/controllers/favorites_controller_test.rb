@@ -15,6 +15,11 @@ class FavoritesControllerTest < ActionDispatch::IntegrationTest
     assert_includes response.location, "set=2"
   end
 
+  test "a junk set is not carried into the redirect" do
+    post recipe_favorites_path(@recipe, ingredients: [@egg.id], meal_type: "any", set: "abc")
+    assert_not_includes response.location, "set="
+  end
+
   test "removing a favourite returns to the recipe on the same suggestion set" do
     favorite = @user.favorites.create!(recipe: @recipe)
     delete favorite_path(favorite, ingredients: [@egg.id], meal_type: "any", set: 2)

@@ -175,6 +175,12 @@ class RecipeMatcherTest < ActiveSupport::TestCase
     assert_not RecipeMatcher.new(ids, set: 3).more?
   end
 
+  test "a huge set is past the end rather than an error" do
+    selected = seven_recipes
+    assert_empty names(selected, set: 10**20)
+    assert_not RecipeMatcher.new(selected.map(&:id), set: 10**20).more?
+  end
+
   test "a missing, zero or negative set means the first set" do
     selected = seven_recipes
     [nil, 0, -1, "abc"].each { |set| assert_equal %w[R1 R2 R3], names(selected, set:) }
