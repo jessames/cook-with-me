@@ -7,6 +7,10 @@
     <%= hidden_field_tag :recipe_id, @recipe.id %>
   <% end %>
 
+  <% if @set.to_i > 1 %>
+    <%= hidden_field_tag :set, @set %>
+  <% end %>
+
   <%= f.text_field :content,
       class: "form-control form-control-lg",
       placeholder: "Ask Cooking Cat anything...",

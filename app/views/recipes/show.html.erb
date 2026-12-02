@@ -3,9 +3,14 @@
   <% if params[:ingredients].present? %>
     <%= link_to results_recipes_path(
           ingredients: params[:ingredients],
-          meal_type: params[:meal_type]
+          meal_type: params[:meal_type],
+          set: set_param
         ), class: "recipe-back-button" do %>
       <i class="fa-solid fa-arrow-left me-2"></i>Back to Suggestions
+    <% end %>
+  <% else %>
+    <%= link_to recipes_path, class: "recipe-back-button" do %>
+      <i class="fa-solid fa-arrow-left me-2"></i>Back to Recents
     <% end %>
   <% end %>
 
@@ -24,7 +29,8 @@
       <%= button_to favorite_path(
             favorite,
             ingredients: params[:ingredients],
-            meal_type: params[:meal_type]
+            meal_type: params[:meal_type],
+            set: set_param
           ),
           method: :delete,
           class: "recipe-secondary-button recipe-favorite-button" do %>
@@ -36,7 +42,8 @@
       <%= button_to recipe_favorites_path(
             @recipe,
             ingredients: params[:ingredients],
-            meal_type: params[:meal_type]
+            meal_type: params[:meal_type],
+            set: set_param
           ),
           method: :post,
           class: "recipe-secondary-button recipe-favorite-button" do %>
@@ -87,7 +94,7 @@
       class: "recipes-submit-button recipe-cook-button" %>
 
   <%= render "shared/cooking_cat",
-      chat_src: (suggestion_chat_messages_path(@suggestion_chat, recipe_id: @recipe.id) if @suggestion_chat),
+      chat_src: (suggestion_chat_messages_path(@suggestion_chat, recipe_id: @recipe.id, set: set_param) if @suggestion_chat),
       trailing_action: cook_button %>
 
 </main>

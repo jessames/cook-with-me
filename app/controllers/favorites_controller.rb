@@ -10,11 +10,9 @@ class FavoritesController < ApplicationController
     @favorite = current_user.favorites.find_or_initialize_by(recipe: @recipe)
 
     if @favorite.save
-      redirect_to recipe_path(@recipe, ingredients: params[:ingredients], meal_type: params[:meal_type]),
-              notice: "Recipe added to favorites!"
+      redirect_to back_to_recipe_path, notice: "Recipe added to favorites!"
     else
-      redirect_to recipe_path(@recipe, ingredients: params[:ingredients], meal_type: params[:meal_type]),
-              alert: "Could not add recipe to favorites."
+      redirect_to back_to_recipe_path, alert: "Could not add recipe to favorites."
     end
   end
 
@@ -24,7 +22,13 @@ class FavoritesController < ApplicationController
 
     @favorite.destroy
 
-    redirect_to recipe_path(@recipe, ingredients: params[:ingredients], meal_type: params[:meal_type]),
-              notice: "Recipe removed from favorites."
+    redirect_to back_to_recipe_path, notice: "Recipe removed from favorites."
+  end
+
+  private
+
+  # The recipe page, keeping the search (and suggestion set) it was opened from.
+  def back_to_recipe_path
+    recipe_path(@recipe, ingredients: params[:ingredients], meal_type: params[:meal_type], set: set_param)
   end
 end

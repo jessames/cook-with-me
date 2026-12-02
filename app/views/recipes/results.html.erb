@@ -18,6 +18,10 @@
 
   <% if @results.any? %>
 
+    <%= link_to "← Back to Ingredients",
+      root_path,
+      class: "recipe-secondary-button recipe-back-button" %>
+
     <div class="row g-4">
 
       <% @results.each do |result| %>
@@ -27,13 +31,15 @@
           <%= link_to recipe_path(
             result[:recipe],
             ingredients: params[:ingredients],
-            meal_type: @meal_type
+            meal_type: @meal_type,
+            set: @set
           ), class: "text-decoration-none" do %>
 
             <div class="card h-100">
 
               <%= image_tag recipe_image_source(result[:recipe]),
                   class: "card-img-top",
+                  loading: "lazy",
                   alt: result[:recipe].name %>
 
               <div class="card-body">
@@ -58,6 +64,19 @@
 
     </div>
 
+    <div class="text-center mt-4">
+      <% if @more %>
+        <%= link_to "↻ Show me other recipes",
+            results_recipes_path(ingredients: params[:ingredients], meal_type: @meal_type, set: @set + 1),
+            class: "recipe-secondary-button" %>
+      <% else %>
+        <p>That's all the recipes for these ingredients. Try adding a few more.</p>
+        <% if @set > 1 %>
+          <%= link_to "Start again from the best matches", start_over_path, class: "recipe-secondary-button" %>
+        <% end %>
+      <% end %>
+    </div>
+
   <% else %>
 
     <p>
@@ -67,7 +86,7 @@
   <% end %>
 
   <% if @suggestion_chat %>
-    <%= render "shared/cooking_cat", chat_src: suggestion_chat_messages_path(@suggestion_chat) %>
+    <%= render "shared/cooking_cat", chat_src: suggestion_chat_messages_path(@suggestion_chat, set: @set) %>
   <% end %>
 
 </main>

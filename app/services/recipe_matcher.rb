@@ -10,22 +10,39 @@ class RecipeMatcher
   FILLING_ROLES = %w[protein starch].freeze
   NON_MEAL_DISH_ROLES = %w[dessert condiment].freeze
 
-  def initialize(ingredient_ids, meal_type: nil)
+  # `set` picks which group of RESULT_LIMIT results to return: 1 is the best
+  # matches, 2 the next best, and so on. Anything below 1 means the first set.
+  def initialize(ingredient_ids, meal_type: nil, set: 1)
     @ingredient_ids = ingredient_ids.map(&:to_i).uniq
     @meal_type = meal_type
+    @set = [set.to_i, 1].max
   end
 
   def call
-    selected = Ingredient.where(id: @ingredient_ids).to_a
+    start = (@set - 1) * RESULT_LIMIT
+    # Checked before slicing: a huge set number would overflow Array#slice.
+    start < ranked.size ? ranked.slice(start, RESULT_LIMIT) : []
+  end
+
+  def more?
+    ranked.size > @set * RESULT_LIMIT
+  end
+
+  private
+
+  def ranked
+    @ranked ||= rank_all(Ingredient.where(id: @ingredient_ids).to_a)
+  end
+
+  def rank_all(selected)
     return [] if selected.empty?
 
     results = candidate_recipes.map { |recipe| evaluate(recipe, selected) }
     ranked = rank(results.select { |result| result[:matching_count].positive? })
-    ranked = filling_first(ranked) if meal_sized?
-    ranked.first(RESULT_LIMIT)
+    # For meal-sized requests, filling recipes always outrank non-filling ones;
+    # non-filling recipes only fill slots left over.
+    meal_sized? ? ranked.partition { |result| result[:filling] }.flatten(1) : ranked
   end
-
-  private
 
   def candidate_recipes
     recipes = Recipe.where(recommendation_eligible: true)
@@ -37,13 +54,6 @@ class RecipeMatcher
     results.sort_by do |result|
       [-result[:score], result[:additional_ingredient_count], -result[:exact_matching_count], result[:recipe].id]
     end
-  end
-
-  # For meal-sized requests, filling recipes always outrank non-filling ones;
-  # non-filling recipes only fill slots left over.
-  def filling_first(results)
-    filling, light = results.partition { |result| result[:filling] }
-    filling + light
   end
 
   def meal_sized?
