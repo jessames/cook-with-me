@@ -38,7 +38,9 @@ class RecipeMatcher
   def rank_all(selected)
     results = candidate_recipes.map { |recipe| evaluate(recipe, selected) }
     ranked = rank(results.select { |result| result[:matching_count].positive? })
-    meal_sized? ? filling_first(ranked) : ranked
+    # For meal-sized requests, filling recipes always outrank non-filling ones;
+    # non-filling recipes only fill slots left over.
+    meal_sized? ? ranked.partition { |result| result[:filling] }.flatten(1) : ranked
   end
 
   def candidate_recipes
@@ -51,13 +53,6 @@ class RecipeMatcher
     results.sort_by do |result|
       [-result[:score], result[:additional_ingredient_count], -result[:exact_matching_count], result[:recipe].id]
     end
-  end
-
-  # For meal-sized requests, filling recipes always outrank non-filling ones;
-  # non-filling recipes only fill slots left over.
-  def filling_first(results)
-    filling, light = results.partition { |result| result[:filling] }
-    filling + light
   end
 
   def meal_sized?
