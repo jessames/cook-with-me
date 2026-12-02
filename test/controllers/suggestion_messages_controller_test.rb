@@ -9,6 +9,11 @@ class SuggestionMessagesControllerTest < ActionDispatch::IntegrationTest
                              recommendation_eligible: true, review_needed: false)
     @recipe.measurements.create!(ingredient: @egg)
     @recipe.instructions.create!(instruction_number: 1, instruction_content: "Beat the eggs.")
+    (2..4).each do |n|
+      extra = Recipe.create!(name: "Egg #{n}", recommendation_eligible: true, review_needed: false)
+      extra.measurements.create!(ingredient: @egg)
+      (n - 1).times { |i| extra.measurements.create!(ingredient: Ingredient.create!(name: "extra#{n}-#{i}")) }
+    end
     @user = User.create!(email: "cook@example.com", password: "password")
     sign_in @user
   end
@@ -24,6 +29,72 @@ class SuggestionMessagesControllerTest < ActionDispatch::IntegrationTest
     yield
   ensure
     RubyLLM.define_singleton_method(:chat, original)
+  end
+
+  # Swaps RubyLLM.chat for a fake that records the system prompt it is given.
+  def capturing_prompt
+    prompt = nil
+    fake = Object.new
+    fake.define_singleton_method(:add_message) { |**| nil }
+    fake.define_singleton_method(:with_tools) { |*| self }
+    fake.define_singleton_method(:with_instructions) { |text| prompt = text; self }
+    fake.define_singleton_method(:ask) { |*| Struct.new(:content).new("ok") }
+    original = RubyLLM.method(:chat)
+    RubyLLM.define_singleton_method(:chat) { |*, **| fake }
+    yield
+    prompt
+  ensure
+    RubyLLM.define_singleton_method(:chat, original)
+  end
+
+  test "on the second set the cat is told about the recipes on screen" do
+    search [@egg]
+    prompt = capturing_prompt do
+      post suggestion_chat_messages_path(SuggestionChat.last),
+           params: { set: 2, message: { content: "which?" } }, as: :turbo_stream
+    end
+    assert_match "Recipe: Egg 4", prompt
+    assert_no_match(/Recipe: Omelette/, prompt)
+  end
+
+  test "a stale set still tells the cat about the best matches" do
+    search [@egg]
+    prompt = capturing_prompt do
+      post suggestion_chat_messages_path(SuggestionChat.last),
+           params: { set: 99, message: { content: "which?" } }, as: :turbo_stream
+    end
+    assert_match "Recipe: Omelette", prompt
+  end
+
+  test "recipe page drops a junk set from its links" do
+    search [@egg]
+    get recipe_path(@recipe, ingredients: [@egg.id], meal_type: "any", set: "abc")
+    assert_select "a", text: /Back to Suggestions/ do |links|
+      assert_no_match(/set=/, links.first["href"])
+    end
+  end
+
+  test "the chat form keeps the set" do
+    search [@egg]
+    get suggestion_chat_messages_path(SuggestionChat.last, set: 2)
+    assert_select "input[type=hidden][name=set][value='2']"
+  end
+
+  test "the chat form keeps the set after a message is sent" do
+    search [@egg]
+    capturing_prompt do
+      post suggestion_chat_messages_path(SuggestionChat.last),
+           params: { set: 2, message: { content: "which?" } }, as: :turbo_stream
+    end
+    assert_select "input[type=hidden][name=set][value='2']"
+  end
+
+  test "recipe page links keep the set" do
+    search [@egg]
+    get recipe_path(@recipe, ingredients: [@egg.id], meal_type: "any", set: 2)
+    assert_select "a[href*='set=2']", text: /Back to Suggestions/
+    assert_select "form[action*='set=2'] button", text: /Add to Favorites/
+    assert_select "turbo-frame#cook_chat_frame[src*='set=2']"
   end
 
   test "the same search reuses its conversation and a different one starts another" do

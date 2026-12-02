@@ -1,7 +1,60 @@
 require "test_helper"
 
 class RecipesControllerTest < ActionDispatch::IntegrationTest
-  # test "the truth" do
-  #   assert true
-  # end
+  include Devise::Test::IntegrationHelpers
+
+  setup do
+    sign_in User.create!(email: "cook@example.com", password: "password")
+    @chicken = Ingredient.create!(name: "chicken", role: "protein")
+    7.times do |i|
+      recipe = Recipe.create!(name: "R#{i + 1}", meal_types: %w[dinner], recommendation_eligible: true)
+      recipe.measurements.create!(ingredient: @chicken)
+      i.times { |j| recipe.measurements.create!(ingredient: Ingredient.create!(name: "extra#{i}-#{j}", role: "produce")) }
+    end
+  end
+
+  def results(set: nil)
+    get results_recipes_path(ingredients: [@chicken.id], meal_type: "dinner", set:)
+  end
+
+  test "first set links to the second" do
+    results
+    assert_select "a[href*='set=2']", text: /Show me other recipes/
+    assert_select "a", text: /Start again/, count: 0
+  end
+
+  test "last set shows the end message and a way back to the best matches" do
+    results(set: 3)
+    assert_select "a", text: /Show me other recipes/, count: 0
+    assert_select "p", text: "That's all the recipes for these ingredients. Try adding a few more."
+    assert_select "a:not([href*='set='])", text: /Start again from the best matches/
+  end
+
+  test "recipe cards keep the current set" do
+    results(set: 2)
+    assert_select "a[href*='set=2'] .card", count: 3
+  end
+
+  test "a set past the end goes back to the first set" do
+    results(set: 9)
+    assert_redirected_to results_recipes_path(ingredients: [@chicken.id], meal_type: "dinner")
+  end
+
+  test "a huge set goes back to the first set" do
+    results(set: "99999999999999999999")
+    assert_redirected_to results_recipes_path(ingredients: [@chicken.id], meal_type: "dinner")
+  end
+
+  test "a junk set is the first set" do
+    results(set: "abc")
+    assert_response :success
+    assert_select "a[href*='set=2']", text: /Show me other recipes/
+  end
+
+  test "exactly three matches shows only the end message" do
+    Recipe.where(name: %w[R4 R5 R6 R7]).update_all(recommendation_eligible: false)
+    results
+    assert_select "a", text: /Show me other recipes|Start again/, count: 0
+    assert_select "p", text: /That's all the recipes/
+  end
 end
