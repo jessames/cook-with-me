@@ -49,6 +49,8 @@ class SuggestionMessagesController < ApplicationController
     @chat_owner = @suggestion_chat
     # Set when the user is previewing one of the recipes.
     @recipe = Recipe.find_by(id: params[:recipe_id])
+    # Which set of suggestions is on screen (see RecipeMatcher).
+    @set = [params[:set].to_i, 1].max
   end
 
   def reply
@@ -62,8 +64,8 @@ class SuggestionMessagesController < ApplicationController
     [
       "Ingredients the user has: #{available.join(', ')}",
       "Meal type: #{@suggestion_chat.meal_type}",
-      "Suggested recipes:",
-      *@suggestion_chat.suggestions.map { |suggestion| recipe_context(suggestion) },
+      "Suggested recipes currently on screen:",
+      *@suggestion_chat.suggestions(set: @set).map { |suggestion| recipe_context(suggestion) },
       ("The user is currently looking at: #{@recipe.name}" if @recipe)
     ].compact.join("\n\n")
   end
