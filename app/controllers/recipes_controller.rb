@@ -28,6 +28,13 @@ class RecipesController < ApplicationController
     @adaptations = adapted_source_for(@recipe)
   end
 
+  # Shown after finishing a cook session; only for recipes the user has cooked.
+  def finished
+    @recipe = Recipe.find(params[:id])
+    current_user.cooked_recipes.find_by!(recipe: @recipe)
+    @favorite = current_user.favorites.find_by(recipe: @recipe)
+  end
+
   private
 
   helper_method :start_over_path

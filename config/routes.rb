@@ -3,6 +3,7 @@ Rails.application.routes.draw do
   root to: "pages#home"
   resources :recipes, only: %i[index show] do
     get :results, on: :collection
+    get :finished, on: :member
     resources :cook_sessions, only: %i[create]
     resources :favorites, only: %i[create]
   end

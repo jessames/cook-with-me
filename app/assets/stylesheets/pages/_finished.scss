@@ -1,0 +1,39 @@
+.finished-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.finished-title {
+  font-size: 2rem;
+  margin-bottom: 0;
+}
+
+.finished-subtitle {
+  font-size: 1.25rem;
+  margin-bottom: 0;
+}
+
+.finished-image {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+.finished-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+
+  form {
+    margin: 0;
+  }
+}

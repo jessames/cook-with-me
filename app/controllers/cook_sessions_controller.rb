@@ -37,7 +37,7 @@ end
       chat&.destroy!
       forget_resume_path
       session[:reset_picker] = true
-      redirect_to recipes_path, notice: "Recipe added to recent recipes."
+      redirect_to finished_recipe_path(recipe)
     end
   end
 

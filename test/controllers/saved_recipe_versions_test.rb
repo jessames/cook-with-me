@@ -69,7 +69,21 @@ class SavedRecipeVersionsTest < ActionDispatch::IntegrationTest
     cooked = @user.cooked_recipes.find_by!(recipe: @recipe)
     assert_equal edited.stringify_keys, cooked.attributes.slice("adapted_instructions", "adapted_ingredients")
 
+    assert_redirected_to finished_recipe_path(@recipe)
     follow_redirect!
+    assert_select ".alert", text: /added to your recent recipes/
+    assert_select "button", text: /Add to Favorites/
+
+    # Favoriting from the finished page comes back to it, heart filled, alert still shown
+    post recipe_favorites_path(@recipe, from: "cooked", back: "finished")
+    assert_redirected_to finished_recipe_path(@recipe)
+    follow_redirect!
+    assert_select ".alert", text: /added to your recent recipes/
+    assert_select "span", text: /Saved to Favorites/
+    assert_equal edited.stringify_keys,
+                 @user.favorites.find_by!(recipe: @recipe).attributes.slice("adapted_instructions", "adapted_ingredients")
+
+    get recipes_path
     assert_select "a[href=?]", recipe_path(@recipe, from: "cooked")
     get recipe_path(@recipe, from: "cooked")
     assert_shows_edited_version
@@ -77,6 +91,8 @@ class SavedRecipeVersionsTest < ActionDispatch::IntegrationTest
     sign_in User.create!(email: "other@example.com", password: "password")
     get recipes_path
     assert_select "a[href=?]", recipe_path(@recipe, from: "cooked"), count: 0
+    get finished_recipe_path(@recipe)
+    assert_response :not_found
   end
 
   test "cooking a recipe again keeps a single recent entry with the latest version" do

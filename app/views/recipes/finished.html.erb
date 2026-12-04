@@ -1,0 +1,33 @@
+<main class="app-page finished-page text-center">
+
+  <div class="alert alert-info" role="alert">
+    <i class="fa-solid fa-clock-rotate-left me-2"></i>
+    <%= @recipe.name %> has been added to your <%= link_to "recent recipes", recipes_path %>.
+  </div>
+
+  <h1 class="finished-title">You have finished cooking <%= @recipe.name %>!</h1>
+  <p class="finished-subtitle">Enjoy your meal!</p>
+
+  <%= image_tag recipe_image_source(@recipe), alt: @recipe.name, class: "finished-image" %>
+
+  <div class="finished-actions">
+
+    <% if @favorite %>
+      <span class="recipe-secondary-button recipe-favorite-button">
+        <i class="fa-solid fa-heart favorite-heart me-2"></i>Saved to Favorites
+      </span>
+    <% else %>
+      <%= button_to recipe_favorites_path(@recipe, from: "cooked", back: "finished"),
+          method: :post,
+          class: "recipe-secondary-button recipe-favorite-button" do %>
+        <i class="fa-regular fa-heart favorite-heart me-2"></i>Add to Favorites
+      <% end %>
+    <% end %>
+
+    <%= link_to root_path, class: "recipe-secondary-button recipe-forward-button" do %>
+      <i class="fa-solid fa-house me-2"></i>Back to Home
+    <% end %>
+
+  </div>
+
+</main>
