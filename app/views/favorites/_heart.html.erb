@@ -1,0 +1,21 @@
+<%# Heart toggle over a recipe card's photo. Card clicks answer with a Turbo Stream (see FavoritesController). %>
+<div id="<%= dom_id(recipe, :favorite_heart) %>" class="favorite-heart-toggle">
+  <% if favorite %>
+    <%= button_to favorite_path(favorite, from:),
+        method: :delete,
+        params: { card: 1 },
+        class: "favorite-heart-button",
+        title: "Remove from Favorites",
+        aria: { label: "Remove #{recipe.name} from Favorites", pressed: true } do %>
+      <i class="fa-solid fa-heart favorite-heart" aria-hidden="true"></i>
+    <% end %>
+  <% else %>
+    <%= button_to recipe_favorites_path(recipe, from:),
+        params: { card: 1 },
+        class: "favorite-heart-button",
+        title: "Add to Favorites",
+        aria: { label: "Add #{recipe.name} to Favorites", pressed: false } do %>
+      <i class="fa-regular fa-heart favorite-heart" aria-hidden="true"></i>
+    <% end %>
+  <% end %>
+</div>

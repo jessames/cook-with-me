@@ -34,6 +34,48 @@ class FavoritesControllerTest < ActionDispatch::IntegrationTest
     assert_includes response.location, "from=favorite"
   end
 
+  test "the heart on a recent recipe card favorites in place" do
+    post recipe_favorites_path(@recipe, from: "cooked", card: 1), as: :turbo_stream
+
+    assert_response :success
+    assert @user.favorites.exists?(recipe: @recipe)
+    assert_includes response.body, %(action="replace" target="favorite_heart_recipe_#{@recipe.id}")
+    assert_includes response.body, "Remove Omelette from Favorites"
+  end
+
+  test "unfavoriting a recent recipe card turns its heart back to an outline" do
+    favorite = @user.favorites.create!(recipe: @recipe)
+    delete favorite_path(favorite, from: "cooked", card: 1), as: :turbo_stream
+
+    assert_response :success
+    assert_not @user.favorites.exists?(recipe: @recipe)
+    assert_includes response.body, "Add Omelette to Favorites"
+  end
+
+  test "unfavoriting on My Favorites removes the card and shows the empty message" do
+    favorite = @user.favorites.create!(recipe: @recipe)
+    delete favorite_path(favorite, from: "favorite", card: 1), as: :turbo_stream
+
+    assert_includes response.body, %(action="remove" target="favorite_#{favorite.id}")
+    assert_includes response.body, "Removed from Favorites."
+    assert_includes response.body, "You haven't saved any favorite recipes yet."
+  end
+
+  test "the recipe page button still redirects even when Turbo asks for a stream" do
+    post recipe_favorites_path(@recipe), as: :turbo_stream
+    assert_redirected_to recipe_path(@recipe)
+  end
+
+  test "recent recipes and favorites show a heart on each card" do
+    @user.cooked_recipes.create!(recipe: @recipe)
+    get recipes_path
+    assert_select "#favorite_heart_recipe_#{@recipe.id} button[aria-label='Add Omelette to Favorites']"
+
+    @user.favorites.create!(recipe: @recipe)
+    get favorites_path
+    assert_select "#favorite_heart_recipe_#{@recipe.id} button[aria-label='Remove Omelette from Favorites']"
+  end
+
   test "a junk origin is not carried into the redirect" do
     post recipe_favorites_path(@recipe, from: "evil")
     assert_not_includes response.location, "from="

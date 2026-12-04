@@ -11,57 +11,33 @@
 
         <div class="col-md-4">
 
-          <%= link_to recipe_path(recipe, from: "cooked"), class: "text-decoration-none" do %>
+          <div class="card h-100 shadow-sm">
 
-            <div class="card h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
 
-              <div class="card-body d-flex flex-column">
-
+              <div class="recipe-card-photo">
                 <%= image_tag recipe_image_source(recipe),
                     class: "recipe-card-image",
                     alt: recipe.name %>
 
-                <h5 class="card-title text-dark">
-                  <%= recipe.name %>
-                </h5>
+                <%= render "favorites/heart", recipe:, favorite: @favorites_by_recipe[recipe.id], from: "cooked" %>
+              </div>
 
-                <%= render "recipes/adapted_badge" if cooked.adapted_for?(recipe) %>
+              <h5 class="card-title">
+                <%= link_to recipe.name, recipe_path(recipe, from: "cooked"),
+                    class: "stretched-link text-dark text-decoration-none" %>
+              </h5>
 
-                <div class="d-flex justify-content-between align-items-center mt-auto">
-
-                  <span class="text-success small"><i class="fa-solid fa-check me-1"></i>Cooked</span>
-
-                  <div class="favorite-toggle">
-
-                    <% if @favorite_ids.include?(recipe.id) %>
-
-                      <%= button_to favorite_path(current_user.favorites.find_by(recipe: recipe)),
-                          method: :delete,
-                          class: "btn btn-link btn-sm p-0 text-danger",
-                          title: "Remove from Favorites" do %>
-                        <i class="fa-solid fa-heart favorite-heart me-1"></i>Favorited
-                      <% end %>
-
-                    <% else %>
-
-                      <%= button_to recipe_favorites_path(recipe, from: "cooked"),
-                          method: :post,
-                          class: "btn btn-link btn-sm p-0 text-muted",
-                          title: "Add to Favorites" do %>
-                        <i class="fa-regular fa-heart favorite-heart me-1"></i>Favorite
-                      <% end %>
-
-                    <% end %>
-
-                  </div>
-
-                </div>
-
+              <div class="recipe-card-status mt-auto">
+                <span class="text-success small"><i class="fa-solid fa-check me-1"></i>Cooked</span>
+                <% if cooked.adapted_for?(recipe) %>
+                  <span class="recipe-adapted-badge recipe-adapted-badge--compact">✨ Adapted for you</span>
+                <% end %>
               </div>
 
             </div>
 
-          <% end %>
+          </div>
 
         </div>
 
