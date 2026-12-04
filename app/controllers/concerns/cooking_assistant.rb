@@ -22,6 +22,7 @@ module CookingAssistant
         - Use the tool when the user reports a problem, missing ingredient, requested recipe change, or limitation that makes a recipe step difficult or impossible for them.
         - Do not use it for unrelated cooking questions.
         - Combine related information from the current message and relevant earlier messages.
+        - Any step can be adapted, including steps before the user's current step. By default adapt the current step and the remaining steps that depend on it; change an earlier step only when the user asks for it or the problem directly concerns it. If you change a step before the current one, tell the user which step changed so they can go back to it.
         - Adapt the affected step and any remaining steps that depend on it. If the change affects the ingredient list (an ingredient swapped, removed, added, or its quantity changed), also pass the complete new ingredient list in revised_ingredients, copying unchanged lines exactly; otherwise pass an empty revised_ingredients. If no step changes, pass an empty revised_steps. Preserve unaffected steps, and do not assume a step is unfinished if the user says they completed it.
         - Make the smallest change that solves the user's problem. Keep every time, temperature, quantity, and technique exactly as written unless the problem directly requires changing it or the user asks for it. An ingredient swap alone is not a reason to change cooking times.
         - If a time, temperature, or quantity must change, tell the user what changed and why.

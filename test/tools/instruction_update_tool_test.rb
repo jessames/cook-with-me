@@ -10,7 +10,7 @@ class InstructionUpdateToolTest < ActiveSupport::TestCase
     end
     @user = User.create!(email: "cook@example.com", password: "password")
     @cook_session = CookSession.create!(recipe: @recipe, user: @user)
-    @tool = InstructionUpdateTool.new(recipe: @recipe, adaptations: @cook_session, from_step: 2)
+    @tool = InstructionUpdateTool.new(recipe: @recipe, adaptations: @cook_session)
   end
 
   def call(*steps, situation: "No cream", ingredients: [])
@@ -76,8 +76,9 @@ class InstructionUpdateToolTest < ActiveSupport::TestCase
     assert_rejected call([2, "New 2"], [3, "Ghost"])
   end
 
-  test "rejects steps before the current one" do
-    assert_rejected call([1, "New 1"])
+  test "can adapt any step, including ones before the current step" do
+    assert call([1, "New 1"])[:success]
+    assert_equal ["New 1", "Original 2", "Original 4"], texts
   end
 
   test "rejects malformed steps" do
