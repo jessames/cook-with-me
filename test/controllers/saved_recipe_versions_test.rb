@@ -69,7 +69,37 @@ class SavedRecipeVersionsTest < ActionDispatch::IntegrationTest
     cooked = @user.cooked_recipes.find_by!(recipe: @recipe)
     assert_equal edited.stringify_keys, cooked.attributes.slice("adapted_instructions", "adapted_ingredients")
 
+    assert_redirected_to finished_recipe_path(@recipe)
     follow_redirect!
+    assert_select "h1", text: /You have finished cooking/
+    assert_select ".alert[data-controller=auto-dismiss]", text: /Recipe added to recent recipes/
+    assert_select "button", text: /Add to Favorites/
+    assert_select "textarea", count: 0
+
+    # Favoriting from the finished page comes back to it, heart filled, note prompted
+    post recipe_favorites_path(@recipe, from: "cooked", back: "finished")
+    assert_redirected_to finished_recipe_path(@recipe, add_note: 1)
+    follow_redirect!
+    assert_select "span", text: /Saved to Favorites/
+    assert_select "textarea[name=?]", "favorite[note]"
+    favorite = @user.favorites.find_by!(recipe: @recipe)
+    assert_equal edited.stringify_keys, favorite.attributes.slice("adapted_instructions", "adapted_ingredients")
+
+    # Saving the note returns to the finished page without the prompt
+    patch favorite_path(favorite), params: { favorite: { note: " More garlic " } }
+    assert_redirected_to finished_recipe_path(@recipe)
+    follow_redirect!
+    assert_select "textarea", count: 0
+    assert_equal "More garlic", favorite.reload.note
+
+    # The note card sits after Instructions on the recipe page opened from favorites only
+    get recipe_path(@recipe, from: "favorite")
+    assert_select ".recipe-details-card h2", text: "My Notes"
+    assert_select ".recipe-details-card:last-of-type .recipe-favorite-note", text: "More garlic"
+    get recipe_path(@recipe, from: "cooked")
+    assert_select ".recipe-favorite-note", count: 0
+
+    get recipes_path
     assert_select "a[href=?]", recipe_path(@recipe, from: "cooked")
     get recipe_path(@recipe, from: "cooked")
     assert_shows_edited_version
@@ -77,6 +107,31 @@ class SavedRecipeVersionsTest < ActionDispatch::IntegrationTest
     sign_in User.create!(email: "other@example.com", password: "password")
     get recipes_path
     assert_select "a[href=?]", recipe_path(@recipe, from: "cooked"), count: 0
+    get finished_recipe_path(@recipe)
+    assert_response :not_found
+  end
+
+  test "favorite notes: blank is nil, too long is rejected, others' favorites are off limits" do
+    favorite = @user.favorites.create!(recipe: @recipe, note: "Halve the salt")
+
+    patch favorite_path(favorite), params: { favorite: { note: "x" * 501 } }
+    assert_redirected_to finished_recipe_path(@recipe, add_note: 1)
+    assert_equal "Halve the salt", favorite.reload.note
+
+    patch favorite_path(favorite), params: { favorite: { note: "   " } }
+    assert_nil favorite.reload.note
+
+    other = User.create!(email: "other@example.com", password: "password")
+    patch favorite_path(other.favorites.create!(recipe: @recipe)), params: { favorite: { note: "Mine" } }
+    assert_response :not_found
+  end
+
+  test "finishing a recipe that was already a favorite doesn't prompt for a note" do
+    @user.favorites.create!(recipe: @recipe)
+    delete cook_session_path(@user.cook_sessions.create!(recipe: @recipe))
+    follow_redirect!
+    assert_select "span", text: /Saved to Favorites/
+    assert_select "textarea", count: 0
   end
 
   test "cooking a recipe again keeps a single recent entry with the latest version" do
