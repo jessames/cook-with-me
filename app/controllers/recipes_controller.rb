@@ -3,7 +3,7 @@ class RecipesController < ApplicationController
 
   def index
     @cooked_recipes = current_user.cooked_recipes.includes(:recipe).order(updated_at: :desc).limit(15)
-    @favorite_ids = current_user.favorites.pluck(:recipe_id)
+    @favorites_by_recipe = current_user.favorites.index_by(&:recipe_id)
   end
 
   def results

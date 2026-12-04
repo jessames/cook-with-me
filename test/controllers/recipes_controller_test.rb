@@ -80,6 +80,6 @@ class RecipesControllerTest < ActionDispatch::IntegrationTest
     Recipe.first.update!(image_url: "recipe-placeholder.svg")
     User.last.cooked_recipes.create!(recipe: Recipe.first)
     get recipes_path
-    assert_select "a[href*='from=cooked'] .card"
+    assert_select ".card a.stretched-link[href*='from=cooked']"
   end
 end
