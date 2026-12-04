@@ -9,13 +9,14 @@
 }
 
 .finished-title {
-  font-size: 2rem;
+  font-size: 2.75rem;
+  line-height: 1.2;
   margin-bottom: 0;
 }
 
 .finished-subtitle {
-  font-size: 1.25rem;
-  margin-bottom: 0;
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
 }
 
 .finished-image {
@@ -24,6 +25,17 @@
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 1rem;
+  box-shadow: 0 8px 24px rgba(0, 45, 28, 0.25);
+}
+
+@media (max-width: 576px) {
+  .finished-title {
+    font-size: 2.1rem;
+  }
+
+  .finished-subtitle {
+    font-size: 1.35rem;
+  }
 }
 
 .finished-actions {
@@ -47,7 +59,12 @@
   max-width: 420px;
   text-align: left;
 
+  .form-label {
+    font-size: 1.15rem;
+  }
+
   textarea.form-control {
+    font-size: 1.1rem;
     border: 2px solid #002d1c;
     border-radius: 14px;
     padding: 0.75rem 1rem;

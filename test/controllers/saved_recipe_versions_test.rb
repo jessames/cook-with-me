@@ -71,15 +71,14 @@ class SavedRecipeVersionsTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to finished_recipe_path(@recipe)
     follow_redirect!
-    assert_select ".alert", text: /added to your recent recipes/
+    assert_select "h1", text: /You have finished cooking/
     assert_select "button", text: /Add to Favorites/
     assert_select "textarea", count: 0
 
-    # Favoriting from the finished page comes back to it, heart filled, alert still shown, note prompted
+    # Favoriting from the finished page comes back to it, heart filled, note prompted
     post recipe_favorites_path(@recipe, from: "cooked", back: "finished")
     assert_redirected_to finished_recipe_path(@recipe, add_note: 1)
     follow_redirect!
-    assert_select ".alert", text: /added to your recent recipes/
     assert_select "span", text: /Saved to Favorites/
     assert_select "textarea[name=?]", "favorite[note]"
     favorite = @user.favorites.find_by!(recipe: @recipe)
