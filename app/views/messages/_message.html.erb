@@ -8,7 +8,7 @@
 <% elsif message.role == "assistant" %>
   <div class="d-flex justify-content-start mb-3" data-message-role="assistant">
     <div class="chat-assistant-message rounded-4 p-3 text-start">
-      <strong>✨ Cooking Cat</strong>
+      <strong><i class="fa-solid fa-wand-magic-sparkles me-1" aria-hidden="true"></i>Cooking Cat</strong>
       <div class="mt-2 chat-markdown">
         <%= render_markdown(message.content) %>
       </div>
