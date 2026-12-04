@@ -20,11 +20,9 @@ class InstructionUpdateTool < RubyLLM::Tool
   end
 
   # +adaptations+ is the record the changes are saved on (see AdaptedSteps).
-  # Steps before +from_step+ are already behind the user and cannot change.
-  def initialize(recipe:, adaptations:, from_step: 1)
+  def initialize(recipe:, adaptations:)
     @recipe = recipe
     @adaptations = adaptations
-    @from_step = from_step
     @updated = false
   end
 
@@ -67,18 +65,17 @@ class InstructionUpdateTool < RubyLLM::Tool
     numbers = steps.pluck(:step_number)
     return "Each step can only be revised once." if numbers.uniq.size != numbers.size
 
-    invalid = numbers - editable_instructions.keys
-    "These steps do not exist or are already behind the user: #{invalid.join(', ')}." if invalid.any?
+    invalid = numbers - instructions_by_number.keys
+    "These steps do not exist: #{invalid.join(', ')}." if invalid.any?
   end
 
-  # Steps from the current one onwards, by number.
-  def editable_instructions
-    @editable_instructions ||=
-      @recipe.instructions.where(instruction_number: @from_step..).index_by(&:instruction_number)
+  # Every step of the recipe, by number.
+  def instructions_by_number
+    @instructions_by_number ||= @recipe.instructions.index_by(&:instruction_number)
   end
 
   def save(steps, ingredients)
-    changes = steps.to_h { |step| [editable_instructions[step[:step_number]].id.to_s, step[:content]] }
+    changes = steps.to_h { |step| [instructions_by_number[step[:step_number]].id.to_s, step[:content]] }
     @adaptations.adapt!(recipe: @recipe, steps: changes, ingredients: ingredients.presence)
   end
 end

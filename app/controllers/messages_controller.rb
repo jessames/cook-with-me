@@ -81,8 +81,7 @@ class MessagesController < ApplicationController
   private
 
   def assistant_reply
-    tool = InstructionUpdateTool.new(recipe: @cook_session.recipe, adaptations: @cook_session,
-                                     from_step: @instruction.instruction_number)
+    tool = InstructionUpdateTool.new(recipe: @cook_session.recipe, adaptations: @cook_session)
     ask_cat(conversation: @cook_session.conversation, system_prompt: instructions, tools: [tool])
   ensure
     # Set even on failure: the tool may have saved before a later request failed.
