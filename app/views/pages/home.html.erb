@@ -95,8 +95,9 @@
                   type="button"
                   class="serving-button"
                   data-action="click->ingredient-search#save"
-                  onclick="this.nextElementSibling.stepDown()">
-                  −
+                  onclick="this.nextElementSibling.stepDown()"
+                  aria-label="Fewer servings">
+                  <i class="fa-solid fa-minus" aria-hidden="true"></i>
                 </button>
 
                 <input
@@ -115,8 +116,9 @@
                   type="button"
                   class="serving-button"
                   data-action="click->ingredient-search#save"
-                  onclick="this.previousElementSibling.stepUp()">
-                  +
+                  onclick="this.previousElementSibling.stepUp()"
+                  aria-label="More servings">
+                  <i class="fa-solid fa-plus" aria-hidden="true"></i>
                 </button>
 
               </div>

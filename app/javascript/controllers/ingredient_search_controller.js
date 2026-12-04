@@ -158,13 +158,13 @@ export default class extends Controller {
 
         image.onerror = () => {
           image.remove()
-          imageContainer.textContent = "🍳"
+          imageContainer.innerHTML = '<i class="fa-solid fa-utensils" aria-hidden="true"></i>'
           imageContainer.classList.add("ingredient-image-placeholder")
         }
 
         imageContainer.appendChild(image)
       } else {
-        imageContainer.textContent = "🍳"
+        imageContainer.innerHTML = '<i class="fa-solid fa-utensils" aria-hidden="true"></i>'
         imageContainer.classList.add("ingredient-image-placeholder")
       }
 
@@ -183,7 +183,7 @@ export default class extends Controller {
       const removeButton = document.createElement("button")
       removeButton.type = "button"
       removeButton.className = "remove-ingredient-button"
-      removeButton.textContent = "×"
+      removeButton.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>'
       removeButton.setAttribute("aria-label", `Remove ${ingredient.name}`)
       removeButton.dataset.id = ingredient.id
       removeButton.dataset.action = "click->ingredient-search#removeIngredient"
