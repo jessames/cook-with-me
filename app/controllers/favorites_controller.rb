@@ -46,6 +46,10 @@ class FavoritesController < ApplicationController
 
   private
 
+  def favorite_params
+    params.require(:favorite).permit(:note)
+  end
+
   # The heart on a recipe card (see favorites/_heart) toggles in place instead of opening the recipe.
   def from_card?
     params[:card].present?
