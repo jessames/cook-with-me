@@ -72,6 +72,7 @@ class SavedRecipeVersionsTest < ActionDispatch::IntegrationTest
     assert_redirected_to finished_recipe_path(@recipe)
     follow_redirect!
     assert_select "h1", text: /You have finished cooking/
+    assert_select ".alert[data-controller=auto-dismiss]", text: /Recipe added to recent recipes/
     assert_select "button", text: /Add to Favorites/
     assert_select "textarea", count: 0
 

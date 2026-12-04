@@ -1,5 +1,7 @@
 <% if notice %>
-  <div class="alert alert-info alert-dismissible fade show m-1" role="alert">
+  <%# flash[:auto_dismiss] makes the notice close itself after 4 seconds %>
+  <div class="alert alert-info alert-dismissible fade show m-1" role="alert"
+       <%= tag.attributes(data: { controller: "auto-dismiss" }) if flash[:auto_dismiss] %>>
     <%= notice %>
     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
     </button>
