@@ -12,8 +12,11 @@ class FavoritesController < ApplicationController
     @favorite = current_user.favorites.find_or_initialize_by(recipe: @recipe)
     # Keep the version the user is looking at, with any edits Cooking Cat made
     @favorite.assign_attributes(adapted_source_for(@recipe)&.adaptations_for(@recipe) || {})
+    saved = @favorite.save
 
-    if @favorite.save
+    return render(turbo_stream: replace_heart(saved ? @favorite : nil)) if from_card?
+
+    if saved
       redirect_to back_to_recipe_path, notice: "Recipe added to favorites!"
     else
       redirect_to back_to_recipe_path, alert: "Could not add recipe to favorites."
@@ -35,6 +38,8 @@ class FavoritesController < ApplicationController
     @recipe = @favorite.recipe
 
     @favorite.destroy
+
+    return render(turbo_stream: card_removed_streams) if from_card?
 
     redirect_to back_to_recipe_path, notice: "Recipe removed from favorites."
   end

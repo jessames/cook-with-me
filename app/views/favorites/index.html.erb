@@ -2,49 +2,53 @@
 
   <h1>My Favorites</h1>
 
-  <% if @favorites.any? %>
+  <div id="favorites_list">
 
-    <div class="row g-4">
+    <% if @favorites.any? %>
 
-      <% @favorites.each do |favorite| %>
+      <div class="row g-4">
 
-        <div class="col-md-4">
+        <% @favorites.each do |favorite| %>
 
-          <%= link_to recipe_path(favorite.recipe, from: "favorite"),
-              class: "text-decoration-none" do %>
+          <div class="col-md-4" id="<%= dom_id(favorite) %>">
 
             <div class="card h-100">
 
-              <%= image_tag recipe_image_source(favorite.recipe),
-                  class: "card-img-top",
-                  loading: "lazy",
-                  alt: favorite.recipe.name %>
+              <div class="recipe-card-photo">
+                <%= image_tag recipe_image_source(favorite.recipe),
+                    class: "card-img-top",
+                    loading: "lazy",
+                    alt: favorite.recipe.name %>
+
+                <%= render "favorites/heart", recipe: favorite.recipe, favorite:, from: "favorite" %>
+              </div>
 
               <div class="card-body">
 
                 <h5 class="card-title">
-                  <%= favorite.recipe.name %>
+                  <%= link_to favorite.recipe.name,
+                      recipe_path(favorite.recipe, from: "favorite"),
+                      class: "stretched-link text-dark text-decoration-none" %>
                 </h5>
 
-                <span class="text-danger">♥ Favorited</span>
                 <%= render "recipes/adapted_badge" if favorite.adapted_for?(favorite.recipe) %>
 
               </div>
 
             </div>
 
-          <% end %>
+          </div>
 
-        </div>
+        <% end %>
 
-      <% end %>
+      </div>
 
-    </div>
+    <% else %>
 
-  <% else %>
+      <%= render "favorites/empty" %>
 
-    <p>You haven't saved any favorite recipes yet.</p>
+    <% end %>
 
-  <% end %>
+  </div>
 
 </main>

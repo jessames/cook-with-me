@@ -974,9 +974,24 @@ h2 {
   font-weight: 600;
 }
 
+.recipe-adapted-badge--compact {
+  padding: 2px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
 // ==========================================
 // Recent recipe cards
 // ==========================================
+
+// One status row pinned to the bottom of each card: Cooked left, Adapted pill right
+.recipe-card-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+}
 
 .recipe-card-image {
   display: block;
