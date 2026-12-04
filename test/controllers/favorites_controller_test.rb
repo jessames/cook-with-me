@@ -76,6 +76,17 @@ class FavoritesControllerTest < ActionDispatch::IntegrationTest
     assert_select "#favorite_heart_recipe_#{@recipe.id} button[aria-label='Remove Omelette from Favorites']"
   end
 
+  test "favorite cards share the recipe card and badge only adapted favorites" do
+    other = Recipe.create!(name: "Pancakes")
+    favorite = @user.favorites.create!(recipe: @recipe)
+    @user.favorites.create!(recipe: other, adapted_ingredients: { other.id.to_s => ["2 eggs"] })
+    get favorites_path
+    assert_select ".recipe-card-grid .recipe-card", count: 2
+    assert_select ".recipe-card#favorite_#{favorite.id} a.stretched-link[href*='from=favorite']", text: "Omelette"
+    assert_select ".recipe-card .recipe-adapted-badge--compact", count: 1
+    assert_select ".recipe-card__photo button[aria-label='Remove Pancakes from Favorites']"
+  end
+
   test "a junk origin is not carried into the redirect" do
     post recipe_favorites_path(@recipe, from: "evil")
     assert_not_includes response.location, "from="
