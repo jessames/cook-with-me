@@ -85,6 +85,18 @@
     </div>
   </section>
 
+  <% if from_param == "favorite" && favorite&.note.present? %>
+    <section class="card recipe-details-card">
+      <div class="card-body">
+
+        <h2>My Notes</h2>
+
+        <p class="recipe-favorite-note"><%= favorite.note %></p>
+
+      </div>
+    </section>
+  <% end %>
+
   <% cook_button = button_to "Cook With Me",
       recipe_cook_sessions_path(
         @recipe,

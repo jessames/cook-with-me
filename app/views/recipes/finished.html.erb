@@ -16,6 +16,22 @@
       <span class="recipe-secondary-button recipe-favorite-button">
         <i class="fa-solid fa-heart favorite-heart me-2"></i>Saved to Favorites
       </span>
+
+      <%# Only right after favoriting here (see FavoritesController#back_to_recipe_path) %>
+      <% if params[:add_note].present? %>
+        <%= form_with model: @favorite,
+            url: favorite_path(@favorite),
+            method: :patch,
+            class: "finished-favorite-form" do |f| %>
+          <%= f.label :note, "Add a note to this favorite (optional)", class: "form-label mb-0" %>
+          <%= f.text_area :note,
+              rows: 3,
+              maxlength: 500,
+              class: "form-control",
+              placeholder: "e.g. Add extra garlic next time" %>
+          <%= f.button "Save Note", type: "submit", class: "recipe-secondary-button" %>
+        <% end %>
+      <% end %>
     <% else %>
       <%= button_to recipe_favorites_path(@recipe, from: "cooked", back: "finished"),
           method: :post,

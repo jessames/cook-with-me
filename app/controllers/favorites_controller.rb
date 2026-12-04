@@ -20,6 +20,16 @@ class FavoritesController < ApplicationController
     end
   end
 
+  # Saves the note prompted for on the finished cooking page after favoriting
+  def update
+    @favorite = current_user.favorites.find(params[:id])
+    if @favorite.update(favorite_params)
+      redirect_to finished_recipe_path(@favorite.recipe), notice: "Note saved to your favorite."
+    else
+      redirect_to finished_recipe_path(@favorite.recipe, add_note: 1), alert: "Notes can be at most 500 characters."
+    end
+  end
+
   def destroy
     @favorite = current_user.favorites.find(params[:id])
     @recipe = @favorite.recipe
@@ -31,11 +41,15 @@ class FavoritesController < ApplicationController
 
   private
 
+  def favorite_params
+    params.require(:favorite).permit(:note)
+  end
+
   # The recipe page, keeping the search (and suggestion set) it was opened from,
   # and the saved version of the recipe being shown (see RecipeVersion).
-  # Favoriting from the finished cooking page returns there instead.
+  # Favoriting from the finished cooking page returns there, prompting for a note.
   def back_to_recipe_path
-    return finished_recipe_path(@recipe) if params[:back] == "finished"
+    return finished_recipe_path(@recipe, add_note: 1) if params[:back] == "finished"
 
     recipe_path(@recipe, ingredients: params[:ingredients], meal_type: params[:meal_type],
                          from: from_param, set: set_param)
