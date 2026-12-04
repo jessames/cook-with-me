@@ -79,10 +79,16 @@ export default class extends Controller {
 
     if (!query) return
 
-    const matches = this.ingredientsValue.filter(ingredient =>
-      ingredient.name.toLowerCase().includes(query) &&
-      !this.selectedIngredients.some(selected => selected.id === ingredient.id)
-    )
+    const matches = this.ingredientsValue
+      .filter(ingredient => !this.selectedIngredients.some(selected => selected.id === ingredient.id))
+      .map(ingredient => ({ ingredient, rank: this.matchRank(ingredient.name.toLowerCase(), query) }))
+      .filter(match => match.rank !== null)
+      .sort((a, b) =>
+        a.rank - b.rank ||
+        a.ingredient.name.length - b.ingredient.name.length ||
+        a.ingredient.name.localeCompare(b.ingredient.name)
+      )
+      .map(match => match.ingredient)
 
     matches.slice(0, 10).forEach(ingredient => {
       const button = document.createElement("button")
@@ -94,6 +100,15 @@ export default class extends Controller {
 
       this.suggestionsTarget.appendChild(button)
     })
+  }
+
+  // How closely a name matches the query: 0 starts with it, 1 has a word that
+  // starts with it, 2 contains it elsewhere, null no match.
+  matchRank(name, query) {
+    if (name.startsWith(query)) return 0
+    if (name.split(/[\s,()-]+/).some(word => word.startsWith(query))) return 1
+    if (name.includes(query)) return 2
+    return null
   }
 
   addIngredient(event) {
