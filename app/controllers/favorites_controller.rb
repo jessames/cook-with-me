@@ -73,9 +73,10 @@ class FavoritesController < ApplicationController
 
   # The recipe page, keeping the search (and suggestion set) it was opened from,
   # and the saved version of the recipe being shown (see RecipeVersion).
-  # Favoriting from the finished cooking page returns there, prompting for a note.
+  # Favoriting or unfavoriting from the finished cooking page returns there;
+  # only favoriting prompts for a note.
   def back_to_recipe_path
-    return finished_recipe_path(@recipe, add_note: 1) if params[:back] == "finished"
+    return finished_recipe_path(@recipe, add_note: (1 if action_name == "create")) if params[:back] == "finished"
 
     recipe_path(@recipe, ingredients: params[:ingredients], meal_type: params[:meal_type],
                          from: from_param, set: set_param, **cooking_params)
