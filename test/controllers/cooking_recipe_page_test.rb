@@ -43,7 +43,14 @@ class CookingRecipePageTest < ActionDispatch::IntegrationTest
     get recipe_path(@recipe, cooking)
 
     assert_select "turbo-frame#cook_chat_frame[src=?]",
-                  cook_session_messages_path(@session, instruction_id: @second.id)
+                  cook_session_messages_path(@session, instruction_id: @second.id, page: "recipe")
+  end
+
+  test "that chat's back button returns to the recipe" do
+    get cook_session_messages_path(@session, instruction_id: @second.id, page: "recipe")
+
+    assert_select ".chat-header .chat-back-button", text: /Back to recipe/
+    assert_select ".chat-header .chat-context", text: /Toast/
   end
 
   test "favoriting there saves the session's version and returns to it" do

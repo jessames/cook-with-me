@@ -1,5 +1,5 @@
 <%= form_with model: [@chat_owner, message],
-    html: { class: "d-flex gap-2 align-items-center" } do |f| %>
+    html: { class: "d-flex gap-2 align-items-end" } do |f| %>
 
   <% if @instruction %>
     <%= f.hidden_field :instruction_id, value: @instruction.id %>
@@ -11,12 +11,16 @@
     <%= hidden_field_tag :set, @set %>
   <% end %>
 
-  <%= f.text_field :content,
-      class: "form-control form-control-lg",
+  <%# Grows while typing and shrinks when the cook clicks out (see autosize_controller) %>
+  <%= f.text_area :content,
+      rows: 1,
+      class: "form-control form-control-lg chat-input",
       placeholder: "Ask Cooking Cat anything...",
       required: true,
       autocomplete: "off",
-      data: { chat_target: "input" } %>
+      enterkeyhint: "enter",
+      data: { chat_target: "input", controller: "autosize",
+              action: "input->autosize#resize focus->autosize#expand blur->autosize#collapse keydown->autosize#enter" } %>
 
   <button type="button"
           class="recipes-submit-button voice-button"

@@ -37,6 +37,7 @@ export default class extends Controller {
 
     input.value = [input.value.trim(), text].filter(Boolean).join(" ")
     input.focus()
+    input.dispatchEvent(new Event("input", { bubbles: true }))
   }
 
   addHeld() {

@@ -12,6 +12,29 @@ class CookChatTest < ApplicationSystemTestCase
     login_as @user
   end
 
+  test "the message field grows as the cook types, scrolls at its limit and shrinks when they click out" do
+    with_fake_llm do
+      open_chat
+      field = find("textarea#message_content")
+      resting = field.native.size.height
+
+      field.click
+      field.send_keys("a" * 10)
+      6.times { field.send_keys([:shift, :enter], "another line") }
+      grown = field.native.size.height
+      assert_operator grown, :>, resting
+      assert field.evaluate_script("this.scrollHeight > this.clientHeight || this.style.overflowY == 'hidden'")
+
+      10.times { field.send_keys([:shift, :enter], "more") }
+      assert_operator field.native.size.height, :<=, 150
+      assert_equal "auto", field.evaluate_script("getComputedStyle(this).overflowY")
+
+      find(".chat-header").click
+      assert_eventually { field.native.size.height == resting }
+      assert_includes field.value, "another line"
+    end
+  end
+
   test "shows the message and a thinking bubble while waiting" do
     gate = Queue.new
     with_fake_llm(gate: gate) do
@@ -22,9 +45,9 @@ class CookChatTest < ApplicationSystemTestCase
       assert_selector "[data-chat-pending]", text: "can I use oil?"
       assert_selector "[data-chat-pending]", text: "Cooking Cat is thinking…"
       assert_no_text "What can I help you with?"
-      assert_selector "input#message_content[readonly]"
+      assert_selector "textarea#message_content[readonly]"
 
-      find("input#message_content").send_keys(:enter)
+      find("textarea#message_content").send_keys(:enter)
       gate.push(true)
 
       assert_selector "[data-message-role='assistant']", text: "Use oil."
@@ -45,7 +68,7 @@ class CookChatTest < ApplicationSystemTestCase
       assert_field "message_content", with: "", readonly: true
 
       find(".chat-send-button").click
-      find("input#message_content").send_keys(:enter)
+      find("textarea#message_content").send_keys(:enter)
       assert_no_text "Couldn't send your message", wait: 1
       assert_equal 2, Message.count
 

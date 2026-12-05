@@ -112,7 +112,7 @@
   <%# Opened mid-cook, the chat must change the same version that is shown %>
   <% chat_src =
        if @cooking_session && @cooking_step
-         cook_session_messages_path(@cooking_session, instruction_id: @cooking_step.id)
+         cook_session_messages_path(@cooking_session, instruction_id: @cooking_step.id, page: "recipe")
        elsif @suggestion_chat
          suggestion_chat_messages_path(@suggestion_chat, recipe_id: @recipe.id, set: set_param)
        end %>
