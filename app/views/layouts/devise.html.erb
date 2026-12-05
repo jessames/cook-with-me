@@ -1,0 +1,10 @@
+<%# Log in, sign up and the other account pages: the app layout with the page in a card %>
+<% content_for :page do %>
+  <main class="app-page auth-page">
+    <%= image_tag "cooking-cat-vector.png", alt: "", class: "auth-cat" %>
+    <div class="auth-card">
+      <%= yield %>
+    </div>
+  </main>
+<% end %>
+<%= render template: "layouts/application" %>

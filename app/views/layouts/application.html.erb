@@ -25,6 +25,6 @@
   <body><%= render "shared/navbar" %>
 <div id="flashes"><%= render "shared/flashes" %></div>
 
-    <%= yield %>
+    <%= content_for?(:page) ? yield(:page) : yield %>
   </body>
 </html>

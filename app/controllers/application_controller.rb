@@ -1,9 +1,16 @@
 class ApplicationController < ActionController::Base
+  layout :layout_for
+
   before_action :authenticate_user!
 
   RECIPE_ORIGINS = %w[favorite cooked].freeze
 
   private
+
+  # Devise's own pages (log in, sign up, account) get the card layout.
+  def layout_for
+    devise_controller? ? "devise" : "application"
+  end
 
   helper_method :current_set, :set_param, :from_param, :cooking_params
 
