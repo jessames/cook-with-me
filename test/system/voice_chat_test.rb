@@ -127,6 +127,53 @@ class VoiceChatTest < ApplicationSystemTestCase
     assert_eventually { mic_count("stopped") == 1 }
   end
 
+  test "a recording the device stops itself clears its time limit" do
+    open_voice_chat
+    page.execute_script(<<~JS)
+      const [set, clear] = [window.setTimeout, window.clearTimeout]
+      window.setTimeout = (fn, ms) => { const id = set(fn, ms); if (ms === 60000) window.limit = id; return id }
+      window.clearTimeout = (id) => { if (id === window.limit) window.limitCleared = true; clear(id) }
+    JS
+    gate = Queue.new
+    with_fake_transcription("hello", gate:) do
+      start_recording
+      assert_selector "button[aria-label='Stop recording']"
+      page.execute_script("window.fakeMic.recorder.stop()")
+
+      assert_selector "button[aria-label='Start recording']:disabled"
+      assert page.evaluate_script("window.limitCleared === true")
+      gate.push(true)
+      assert_field "message_content", with: "hello"
+    end
+  end
+
+  test "leaving the page while recording releases the mic" do
+    open_voice_chat
+    start_recording
+    assert_selector "button[aria-label='Stop recording']"
+    page.execute_script("Turbo.visit('#{recipes_path}')")
+    assert_selector "h1", text: "Recent Recipes"
+
+    assert_equal 1, mic_count("stopped")
+  end
+
+  test "leaving the page drops a pending transcript" do
+    open_voice_chat
+    gate = Queue.new
+    with_fake_transcription("too late", gate:) do
+      dictate
+      page.execute_script("Turbo.visit('#{recipes_path}')")
+      assert_selector "h1", text: "Recent Recipes"
+      assert_equal 1, mic_count("stopped")
+      gate.push(true)
+      sleep 0.5 # give a late transcript the chance to show up
+      go_back
+      click_button "Ask Cooking Cat"
+
+      assert_field "message_content", with: ""
+    end
+  end
+
   test "tapping twice while permission is pending starts one recorder" do
     open_voice_chat(pending: true)
     start_recording

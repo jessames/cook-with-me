@@ -3,6 +3,9 @@ require "test_helper"
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   include Warden::Test::Helpers
 
+  # Browser tests time out when run side by side, so keep Rails from parallelizing them.
+  ActiveSupport::TestCase.parallelize(workers: :number_of_processors, threshold: 1_000)
+
   # Newer Chrome rejects the "*" origin that Capybara 3.40 passes when clearing
   # storage between tests. Clear cookies instead and carry on.
   module TolerateChromeStorageReset

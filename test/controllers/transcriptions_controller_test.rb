@@ -62,8 +62,17 @@ class TranscriptionsControllerTest < ActionDispatch::IntegrationTest
     assert_empty @calls
   end
 
-  test "reports provider and network failures" do
-    [RubyLLM::Error.new("nope"), Faraday::ConnectionFailed.new("down")].each do |error|
+  test "turns away a far too large request before reading it" do
+    with_transcription { transcribe audio(content: "x" * 6.megabytes) }
+
+    assert_response :content_too_large
+    assert_empty @calls
+  end
+
+  test "reports provider, network and missing key failures" do
+    errors = [RubyLLM::Error.new("nope"), Faraday::ConnectionFailed.new("down"),
+              RubyLLM::ConfigurationError.new("no key")]
+    errors.each do |error|
       with_transcription(error:) { transcribe audio }
 
       assert_response :bad_gateway

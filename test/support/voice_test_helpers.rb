@@ -20,7 +20,7 @@ module VoiceTestHelpers
       }
       window.MediaRecorder = class {
         static isTypeSupported(type) { return type === "audio/webm" }
-        constructor() { this.state = "inactive"; this.mimeType = "audio/webm" }
+        constructor() { this.state = "inactive"; this.mimeType = "audio/webm"; mic.recorder = this }
         start() { this.state = "recording"; mic.starts++ }
         stop() {
           this.state = "inactive"

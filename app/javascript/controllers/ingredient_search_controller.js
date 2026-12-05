@@ -1,11 +1,23 @@
 
 import { Controller } from "@hotwired/stimulus"
 
-// Words in a spoken list that aren't ingredients
+// Words in a spoken list that aren't ingredients. Only words that matched no
+// ingredient are checked against these.
 const FILLERS = new Set([
   "i", "i've", "i'm", "got", "have", "a", "an", "the", "some", "and", "also",
-  "of", "my", "there", "is", "are", "add", "please", "plus", "with"
+  "of", "my", "there", "is", "are", "add", "please", "plus", "with",
+  "um", "uh", "okay", "ok", "so", "thank", "thanks", "you", "don't", "any",
+  "in", "fridge", "freezer", "cupboard", "pantry", "kitchen", "leftover", "leftovers",
+  "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+  "eleven", "twelve", "dozen", "half", "quarter", "few", "couple", "bit", "lot",
+  "g", "kg", "ml", "l", "gram", "grams", "kilo", "kilos", "litre", "litres", "liter", "liters",
+  "cup", "cups", "tbsp", "tsp", "tablespoon", "tablespoons", "teaspoon", "teaspoons",
+  "oz", "ounce", "ounces", "lb", "lbs", "pound", "pounds",
+  "can", "cans", "tin", "tins", "pack", "packs", "packet", "packets", "bag", "bags", "jar", "jars"
 ])
+
+// Digits, with or without a unit: "2", "1.5kg", "1/2"
+const QUANTITY = /^\d+([.,/]\d+)?(g|kg|ml|l|oz|lb|lbs)?$/
 
 export default class extends Controller {
   static targets = ["input", "suggestions", "selected", "emptyMessage", "mealType", "servings", "heard"]
@@ -80,6 +92,8 @@ export default class extends Controller {
   }
 
   search() {
+    this.heardTarget.textContent = ""
+
     const query = this.inputTarget.value.trim().toLowerCase()
     this.suggestionsTarget.innerHTML = ""
 
@@ -142,10 +156,16 @@ export default class extends Controller {
         this.selectedIngredients.push(ingredient)
       }
     })
-    this.heardTarget.textContent = unknown.length ? `Not found: ${unknown.join(", ")}` : ""
+    this.heardTarget.textContent = this.heardMessage(found, unknown)
 
     this.renderSelected()
     this.save()
+  }
+
+  heardMessage(found, unknown) {
+    if (unknown.length) return `Not found: ${[...new Set(unknown)].join(", ")}`
+
+    return found.length ? "" : "Nothing recognised. Please try again."
   }
 
   // Takes the longest ingredient name at each word, never across punctuation
@@ -155,7 +175,7 @@ export default class extends Controller {
     const found = []
     const unknown = []
 
-    text.toLowerCase().replaceAll("\u2019", "'").split(/[,.;!?]+/).forEach(segment => {
+    text.toLowerCase().replaceAll("\u2019", "'").split(/[;!?]|(?<!\d)[.,]|[.,](?!\d)/).forEach(segment => {
       const words = segment.split(/\s+/).filter(Boolean)
       let missed = []
       const flush = () => {
@@ -178,7 +198,7 @@ export default class extends Controller {
           found.push(match)
           start += size
         } else {
-          FILLERS.has(words[start]) ? flush() : missed.push(words[start])
+          FILLERS.has(words[start]) || QUANTITY.test(words[start]) ? flush() : missed.push(words[start])
           start += 1
         }
       }

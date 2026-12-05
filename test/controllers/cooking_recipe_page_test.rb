@@ -78,6 +78,14 @@ class CookingRecipePageTest < ActionDispatch::IntegrationTest
     assert_original_recipe
   end
 
+  test "a recipe with no steps still shows when opened mid-cook" do
+    @recipe.instructions.destroy_all
+
+    get recipe_path(@recipe, cook_session_id: @session.id)
+
+    assert_response :success
+  end
+
   test "a chat change refreshes the recipe lists" do
     chat = Object.new
     def chat.add_message(**) = self

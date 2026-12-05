@@ -56,7 +56,12 @@ export default class extends Controller {
     const recorder = this.recorder
     recorder.onstop = () => {
       this.release(stream)
-      if (run === this.run) this.upload(new Blob(chunks, { type: recorder.mimeType || mimeType }), run)
+      if (run !== this.run) return
+
+      // The device can stop a recording by itself, e.g. for a phone call
+      clearTimeout(this.timer)
+      this.update("uploading")
+      this.upload(new Blob(chunks, { type: recorder.mimeType || mimeType }), run)
     }
     recorder.start()
 

@@ -11,7 +11,7 @@ class TranscriptionsController < ApplicationController
     return head :unprocessable_entity unless acceptable?(audio)
 
     render json: { text: RubyLLM.transcribe(audio, language: "en").text.to_s.strip }
-  rescue RubyLLM::Error, Faraday::Error => e
+  rescue RubyLLM::Error, RubyLLM::ConfigurationError, Faraday::Error => e
     Rails.logger.error("Transcription failed: #{e.class}: #{e.message}")
     head :bad_gateway
   end
