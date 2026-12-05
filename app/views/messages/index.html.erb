@@ -92,7 +92,7 @@
       Couldn't send your message. Please try again.
     </div>
 
-    <div class="text-danger small px-3" role="status" data-voice-input-target="status"></div>
+    <div class="voice-status px-3" role="status" data-voice-input-target="status"></div>
 
     <!-- MESSAGE INPUT -->
     <div id="new_message_container" class="border-top p-3 mt-auto">
@@ -102,6 +102,8 @@
         Cooking Cat is here to help, one step at a time.
       </p>
     </div>
+
+    <%= render "shared/voice_note" %>
 
   </div>
 <% end %>

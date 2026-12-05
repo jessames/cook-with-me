@@ -1296,6 +1296,54 @@ h2 {
   }
 }
 
+.voice-status:not(:empty) {
+  margin-top: 4px;
+  color: #002d1c;
+  font-size: 12px;
+  font-weight: 600;
+
+  &.is-error {
+    color: #b3261e;
+  }
+}
+
+.voice-note {
+  margin: 0;
+  padding: 4px 12px 8px;
+  color: #6c757d;
+  font-size: 11px;
+  text-align: center;
+}
+
+// The Home page is green, so its voice text is light
+.app-page--home {
+  .voice-status:not(:empty) {
+    color: #ffffff;
+
+    &.is-error {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background-color: #ffffff;
+      color: #b3261e;
+    }
+  }
+
+  .voice-note {
+    padding: 6px 0 0;
+    color: #ffffff;
+    text-align: left;
+  }
+
+  // Tighter, so the note doesn't leave the ingredient list needing to scroll
+  .selected-ingredients-section {
+    padding: 14px 0 8px;
+
+    > p {
+      margin-bottom: 0;
+    }
+  }
+}
+
 .voice-button {
   width: 48px;
   height: 48px;
