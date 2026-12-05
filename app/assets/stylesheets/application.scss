@@ -330,9 +330,10 @@ h2 {
   object-fit: contain;
 }
 
-.ingredient-image-placeholder {
-  font-size: 40px;
-  color: #aaa;
+.selected-ingredient-image--placeholder {
+  width: auto;
+  aspect-ratio: 1; // square at every breakpoint height
+  border-radius: 12px;
 }
 
 .selected-ingredient-name {
