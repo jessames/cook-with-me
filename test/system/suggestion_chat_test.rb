@@ -80,6 +80,8 @@ class SuggestionChatTest < ApplicationSystemTestCase
         assert_no_text "milk"
       end
       click_button "Cook With Me"
+      # The recipe page already shows the step, so wait for the cooking page before reading the session
+      assert_current_path(%r{/cook_sessions/\d+/instructions/})
       assert_text "Whisk the batter with water."
       assert_equal ["1 egg", "1 cup water"], CookSession.last.ingredient_lines_for(CookSession.last.recipe)
     end

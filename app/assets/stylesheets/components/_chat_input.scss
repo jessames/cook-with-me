@@ -1,6 +1,7 @@
 // The message field of the Cooking Cat chat: one line at rest, growing as the cook
 // types up to a limit and scrolling beyond it (see autosize_controller.js)
-.chat-input {
+// textarea.chat-input outranks Bootstrap's .form-control-lg, which is defined later
+textarea.chat-input {
   // 16px, not smaller: iOS zooms the page in when a smaller field is focused
   font-size: 1rem;
   // Keeps the field level with the 48px send and mic buttons beside it
@@ -9,4 +10,22 @@
   line-height: 1.5;
   overflow-y: hidden;
   resize: none;
+}
+
+// Phones: narrower send and mic buttons leave more of the row for the message field.
+// The extra selector outranks the buttons' base styles, which are defined later.
+@media (max-width: 575px) {
+  form .chat-send-button,
+  form .voice-button {
+    width: 40px;
+    min-width: 40px;
+    padding: 10px 6px;
+  }
+}
+
+// The voice privacy note sits close under the input row. A margin on the note, rather than
+// less padding on the row, so nothing changes where the note is hidden (no recording support).
+.chat-panel > .voice-note {
+  margin-top: -12px;
+  padding-top: 0;
 }

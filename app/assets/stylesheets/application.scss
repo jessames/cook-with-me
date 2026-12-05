@@ -921,6 +921,13 @@ h2 {
   }
 }
 
+@media (max-width: 575px) {
+  .cooking-topbar .end-session-button {
+    padding: 5px 12px;
+    font-size: 13px;
+  }
+}
+
 // Gold, like "Cook With Me": Next Step (and Finish Cooking! on the last step)
 .recipe-secondary-button.recipe-forward-button {
   background: #FFB52E;
