@@ -1,8 +1,14 @@
 
 import { Controller } from "@hotwired/stimulus"
 
+// Words in a spoken list that aren't ingredients
+const FILLERS = new Set([
+  "i", "i've", "i'm", "got", "have", "a", "an", "the", "some", "and", "also",
+  "of", "my", "there", "is", "are", "add", "please", "plus", "with"
+])
+
 export default class extends Controller {
-  static targets = ["input", "suggestions", "selected", "emptyMessage", "mealType", "servings"]
+  static targets = ["input", "suggestions", "selected", "emptyMessage", "mealType", "servings", "heard"]
   static values = { ingredients: Array, reset: Boolean }
 
   static storageKey = "cookWithMe.home"
@@ -125,6 +131,74 @@ export default class extends Controller {
 
     this.renderSelected()
     this.save()
+  }
+
+  // Adds every ingredient named in a voice transcript and lists what wasn't found
+  addFromSpeech({ detail: { text } }) {
+    const { found, unknown } = this.matchSpeech(text)
+
+    found.forEach(ingredient => {
+      if (!this.selectedIngredients.some(item => item.id === ingredient.id)) {
+        this.selectedIngredients.push(ingredient)
+      }
+    })
+    this.heardTarget.textContent = unknown.length ? `Not found: ${unknown.join(", ")}` : ""
+
+    this.renderSelected()
+    this.save()
+  }
+
+  // Takes the longest ingredient name at each word, never across punctuation
+  matchSpeech(text) {
+    const byName = new Map(this.ingredientsValue.map(item => [item.name.toLowerCase(), item]))
+    const longest = Math.max(1, ...[...byName.keys()].map(name => name.split(" ").length))
+    const found = []
+    const unknown = []
+
+    text.toLowerCase().replaceAll("\u2019", "'").split(/[,.;!?]+/).forEach(segment => {
+      const words = segment.split(/\s+/).filter(Boolean)
+      let missed = []
+      const flush = () => {
+        if (missed.length) unknown.push(missed.join(" "))
+        missed = []
+      }
+
+      for (let start = 0; start < words.length;) {
+        let size = Math.min(longest, words.length - start)
+        let match
+
+        for (; size > 0 && !match; size--) {
+          const phrase = words.slice(start, start + size).join(" ")
+          match = this.nameForms(phrase).map(form => byName.get(form)).find(Boolean)
+          if (match) break
+        }
+
+        if (match) {
+          flush()
+          found.push(match)
+          start += size
+        } else {
+          FILLERS.has(words[start]) ? flush() : missed.push(words[start])
+          start += 1
+        }
+      }
+      flush()
+    })
+
+    return { found, unknown }
+  }
+
+  // The phrase as said, then with its last word made singular or plural
+  nameForms(phrase) {
+    return [
+      phrase,
+      `${phrase}s`,
+      `${phrase}es`,
+      phrase.replace(/s$/, ""),
+      phrase.replace(/es$/, ""),
+      phrase.replace(/ies$/, "y"),
+      phrase.replace(/y$/, "ies")
+    ]
   }
 
   removeIngredient(event) {

@@ -14,21 +14,42 @@
       >
 
         <!-- Search -->
-        <div class="ingredient-search-section">
+        <div
+          class="ingredient-search-section"
+          data-controller="voice-input"
+          data-voice-input-url-value="<%= transcriptions_path %>"
+          data-action="voice-input:transcribed->ingredient-search#addFromSpeech
+                       turbo:before-cache@document->voice-input#cancel">
 
           <label for="ingredient-search" class="visually-hidden">
             Search ingredients
           </label>
 
-          <input
-            type="text"
-            id="ingredient-search"
-            class="ingredient-search-input"
-            placeholder="Search for an ingredient..."
-            autocomplete="off"
-            data-ingredient-search-target="input"
-            data-action="input->ingredient-search#search"
-          >
+          <div class="ingredient-search-row">
+
+            <input
+              type="text"
+              id="ingredient-search"
+              class="ingredient-search-input"
+              placeholder="Search for an ingredient..."
+              autocomplete="off"
+              data-ingredient-search-target="input"
+              data-action="input->ingredient-search#search"
+            >
+
+            <button type="button"
+                    class="recipes-submit-button voice-button"
+                    aria-label="Start recording"
+                    data-voice-input-target="button"
+                    data-action="voice-input#toggle"
+                    hidden>
+              <i class="fa-solid fa-microphone" aria-hidden="true"></i>
+            </button>
+
+          </div>
+
+          <div class="text-danger small" role="status" data-voice-input-target="status"></div>
+          <div class="small mt-1" role="status" data-ingredient-search-target="heard"></div>
 
           <div
             data-ingredient-search-target="suggestions"

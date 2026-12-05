@@ -212,6 +212,16 @@ h2 {
   }
 }
 
+.ingredient-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .voice-button {
+    height: 60px;
+  }
+}
+
 // ==========================================
 // Ingredient autocomplete
 // ==========================================
