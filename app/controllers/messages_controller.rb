@@ -72,7 +72,7 @@ class MessagesController < ApplicationController
         end
       end
     else
-      render "instructions/show", status: :unprocessable_entity
+      head :unprocessable_entity
     end
   end
 

@@ -40,7 +40,8 @@
             ingredients: params[:ingredients],
             meal_type: params[:meal_type],
             from: from_param,
-            set: set_param
+            set: set_param,
+            **cooking_params
           ),
           method: :delete,
           class: "recipe-secondary-button recipe-favorite-button" do %>
@@ -54,7 +55,8 @@
             ingredients: params[:ingredients],
             meal_type: params[:meal_type],
             from: from_param,
-            set: set_param
+            set: set_param,
+            **cooking_params
           ),
           method: :post,
           class: "recipe-secondary-button recipe-favorite-button" do %>
@@ -102,12 +104,21 @@
         @recipe,
         ingredients: params[:ingredients],
         meal_type: params[:meal_type],
-        from: from_param
+        from: from_param,
+        **cooking_params
       ),
       class: "recipes-submit-button recipe-cook-button" %>
 
+  <%# Opened mid-cook, the chat must change the same version that is shown %>
+  <% chat_src =
+       if @cooking_session && @cooking_step
+         cook_session_messages_path(@cooking_session, instruction_id: @cooking_step.id)
+       elsif @suggestion_chat
+         suggestion_chat_messages_path(@suggestion_chat, recipe_id: @recipe.id, set: set_param)
+       end %>
+
   <%= render "shared/cooking_cat",
-      chat_src: (suggestion_chat_messages_path(@suggestion_chat, recipe_id: @recipe.id, set: set_param) if @suggestion_chat),
+      chat_src: chat_src,
       trailing_action: cook_button %>
 
 </main>

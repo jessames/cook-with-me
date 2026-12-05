@@ -111,6 +111,17 @@ class MessagesControllerTest < ActionDispatch::IntegrationTest
     assert_includes actions, ["replace", "message_#{reply.id}"]
   end
 
+  test "a message of only spaces is turned away without asking the cat" do
+    assert_no_enqueued_jobs do
+      assert_no_difference "Message.count" do
+        post cook_session_messages_path(@cook_session),
+             params: { message: { content: "   ", instruction_id: @second.id } }, as: :turbo_stream
+      end
+    end
+
+    assert_response :unprocessable_entity
+  end
+
   test "step page shows the adapted text" do
     @cook_session.update!(adapted_instructions: { @second.id.to_s => "Pour milk" })
     get cook_session_instruction_path(@cook_session, @second)

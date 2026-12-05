@@ -1,6 +1,4 @@
 class ApplicationController < ActionController::Base
-  include Resumable
-
   layout :layout_for
 
   before_action :authenticate_user!
@@ -14,7 +12,12 @@ class ApplicationController < ActionController::Base
     devise_controller? ? "devise" : "application"
   end
 
-  helper_method :current_set, :set_param, :from_param
+  helper_method :current_set, :set_param, :from_param, :cooking_params
+
+  # Set on a recipe page opened from a cooking step: the session and the step to return the chat to.
+  def cooking_params
+    { cook_session_id: params[:cook_session_id].presence, cooking_step: params[:cooking_step].presence }.compact
+  end
 
   # Where a recipe page was opened from (for its back button); anything else is nil.
   def from_param

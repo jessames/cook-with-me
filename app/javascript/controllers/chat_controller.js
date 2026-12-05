@@ -5,7 +5,7 @@ import { Controller } from "@hotwired/stimulus"
 // The reply is then streamed into the chat (see AssistantReplyJob); the input
 // stays locked until it is complete.
 export default class extends Controller {
-  static targets = ["messages", "emptyState", "pendingTemplate", "error"]
+  static targets = ["messages", "emptyState", "pendingTemplate", "error", "input"]
 
   connect() {
     this.observer = new MutationObserver((mutations) => {
@@ -24,6 +24,31 @@ export default class extends Controller {
   disconnect() {
     this.observer.disconnect()
     clearTimeout(this.timeout)
+  }
+
+  // Adds dictated text to the input for the cook to check before sending.
+  // While a reply is on its way, the text is held until the input is free again.
+  dictated({ detail: { text } }) {
+    const input = this.hasInputTarget && this.inputTarget
+    if (!input || input.readOnly) {
+      this.held = [this.held, text].filter(Boolean).join(" ")
+      return
+    }
+
+    input.value = [input.value.trim(), text].filter(Boolean).join(" ")
+    input.focus()
+  }
+
+  addHeld() {
+    const text = this.held
+    this.held = null
+    if (text) this.dictated({ detail: { text } })
+  }
+
+  // The locked input is empty and skips the browser's "required" check, so a
+  // submit while a reply is on its way would post a blank message
+  guard(event) {
+    if (this.waiting()) event.preventDefault()
   }
 
   sending(event) {
@@ -75,6 +100,7 @@ export default class extends Controller {
   syncInput() {
     const locked = this.waiting()
     this.element.querySelectorAll("[name='message[content]']").forEach((input) => input.readOnly = locked)
+    if (!locked) this.addHeld()
   }
 
   pending(kind) {
@@ -84,6 +110,7 @@ export default class extends Controller {
   // Turbo caches the page when navigating away. Undo the sending state so that
   // going back doesn't show a chat that is stuck waiting.
   reset() {
+    this.held = null
     this.clearPending()
     this.errorTarget.classList.add("d-none")
     this.element.querySelectorAll("form [name='message[content]']").forEach((input) => input.readOnly = false)

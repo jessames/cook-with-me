@@ -78,6 +78,6 @@ class FavoritesController < ApplicationController
     return finished_recipe_path(@recipe, add_note: 1) if params[:back] == "finished"
 
     recipe_path(@recipe, ingredients: params[:ingredients], meal_type: params[:meal_type],
-                         from: from_param, set: set_param)
+                         from: from_param, set: set_param, **cooking_params)
   end
 end
