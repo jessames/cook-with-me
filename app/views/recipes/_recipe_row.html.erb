@@ -1,0 +1,23 @@
+<%# Horizontal recipe row for Recent Recipes (see components/_recipe_card.scss). %>
+<article class="recipe-row">
+  <div class="recipe-row__thumb">
+    <%= image_tag recipe_image_source(recipe), loading: "lazy", alt: recipe.name %>
+  </div>
+
+  <div class="recipe-row__body">
+    <h5 class="recipe-row__title">
+      <%= link_to recipe.name, path, class: "stretched-link" %>
+    </h5>
+
+    <div class="recipe-row__statuses">
+      <%= render "recipes/cooked_status" %>
+      <% if adapted %>
+        <span class="recipe-adapted-badge recipe-adapted-badge--compact"><i class="fa-solid fa-wand-magic-sparkles me-1" aria-hidden="true"></i>Adapted for you</span>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="recipe-row__heart">
+    <%= render "favorites/heart", recipe:, favorite:, from: heart_from %>
+  </div>
+</article>

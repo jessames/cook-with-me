@@ -32,7 +32,7 @@ class RecipesControllerTest < ActionDispatch::IntegrationTest
 
   test "recipe cards keep the current set" do
     results(set: 2)
-    assert_select "a[href*='set=2'] .card", count: 3
+    assert_select ".recipe-card-grid .recipe-card .recipe-card__title a.stretched-link[href*='set=2']", count: 3
   end
 
   test "a set past the end goes back to the first set" do
@@ -80,6 +80,27 @@ class RecipesControllerTest < ActionDispatch::IntegrationTest
     Recipe.first.update!(image_url: "recipe-placeholder.svg")
     User.last.cooked_recipes.create!(recipe: Recipe.first)
     get recipes_path
-    assert_select ".card a.stretched-link[href*='from=cooked']"
+    assert_select ".recipe-row a.stretched-link[href*='from=cooked']"
+  end
+
+  test "suggested recipe cards show Cooked only for cooked recipes, with no heart" do
+    Recipe.find_by!(name: "R1").update!(cooked: true)
+    results
+    assert_select ".recipe-card", count: 3
+    assert_select ".recipe-card .recipe-status--cooked", count: 1
+    assert_select ".recipe-card .favorite-heart-button", count: 0
+  end
+
+  test "recent recipe rows show Cooked, the adapted pill when adapted, and a heart" do
+    user = User.last
+    plain = Recipe.find_by!(name: "R1")
+    adapted = Recipe.find_by!(name: "R2")
+    user.cooked_recipes.create!(recipe: plain)
+    user.cooked_recipes.create!(recipe: adapted, adapted_ingredients: { adapted.id.to_s => ["1 chicken"] })
+    get recipes_path
+    assert_select ".recipe-row", count: 2
+    assert_select ".recipe-row .recipe-status--cooked", count: 2
+    assert_select ".recipe-row .recipe-adapted-badge--compact", count: 1
+    assert_select ".recipe-row__heart button[aria-label='Add R2 to Favorites']"
   end
 end

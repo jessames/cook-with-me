@@ -4,45 +4,16 @@
 
   <% if @cooked_recipes.any? %>
 
-    <div class="row g-4">
-
+    <div class="recipe-row-list">
       <% @cooked_recipes.each do |cooked| %>
         <% recipe = cooked.recipe %>
-
-        <div class="col-md-4">
-
-          <div class="card h-100 shadow-sm">
-
-            <div class="card-body d-flex flex-column">
-
-              <div class="recipe-card-photo">
-                <%= image_tag recipe_image_source(recipe),
-                    class: "recipe-card-image",
-                    alt: recipe.name %>
-
-                <%= render "favorites/heart", recipe:, favorite: @favorites_by_recipe[recipe.id], from: "cooked" %>
-              </div>
-
-              <h5 class="card-title">
-                <%= link_to recipe.name, recipe_path(recipe, from: "cooked"),
-                    class: "stretched-link text-dark text-decoration-none" %>
-              </h5>
-
-              <div class="recipe-card-status mt-auto">
-                <span class="text-success small"><i class="fa-solid fa-check me-1"></i>Cooked</span>
-                <% if cooked.adapted_for?(recipe) %>
-                  <span class="recipe-adapted-badge recipe-adapted-badge--compact"><i class="fa-solid fa-wand-magic-sparkles me-1" aria-hidden="true"></i>Adapted for you</span>
-                <% end %>
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
+        <%= render "recipes/recipe_row",
+            recipe:,
+            path: recipe_path(recipe, from: "cooked"),
+            favorite: @favorites_by_recipe[recipe.id],
+            heart_from: "cooked",
+            adapted: cooked.adapted_for?(recipe) %>
       <% end %>
-
     </div>
 
   <% else %>

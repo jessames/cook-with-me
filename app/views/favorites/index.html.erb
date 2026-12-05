@@ -6,41 +6,17 @@
 
     <% if @favorites.any? %>
 
-      <div class="row g-4">
-
+      <div class="recipe-card-grid recipe-card-grid--badges">
         <% @favorites.each do |favorite| %>
-
-          <div class="col-md-4" id="<%= dom_id(favorite) %>">
-
-            <div class="card h-100">
-
-              <div class="recipe-card-photo">
-                <%= image_tag recipe_image_source(favorite.recipe),
-                    class: "card-img-top",
-                    loading: "lazy",
-                    alt: favorite.recipe.name %>
-
-                <%= render "favorites/heart", recipe: favorite.recipe, favorite:, from: "favorite" %>
-              </div>
-
-              <div class="card-body">
-
-                <h5 class="card-title">
-                  <%= link_to favorite.recipe.name,
-                      recipe_path(favorite.recipe, from: "favorite"),
-                      class: "stretched-link text-dark text-decoration-none" %>
-                </h5>
-
-                <%= render "recipes/adapted_badge" if favorite.adapted_for?(favorite.recipe) %>
-
-              </div>
-
-            </div>
-
-          </div>
-
+          <% recipe = favorite.recipe %>
+          <%= render "recipes/recipe_card",
+              recipe:,
+              id: dom_id(favorite),
+              path: recipe_path(recipe, from: "favorite"),
+              favorite:,
+              heart_from: "favorite",
+              adapted: favorite.adapted_for?(recipe) %>
         <% end %>
-
       </div>
 
     <% else %>

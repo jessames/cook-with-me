@@ -18,46 +18,13 @@
 
   <% if @results.any? %>
 
-    <div class="row g-4">
-
+    <div class="recipe-card-grid">
       <% @results.each do |result| %>
-
-        <div class="col-12 col-md-4">
-
-          <%= link_to recipe_path(
-            result[:recipe],
-            ingredients: params[:ingredients],
-            meal_type: @meal_type,
-            set: @set
-          ), class: "text-decoration-none" do %>
-
-            <div class="card h-100">
-
-              <%= image_tag recipe_image_source(result[:recipe]),
-                  class: "card-img-top",
-                  loading: "lazy",
-                  alt: result[:recipe].name %>
-
-              <div class="card-body">
-
-                <h5 class="card-title">
-                  <%= result[:recipe].name %>
-                </h5>
-
-                <% if result[:recipe].cooked %>
-                  <span class="text-success small"><i class="fa-solid fa-check me-1"></i>Cooked</span>
-                <% end %>
-
-              </div>
-
-            </div>
-
-          <% end %>
-
-        </div>
-
+        <%= render "recipes/recipe_card",
+            recipe: result[:recipe],
+            path: recipe_path(result[:recipe], ingredients: params[:ingredients], meal_type: @meal_type, set: @set),
+            cooked: result[:recipe].cooked %>
       <% end %>
-
     </div>
 
     <div class="text-center mt-5">

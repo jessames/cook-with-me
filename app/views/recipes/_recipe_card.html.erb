@@ -1,0 +1,23 @@
+<%# Vertical recipe card for My Favorites and Suggested Recipes, laid out by .recipe-card-grid
+    (see components/_recipe_card.scss). The heart is shown when heart_from is given. %>
+<% id = local_assigns[:id]
+   heart_from = local_assigns[:heart_from]
+   cooked = local_assigns[:cooked]
+   adapted = local_assigns[:adapted] %>
+<article class="recipe-card" <%= tag.attributes(id:) %>>
+  <div class="recipe-card__photo">
+    <%= image_tag recipe_image_source(recipe), loading: "lazy", alt: recipe.name %>
+    <%= render "favorites/heart", recipe:, favorite: local_assigns[:favorite], from: heart_from if heart_from %>
+  </div>
+
+  <h5 class="recipe-card__title">
+    <%= link_to recipe.name, path, class: "stretched-link" %>
+  </h5>
+
+  <div class="recipe-card__statuses">
+    <%= render "recipes/cooked_status" if cooked %>
+    <% if adapted %>
+      <span class="recipe-adapted-badge recipe-adapted-badge--compact"><i class="fa-solid fa-wand-magic-sparkles me-1" aria-hidden="true"></i>Adapted for you</span>
+    <% end %>
+  </div>
+</article>
