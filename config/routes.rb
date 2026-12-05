@@ -8,6 +8,7 @@ Rails.application.routes.draw do
     resources :favorites, only: %i[create]
   end
   resources :favorites, only: %i[index update destroy]
+  resources :transcriptions, only: :create
   delete "work_session", to: "work_sessions#destroy", as: :work_session
   resources :suggestion_chats, only: [] do
     resources :messages, only: %i[index create], controller: "suggestion_messages"
