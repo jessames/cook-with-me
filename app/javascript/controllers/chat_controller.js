@@ -19,6 +19,15 @@ export default class extends Controller {
     this.observer.disconnect()
   }
 
+  // Adds dictated text to the input for the cook to check before sending
+  dictated({ detail: { text } }) {
+    const input = this.element.querySelector("form [name='message[content]']")
+    if (!input || input.readOnly) return
+
+    input.value = [input.value.trim(), text].filter(Boolean).join(" ")
+    input.focus()
+  }
+
   sending(event) {
     const input = this.inputFor(event.target)
     const pending = this.pendingTemplateTarget.content.cloneNode(true)

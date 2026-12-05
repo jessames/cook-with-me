@@ -1263,6 +1263,28 @@ h2 {
   }
 }
 
+.voice-button {
+  width: 48px;
+  min-width: 48px;
+  padding: 10px;
+  flex-shrink: 0;
+  border-radius: 8px;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &.is-recording,
+  &.is-recording:hover {
+    background-color: #b3261e;
+  }
+
+  &.is-busy {
+    opacity: 0.55;
+    cursor: wait;
+  }
+}
+
 // ==========================================
 // Responsive
 // ==========================================

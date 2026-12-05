@@ -1,0 +1,170 @@
+require "application_system_test_case"
+require "support/chat_test_helpers"
+require "support/voice_test_helpers"
+
+class VoiceChatTest < ApplicationSystemTestCase
+  include ChatTestHelpers
+  include VoiceTestHelpers
+
+  setup do
+    user = User.create!(email: "cook@example.com", password: "password123")
+    @egg = Ingredient.create!(name: "egg", role: "protein")
+    @recipe = Recipe.create!(name: "Pancakes", image_url: "/icon.png", recommendation_eligible: true,
+                             review_needed: false)
+    @recipe.measurements.create!(ingredient: @egg, measure_value: "1")
+    @instruction = @recipe.instructions.create!(instruction_number: 1, instruction_content: "Melt the butter.")
+    @cook_session = CookSession.create!(user:, recipe: @recipe)
+    login_as user
+  end
+
+  test "dictation fills the input without sending" do
+    open_voice_chat
+    with_fake_transcription("can I use oil?") do
+      dictate
+
+      assert_field "message_content", with: "can I use oil?"
+    end
+    assert_equal 0, Message.count
+  end
+
+  test "dictation appends to typed text" do
+    open_voice_chat
+    fill_in "message_content", with: "Also"
+    with_fake_transcription("can I use oil?") do
+      dictate
+
+      assert_field "message_content", with: "Also can I use oil?"
+    end
+  end
+
+  test "dictation leaves a read-only input alone" do
+    open_voice_chat
+    page.execute_script(<<~JS)
+      document.querySelector("#message_content").readOnly = true
+      document.querySelector(".chat-panel").dispatchEvent(
+        new CustomEvent("voice-input:transcribed", { detail: { text: "hello" } }))
+    JS
+
+    assert_field "message_content", with: "", readonly: true
+  end
+
+  test "closing the chat releases the mic and drops the transcript" do
+    open_voice_chat
+    gate = Queue.new
+    with_fake_transcription("too late", gate:) do
+      dictate
+      close_chat
+      gate.push(true)
+      click_button "Ask Cooking Cat"
+
+      assert_selector "#cookChatModal.show button[aria-label='Start recording']:not(:disabled)"
+      assert_equal 1, mic_count("stopped")
+      sleep 0.5 # give a late transcript the chance to show up
+      assert_field "message_content", with: ""
+    end
+  end
+
+  test "closing the chat while recording releases the mic" do
+    open_voice_chat
+    start_recording
+    assert_selector "button[aria-label='Stop recording']"
+    close_chat
+
+    assert_eventually { mic_count("stopped") == 1 }
+  end
+
+  test "tapping twice while permission is pending starts one recorder" do
+    open_voice_chat(pending: true)
+    start_recording
+    start_recording
+    page.execute_script("window.fakeMic.grant()")
+
+    assert_selector "button[aria-label='Stop recording']"
+    assert_equal 1, mic_count("starts")
+  end
+
+  test "a denied mic shows a message and typing still works" do
+    open_voice_chat(denied: true)
+    start_recording
+
+    assert_selector "[role='status']", text: "Couldn't use the microphone."
+    with_fake_llm do
+      send_message "help"
+      assert_selector "[data-message-role='assistant']", text: "Use oil."
+    end
+  end
+
+  test "a failed transcription shows a message" do
+    open_voice_chat
+    with_fake_transcription(nil, error: RubyLLM::Error.new("nope")) do
+      dictate
+
+      assert_selector "[role='status']", text: "Couldn't understand that. Please try again."
+      assert_field "message_content", with: ""
+    end
+  end
+
+  test "mic still works after a message is sent" do
+    open_voice_chat
+    with_fake_llm do
+      send_message "hi"
+      assert_selector "[data-message-role='assistant']"
+    end
+    with_fake_transcription("and now?") do
+      dictate
+
+      assert_field "message_content", with: "and now?"
+    end
+  end
+
+  test "a dictated substitution updates the cooking step" do
+    open_voice_chat
+    with_fake_transcription("I have no butter") do
+      with_fake_llm(reply: "Use oil.", tool_args: substitution) do
+        dictate
+        assert_field "message_content", with: "I have no butter"
+        find(".chat-send-button").click
+
+        assert_selector "[data-message-role='assistant']", text: "Use oil."
+        assert_selector "#instruction_content", text: "Heat the oil.", visible: :all
+      end
+    end
+    assert_equal ["2 tbsp oil"], @cook_session.reload.adapted_ingredients[@recipe.id.to_s]
+  end
+
+  test "a dictated substitution updates the recipe page" do
+    visit results_recipes_path(ingredients: [@egg.id], meal_type: "any")
+    click_link "Pancakes"
+    assert_button "Cook With Me"
+    open_chat_with_mic
+    with_fake_transcription("I have no butter") do
+      with_fake_llm(reply: "Use oil.", tool_args: substitution) do
+        dictate
+        assert_field "message_content", with: "I have no butter"
+        find(".chat-send-button").click
+
+        assert_selector "[data-message-role='assistant']", text: "Use oil."
+        assert_selector "#recipe_ingredients", text: "2 tbsp oil", visible: :all
+        assert_selector "#recipe_instructions", text: "Heat the oil.", visible: :all
+      end
+    end
+  end
+
+  private
+
+  def substitution
+    { situation: "No butter", revised_steps: [{ step_number: 1, content: "Heat the oil." }],
+      revised_ingredients: ["2 tbsp oil"] }
+  end
+
+  def open_voice_chat(**mic)
+    visit cook_session_instruction_path(@cook_session, @instruction)
+    open_chat_with_mic(**mic)
+  end
+
+  def open_chat_with_mic(**mic)
+    click_button "Ask Cooking Cat"
+    assert_selector "#cookChatModal.show .chat-send-button"
+    fake_microphone(**mic)
+  end
+end
