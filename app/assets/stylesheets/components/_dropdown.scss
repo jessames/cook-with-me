@@ -1,0 +1,65 @@
+// App-styled replacement for a <select> (see dropdown_controller.js)
+.app-dropdown {
+  position: relative;
+}
+
+// Kept in the page as the form value, but never seen or focused
+.app-dropdown__native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.app-dropdown__button {
+  @extend .meal-type-select;
+  text-align: left;
+  display: block;
+}
+
+.app-dropdown__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  min-width: 100%;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 45, 28, 0.25);
+
+  &[hidden] {
+    display: none;
+  }
+
+  &--up {
+    top: auto;
+    bottom: calc(100% + 6px);
+  }
+}
+
+.app-dropdown__option {
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #002d1c;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover,
+  &:focus {
+    background: #d0dba0;
+    outline: none;
+  }
+
+  &[aria-selected="true"] {
+    background: #002d1c;
+    color: #ffffff;
+  }
+}

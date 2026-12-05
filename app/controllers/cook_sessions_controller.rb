@@ -35,7 +35,6 @@ end
       save_cooked_version(recipe)
       @cook_session.destroy!
       chat&.destroy!
-      forget_resume_path
       session[:reset_picker] = true
       flash[:auto_dismiss] = true
       redirect_to finished_recipe_path(recipe), notice: "Recipe added to recent recipes."
