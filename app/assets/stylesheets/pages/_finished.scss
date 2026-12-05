@@ -3,9 +3,11 @@
   flex-direction: column;
   align-items: center;
   gap: 1rem;
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 2rem 1rem;
+}
+
+// Both classes, so this beats .app-page's wider max-width
+.app-page.finished-page {
+  max-width: 720px;
 }
 
 .finished-title {
@@ -38,26 +40,31 @@
   }
 }
 
+// One centred column: favorite button, note, then Back to Home, all the same width
 .finished-actions {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
   gap: 1rem;
+  width: 100%;
+  max-width: 420px;
 
   form {
     margin: 0;
+  }
+
+  .recipe-secondary-button {
+    width: 100%;
+    min-height: 54px;
   }
 }
 
 .finished-favorite-form {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 0.5rem;
-  width: 100%;
-  max-width: 420px;
-  text-align: left;
+  text-align: center;
 
   .form-label {
     font-size: 1.15rem;
@@ -75,5 +82,46 @@
       border-color: #002d1c;
       box-shadow: 0 0 0 0.2rem rgba(0, 45, 28, 0.15);
     }
+  }
+}
+
+// ==========================================
+// iPad and larger screens
+// ==========================================
+
+// Centre the content in the height of the screen
+@media (min-width: 744px) {
+  .app-page.finished-page {
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+}
+
+// Tall screens (iPad portrait) have room for a bigger photo
+@media (min-width: 744px) and (min-height: 1000px) {
+  .finished-image,
+  .finished-actions {
+    max-width: 480px;
+  }
+}
+
+// Short screens (iPad landscape): shrink the heading and photo to limit scrolling
+@media (min-width: 744px) and (max-height: 900px) {
+  .finished-title {
+    font-size: 2.25rem;
+  }
+
+  .finished-subtitle {
+    font-size: 1.35rem;
+    margin-bottom: 0;
+  }
+
+  .finished-image {
+    max-width: 300px;
+  }
+
+  .finished-favorite-form textarea.form-control {
+    height: 5rem;
   }
 }
