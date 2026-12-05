@@ -119,4 +119,22 @@ class WorkSessionsControllerTest < ActionDispatch::IntegrationTest
 
     assert_select "[data-ingredient-search-reset-value='true']"
   end
+
+  # Loading the home page uses up the one-time "clear the saved picks" flag, so a
+  # hover prefetch would spend it before the user gets there.
+  test "links to the home page are not prefetched" do
+    delete cook_session_path(@cook_session)
+    follow_redirect!
+    assert_home_links_skip_prefetch count: 3
+
+    get results_recipes_path(ingredients: ["1"], meal_type: "any")
+    assert_home_links_skip_prefetch count: 3
+  end
+
+  private
+
+  def assert_home_links_skip_prefetch(count:)
+    assert_select "a[href=?]", root_path, count: count
+    assert_select "a[href=?]:not([data-turbo-prefetch='false'])", root_path, count: 0
+  end
 end

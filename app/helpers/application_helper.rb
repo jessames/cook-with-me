@@ -22,7 +22,7 @@ module ApplicationHelper
   # Always leads back to the ingredient picker, which remembers what was picked.
   # From a cooking step the user is first asked whether to end the session.
   def home_link(**, &)
-    return link_to(root_path, **, &) unless cooking_step?
+    return link_to(root_path, **, data: { turbo_prefetch: false }, &) unless cooking_step?
 
     button_to(work_session_path(keep_picks: 1), method: :delete, form_class: "home-link-form",
                                                 form: { data: CONFIRM_END_SESSION }, **, &)
