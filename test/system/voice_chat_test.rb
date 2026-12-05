@@ -17,6 +17,57 @@ class VoiceChatTest < ApplicationSystemTestCase
     login_as user
   end
 
+  RECORDING = "Recording… tap the stop button when you're done.".freeze
+  TRANSCRIBING = "Turning your words into text…".freeze
+  NOTE = "Voice is sent to OpenAI to turn into text. Cook With Me doesn't save recordings.".freeze
+
+  test "the mic button turns into a stop button while recording" do
+    open_voice_chat
+    assert_selector "button[aria-label='Start recording'] i.fa-microphone"
+    start_recording
+    assert_selector "button[aria-label='Stop recording'] i.fa-stop"
+    assert_no_selector "button[aria-label='Stop recording'] i.fa-microphone"
+
+    with_fake_transcription("hello") do
+      stop_recording
+      assert_field "message_content", with: "hello"
+    end
+    assert_selector "button[aria-label='Start recording'] i.fa-microphone"
+  end
+
+  test "the status says what is happening, then clears" do
+    open_voice_chat
+    gate = Queue.new
+    with_fake_transcription("hello", gate:) do
+      start_recording
+      assert_selector "[role='status']:not(.is-error)", text: RECORDING
+      stop_recording
+      assert_selector "[role='status']:not(.is-error)", text: TRANSCRIBING
+      assert_no_text RECORDING
+      gate.push(true)
+
+      assert_field "message_content", with: "hello"
+      assert_no_text TRANSCRIBING
+    end
+  end
+
+  test "closing the chat while recording clears the recording message" do
+    open_voice_chat
+    start_recording
+    assert_text RECORDING
+    close_chat
+    click_button "Ask Cooking Cat"
+
+    assert_selector "button[aria-label='Start recording']"
+    assert_no_text RECORDING
+  end
+
+  test "the chat says recordings are not saved" do
+    open_voice_chat
+
+    assert_text NOTE
+  end
+
   test "dictation fills the input without sending" do
     open_voice_chat
     with_fake_transcription("can I use oil?") do
@@ -200,7 +251,8 @@ class VoiceChatTest < ApplicationSystemTestCase
     with_fake_transcription(nil, error: RubyLLM::Error.new("nope")) do
       dictate
 
-      assert_selector "[role='status']", text: "Couldn't understand that. Please try again."
+      assert_selector "[role='status'].is-error", text: "Couldn't understand that. Please try again."
+      assert_no_text TRANSCRIBING
       assert_field "message_content", with: ""
     end
   end
