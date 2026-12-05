@@ -1,0 +1,194 @@
+// Log in, sign up and the other Devise pages (see layouts/devise.html.erb)
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.auth-cat {
+  width: 110px;
+  height: auto;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 32px 28px;
+
+  background: #ffffff;
+  color: #002d1c;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 45, 28, 0.2);
+
+  h2,
+  h3 {
+    color: #002d1c;
+    font-weight: 700;
+  }
+
+  h2 {
+    margin: 0 0 24px;
+    font-size: 28px;
+    text-align: center;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+  }
+
+  label,
+  .form-check-label {
+    color: #002d1c;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .form-text {
+    color: #6b7d72;
+    font-size: 13px;
+  }
+
+  .form-control {
+    height: 52px;
+    padding: 0 16px;
+
+    background-color: #f4f6ea;
+    color: #002d1c;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    box-shadow: none;
+    font-size: 16px;
+
+    &:focus {
+      background-color: #ffffff;
+      border-color: #002d1c;
+      box-shadow: none;
+      outline: none;
+    }
+
+    &.is-invalid {
+      border-color: #a8141e;
+      background-image: none;
+    }
+  }
+
+  .form-check-input:checked {
+    background-color: #002d1c;
+    border-color: #002d1c;
+  }
+
+  .invalid-feedback,
+  .error_notification,
+  #error_explanation {
+    color: #a8141e;
+    font-size: 14px;
+  }
+
+  .alert-danger,
+  .error_notification {
+    // The global .alert is pinned to the corner of the screen
+    position: static;
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    background: #fbe9ea;
+    border: none;
+    border-radius: 12px;
+  }
+
+  #error_explanation h2 {
+    margin-bottom: 8px;
+    font-size: 16px;
+    color: #a8141e;
+    text-align: left;
+  }
+
+  .form-actions {
+    margin-top: 8px;
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+
+      background-color: #002d1c;
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      font-size: 19px;
+      font-weight: 500;
+
+      &:hover,
+      &:focus-visible {
+        background-color: #164b32;
+      }
+    }
+  }
+
+  a {
+    color: #002d1c;
+    font-weight: 600;
+    text-decoration-color: #788a25;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: #164b32;
+    }
+  }
+
+  // The "Log in / Sign up / Forgot your password?" links under the form
+  > p {
+    margin: 12px 0 0;
+    font-size: 15px;
+    text-align: center;
+  }
+}
+
+.auth-danger-zone {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #e3e8d0;
+
+  p {
+    margin-bottom: 12px;
+    color: #6b7d72;
+    font-size: 14px;
+  }
+}
+
+// Same red outline as End Session, so destructive buttons look alike
+.auth-danger-button {
+  padding: 10px 18px;
+
+  background: #ffffff;
+  color: #a8141e;
+  border: 2px solid #a8141e;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #a8141e;
+    color: #ffffff;
+  }
+}
+
+.auth-back {
+  display: inline-block;
+  margin-top: 20px;
+}
+
+@media (max-width: 767px) {
+  .auth-page {
+    justify-content: flex-start;
+    padding-top: 24px;
+  }
+
+  .auth-card {
+    padding: 24px 20px;
+  }
+}
