@@ -125,7 +125,9 @@ class SuggestionMessagesControllerTest < ActionDispatch::IntegrationTest
     assert_nil cook_session.suggestion_chat
 
     follow_redirect!
-    assert_select "a[href=?]", recipe_path(@recipe), text: /Back to Recipe Page/
+    step = @recipe.instructions.order(:instruction_number).first
+    assert_select "a[href=?]", recipe_path(@recipe, cook_session_id: cook_session.id, cooking_step: step.id),
+                  text: /Back to Recipe Page/
   end
 
   test "another user's conversation is not accessible" do

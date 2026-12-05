@@ -14,6 +14,14 @@
   <%= turbo_stream.update "instruction_content" do %>
     <%= @cook_session.text_for(@instruction) %>
   <% end %>
+  <%# Only on the recipe page opened mid-cook; these do nothing on the cooking step %>
+  <%= turbo_stream.update "recipe_adapted_badge", partial: "recipes/adapted_badge" %>
+  <%= turbo_stream.replace "recipe_ingredients",
+      partial: "recipes/ingredients",
+      locals: { recipe: @cook_session.recipe, adaptations: @cook_session } %>
+  <%= turbo_stream.replace "recipe_instructions",
+      partial: "recipes/instructions",
+      locals: { recipe: @cook_session.recipe, adaptations: @cook_session } %>
 <% end %>
 
 <% if @recipe_updated %>
