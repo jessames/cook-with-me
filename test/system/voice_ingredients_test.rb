@@ -104,6 +104,24 @@ class VoiceIngredientsTest < ApplicationSystemTestCase
     end
   end
 
+  test "the picker shows that it is recording and that recordings are not saved" do
+    assert_text "Cook With Me doesn't save recordings."
+    start_recording
+
+    assert_selector "button[aria-label='Stop recording'] i.fa-stop"
+    assert_text "Recording… tap the stop button when you're done."
+  end
+
+  test "browsers that cannot record show neither the mic nor the note" do
+    page.execute_script("window.MediaRecorder = undefined; Turbo.visit('#{recipes_path}')")
+    assert_selector "h1", text: "Recent Recipes"
+    page.execute_script("Turbo.visit('#{root_path}')")
+
+    assert_selector "h1", text: "What's in your kitchen?"
+    assert_no_selector "button[aria-label='Start recording']"
+    assert_no_text "doesn't save recordings"
+  end
+
   private
 
   def say(text)

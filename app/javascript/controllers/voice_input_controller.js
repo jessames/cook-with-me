@@ -4,11 +4,15 @@ const TYPES = ["audio/webm", "audio/mp4"]
 const MAX_RECORDING_MS = 60_000
 const MIC_ERROR = "Couldn't use the microphone."
 const TRANSCRIPT_ERROR = "Couldn't understand that. Please try again."
+const PROGRESS = {
+  recording: "Recording… tap the stop button when you're done.",
+  uploading: "Turning your words into text…"
+}
 
 // Records a short clip, has the server transcribe it and announces the text
 // with a "voice-input:transcribed" event. The audio is not kept.
 export default class extends Controller {
-  static targets = ["button", "status"]
+  static targets = ["button", "status", "note"]
   static values = { url: String }
 
   initialize() {
@@ -22,8 +26,16 @@ export default class extends Controller {
 
   // The chat form is replaced after each message, so new buttons keep arriving
   buttonTargetConnected(button) {
-    button.hidden = !(navigator.mediaDevices?.getUserMedia && window.MediaRecorder)
+    button.hidden = !this.supported
     this.render()
+  }
+
+  noteTargetConnected(note) {
+    note.hidden = !this.supported
+  }
+
+  get supported() {
+    return !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder)
   }
 
   toggle() {
@@ -118,9 +130,13 @@ export default class extends Controller {
     stream.getTracks().forEach((track) => track.stop())
   }
 
-  update(state, message = "") {
+  // The status line shows an error if given one, otherwise what is happening
+  update(state, error = "") {
     this.state = state
-    if (this.hasStatusTarget) this.statusTarget.textContent = message
+    if (this.hasStatusTarget) {
+      this.statusTarget.textContent = error || PROGRESS[state] || ""
+      this.statusTarget.classList.toggle("is-error", !!error)
+    }
     this.render()
   }
 
@@ -132,6 +148,9 @@ export default class extends Controller {
       button.classList.toggle("is-busy", this.state === "uploading")
       button.disabled = this.state === "uploading"
       button.setAttribute("aria-label", recording ? "Stop recording" : "Start recording")
+      const icon = button.querySelector("i")
+      icon.classList.toggle("fa-microphone", !recording)
+      icon.classList.toggle("fa-stop", recording)
     })
   }
 }
