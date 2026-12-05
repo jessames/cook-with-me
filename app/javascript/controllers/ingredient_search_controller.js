@@ -3,7 +3,7 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
   static targets = ["input", "suggestions", "selected", "emptyMessage", "mealType", "servings"]
-  static values = { ingredients: Array, reset: Boolean }
+  static values = { ingredients: Array, reset: Boolean, placeholder: String }
 
   static storageKey = "cookWithMe.home"
 
@@ -153,24 +153,26 @@ export default class extends Controller {
       const imageContainer = document.createElement("div")
       imageContainer.className = "ingredient-image-container"
 
-      if (ingredient.image_url) {
-        const image = document.createElement("img")
-        image.src = ingredient.image_url
-        image.alt = ingredient.name
-        image.className = "selected-ingredient-image"
-        image.loading = "lazy"
+      const image = document.createElement("img")
+      image.alt = ingredient.name
+      image.className = "selected-ingredient-image"
+      image.loading = "lazy"
 
-        image.onerror = () => {
-          image.remove()
-          imageContainer.innerHTML = '<i class="fa-solid fa-utensils" aria-hidden="true"></i>'
-          imageContainer.classList.add("ingredient-image-placeholder")
-        }
-
-        imageContainer.appendChild(image)
-      } else {
-        imageContainer.innerHTML = '<i class="fa-solid fa-utensils" aria-hidden="true"></i>'
-        imageContainer.classList.add("ingredient-image-placeholder")
+      // Missing or broken photos show our own illustration instead
+      const showPlaceholder = () => {
+        image.onerror = null
+        image.classList.add("selected-ingredient-image--placeholder")
+        image.src = this.placeholderValue
       }
+
+      if (ingredient.image_url) {
+        image.onerror = showPlaceholder
+        image.src = ingredient.image_url
+      } else {
+        showPlaceholder()
+      }
+
+      imageContainer.appendChild(image)
 
       // Ingredient name
       const name = document.createElement("span")
