@@ -10,7 +10,7 @@
   }.to_json %>"
 >
 
-  <%= link_to root_path, class: "recipe-back-button" do %>
+  <%= link_to root_path, class: "recipe-back-button", data: { turbo_prefetch: false } do %>
     <i class="fa-solid fa-arrow-left me-2"></i>Back to Ingredients
   <% end %>
 

@@ -35,7 +35,7 @@
       <% end %>
     <% end %>
 
-    <%= link_to root_path, class: "recipe-secondary-button recipe-forward-button" do %>
+    <%= link_to root_path, class: "recipe-secondary-button recipe-forward-button", data: { turbo_prefetch: false } do %>
       <i class="fa-solid fa-house me-2"></i>Back to Home
     <% end %>
 
