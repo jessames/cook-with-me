@@ -95,7 +95,7 @@ class SuggestionChatTest < ApplicationSystemTestCase
       close_chat
       assert_text "Adapted for you"
 
-      click_button "♡ Add to Favorites"
+      click_button "Add to Favorites"
       assert_text "Recipe added to favorites!"
       assert_text "Whisk the batter with water."
 
@@ -115,11 +115,12 @@ class SuggestionChatTest < ApplicationSystemTestCase
       start_cooking "Pancakes"
       ask "I have no pan", expect: "Bake it."
       close_chat
-      click_link "Next Step →"
+      click_link "Next Step"
       assert_text "Bake it instead."
       click_link "Finish Cooking!"
       assert_text "Recipe added to recent recipes."
 
+      visit recipes_path
       click_link "Pancakes"
       assert_text "Adapted for you"
       assert_text "Bake it instead."
