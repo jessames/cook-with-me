@@ -60,11 +60,12 @@
 
     </div>
 
-    <div class="text-center mt-4">
+    <div class="text-center mt-5">
       <% if @more %>
-        <%= link_to "↻ Show me other recipes",
-            results_recipes_path(ingredients: params[:ingredients], meal_type: @meal_type, set: @set + 1),
-            class: "recipe-secondary-button" %>
+        <%= link_to results_recipes_path(ingredients: params[:ingredients], meal_type: @meal_type, set: @set + 1),
+            class: "recipe-secondary-button recipe-forward-button w-100" do %>
+          <i class="fa-solid fa-rotate me-2" aria-hidden="true"></i>Show me other recipes
+        <% end %>
       <% else %>
         <p>That's all the recipes for these ingredients. Try adding a few more.</p>
         <% if @set > 1 %>
