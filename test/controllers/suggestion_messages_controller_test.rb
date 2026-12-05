@@ -2,6 +2,7 @@ require "test_helper"
 
 class SuggestionMessagesControllerTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
+  include Turbo::Broadcastable::TestHelper
 
   setup do
     @egg, @milk = %w[egg milk].map { |name| Ingredient.create!(name:) }
@@ -26,7 +27,7 @@ class SuggestionMessagesControllerTest < ActionDispatch::IntegrationTest
   def with_failing_llm
     original = RubyLLM.method(:chat)
     RubyLLM.define_singleton_method(:chat) { |*, **| raise RubyLLM::Error }
-    yield
+    perform_enqueued_jobs { yield }
   ensure
     RubyLLM.define_singleton_method(:chat, original)
   end
@@ -41,7 +42,7 @@ class SuggestionMessagesControllerTest < ActionDispatch::IntegrationTest
     fake.define_singleton_method(:ask) { |*| Struct.new(:content).new("ok") }
     original = RubyLLM.method(:chat)
     RubyLLM.define_singleton_method(:chat) { |*, **| fake }
-    yield
+    perform_enqueued_jobs { yield }
     prompt
   ensure
     RubyLLM.define_singleton_method(:chat, original)
@@ -153,7 +154,23 @@ class SuggestionMessagesControllerTest < ActionDispatch::IntegrationTest
       post suggestion_chat_messages_path(SuggestionChat.last), params: { message: { content: "hi" } }, as: :turbo_stream
     end
     assert_response :success
-    assert_match(/couldn't answer/, Message.last.content)
+    assert_match(/couldn't answer/, Message.where(role: "assistant").last.content)
+  end
+
+  test "the reply is saved and streamed in after the request returns" do
+    search [@egg]
+    chat = SuggestionChat.last
+    broadcasts = capture_turbo_stream_broadcasts([chat, :chat]) do
+      capturing_prompt do
+        post suggestion_chat_messages_path(chat), params: { message: { content: "hi" } }, as: :turbo_stream
+      end
+    end
+    assert_select "turbo-stream[action=append][target=messages] template", text: /hi/
+    assert_select "turbo-stream template", text: /\bok\b/, count: 0
+
+    assert_equal "ok", chat.messages.where(role: "assistant").last.content
+    reply = broadcasts.find { |stream| stream["action"] == "append" && stream["target"] == "messages" }
+    assert_includes reply.at_css("template").inner_html, "ok"
   end
 
   test "a message needs a conversation or a cooking session" do

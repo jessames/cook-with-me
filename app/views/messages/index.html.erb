@@ -1,4 +1,5 @@
 <%= turbo_frame_tag "cook_chat_frame" do %>
+  <%= turbo_stream_from @chat_owner, :chat %>
   <div class="chat-panel d-flex flex-column h-100"
        data-controller="chat"
        data-action="turbo:submit-start->chat#sending
@@ -29,11 +30,11 @@
 
     <!-- Temporary bubbles shown while a message is being sent -->
     <template data-chat-target="pendingTemplate">
-      <div class="d-flex justify-content-end mb-3" data-chat-pending>
+      <div class="d-flex justify-content-end mb-3" data-chat-pending="user">
         <div class="chat-user-message rounded-4 p-3" data-chat-pending-text></div>
       </div>
 
-      <div class="d-flex justify-content-start mb-3" data-chat-pending>
+      <div class="d-flex justify-content-start mb-3" data-chat-pending="thinking">
         <div class="chat-assistant-message rounded-4 p-3 text-start" role="status">
           <strong><i class="fa-solid fa-wand-magic-sparkles me-1" aria-hidden="true"></i>Cooking Cat</strong>
           <div class="mt-2">Cooking Cat is thinking…</div>
