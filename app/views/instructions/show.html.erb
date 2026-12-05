@@ -4,7 +4,8 @@
 
     <%# The search is passed along so the recipe page can link back to the suggestions %>
     <% chat = @cook_session.suggestion_chat %>
-    <%= link_to recipe_path(@recipe, ingredients: chat&.ingredient_ids, meal_type: chat&.meal_type, from: from_param),
+    <%= link_to recipe_path(@recipe, ingredients: chat&.ingredient_ids, meal_type: chat&.meal_type, from: from_param,
+                    cook_session_id: @cook_session.id, cooking_step: @instruction.id),
         class: "recipe-back-button" do %>
       <i class="fa-solid fa-arrow-left me-2"></i>Back to Recipe Page
     <% end %>

@@ -1,8 +1,26 @@
 
 import { Controller } from "@hotwired/stimulus"
 
+// Words in a spoken list that aren't ingredients. Only words that matched no
+// ingredient are checked against these.
+const FILLERS = new Set([
+  "i", "i've", "i'm", "got", "have", "a", "an", "the", "some", "and", "also",
+  "of", "my", "there", "is", "are", "add", "please", "plus", "with",
+  "um", "uh", "okay", "ok", "so", "thank", "thanks", "you", "don't", "any",
+  "in", "fridge", "freezer", "cupboard", "pantry", "kitchen", "leftover", "leftovers",
+  "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+  "eleven", "twelve", "dozen", "half", "quarter", "few", "couple", "bit", "lot",
+  "g", "kg", "ml", "l", "gram", "grams", "kilo", "kilos", "litre", "litres", "liter", "liters",
+  "cup", "cups", "tbsp", "tsp", "tablespoon", "tablespoons", "teaspoon", "teaspoons",
+  "oz", "ounce", "ounces", "lb", "lbs", "pound", "pounds",
+  "can", "cans", "tin", "tins", "pack", "packs", "packet", "packets", "bag", "bags", "jar", "jars"
+])
+
+// Digits, with or without a unit: "2", "1.5kg", "1/2"
+const QUANTITY = /^\d+([.,/]\d+)?(g|kg|ml|l|oz|lb|lbs)?$/
+
 export default class extends Controller {
-  static targets = ["input", "suggestions", "selected", "emptyMessage", "mealType", "servings"]
+  static targets = ["input", "suggestions", "selected", "emptyMessage", "mealType", "servings", "heard"]
   static values = { ingredients: Array, reset: Boolean, placeholder: String }
 
   static storageKey = "cookWithMe.home"
@@ -78,6 +96,8 @@ export default class extends Controller {
   }
 
   search() {
+    this.heardTarget.textContent = ""
+
     const query = this.inputTarget.value.trim().toLowerCase()
     this.suggestionsTarget.innerHTML = ""
 
@@ -129,6 +149,80 @@ export default class extends Controller {
 
     this.renderSelected()
     this.save()
+  }
+
+  // Adds every ingredient named in a voice transcript and lists what wasn't found
+  addFromSpeech({ detail: { text } }) {
+    const { found, unknown } = this.matchSpeech(text)
+
+    found.forEach(ingredient => {
+      if (!this.selectedIngredients.some(item => item.id === ingredient.id)) {
+        this.selectedIngredients.push(ingredient)
+      }
+    })
+    this.heardTarget.textContent = this.heardMessage(found, unknown)
+
+    this.renderSelected()
+    this.save()
+  }
+
+  heardMessage(found, unknown) {
+    if (unknown.length) return `Not found: ${[...new Set(unknown)].join(", ")}`
+
+    return found.length ? "" : "Nothing recognised. Please try again."
+  }
+
+  // Takes the longest ingredient name at each word, never across punctuation
+  matchSpeech(text) {
+    const byName = new Map(this.ingredientsValue.map(item => [item.name.toLowerCase(), item]))
+    const longest = Math.max(1, ...[...byName.keys()].map(name => name.split(" ").length))
+    const found = []
+    const unknown = []
+
+    text.toLowerCase().replaceAll("\u2019", "'").split(/[;!?]|(?<!\d)[.,]|[.,](?!\d)/).forEach(segment => {
+      const words = segment.split(/\s+/).filter(Boolean)
+      let missed = []
+      const flush = () => {
+        if (missed.length) unknown.push(missed.join(" "))
+        missed = []
+      }
+
+      for (let start = 0; start < words.length;) {
+        let size = Math.min(longest, words.length - start)
+        let match
+
+        for (; size > 0 && !match; size--) {
+          const phrase = words.slice(start, start + size).join(" ")
+          match = this.nameForms(phrase).map(form => byName.get(form)).find(Boolean)
+          if (match) break
+        }
+
+        if (match) {
+          flush()
+          found.push(match)
+          start += size
+        } else {
+          FILLERS.has(words[start]) || QUANTITY.test(words[start]) ? flush() : missed.push(words[start])
+          start += 1
+        }
+      }
+      flush()
+    })
+
+    return { found, unknown }
+  }
+
+  // The phrase as said, then with its last word made singular or plural
+  nameForms(phrase) {
+    return [
+      phrase,
+      `${phrase}s`,
+      `${phrase}es`,
+      phrase.replace(/s$/, ""),
+      phrase.replace(/es$/, ""),
+      phrase.replace(/ies$/, "y"),
+      phrase.replace(/y$/, "ies")
+    ]
   }
 
   removeIngredient(event) {

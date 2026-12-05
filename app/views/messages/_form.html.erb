@@ -15,7 +15,17 @@
       class: "form-control form-control-lg",
       placeholder: "Ask Cooking Cat anything...",
       required: true,
-      autocomplete: "off" %>
+      autocomplete: "off",
+      data: { chat_target: "input" } %>
+
+  <button type="button"
+          class="recipes-submit-button voice-button"
+          aria-label="Start recording"
+          data-voice-input-target="button"
+          data-action="voice-input#toggle"
+          hidden>
+    <i class="fa-solid fa-microphone" aria-hidden="true"></i>
+  </button>
 
   <%= f.button type: "submit",
       class: "recipes-submit-button chat-send-button" do %>

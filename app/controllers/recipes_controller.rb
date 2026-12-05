@@ -25,6 +25,11 @@ class RecipesController < ApplicationController
     @recipe = Recipe.find(params[:id])
     @suggestion_chat = search_chat
     @adaptations = adapted_source_for(@recipe)
+    @cooking_session = cooking_session_for(@recipe)
+    return unless @cooking_session
+
+    @cooking_step = @recipe.instructions.find_by(id: params[:cooking_step]) ||
+                    @recipe.instructions.order(:instruction_number, :id).first
   end
 
   # Shown after finishing a cook session; only for recipes the user has cooked.

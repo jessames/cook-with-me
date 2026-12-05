@@ -212,6 +212,16 @@ h2 {
   }
 }
 
+.ingredient-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .voice-button {
+    height: 60px;
+  }
+}
+
 // ==========================================
 // Ingredient autocomplete
 // ==========================================
@@ -1261,6 +1271,39 @@ h2 {
     .chat-send-spinner {
       display: inline-block;
     }
+  }
+}
+
+.speech-toggle {
+  border: 1px solid #002d1c;
+  border-radius: 8px;
+  color: #002d1c;
+
+  &[aria-pressed="true"] {
+    background-color: #002d1c;
+    color: white;
+  }
+}
+
+.voice-button {
+  width: 48px;
+  min-width: 48px;
+  padding: 10px;
+  flex-shrink: 0;
+  border-radius: 8px;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &.is-recording,
+  &.is-recording:hover {
+    background-color: #b3261e;
+  }
+
+  &.is-busy {
+    opacity: 0.55;
+    cursor: wait;
   }
 }
 

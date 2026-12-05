@@ -22,7 +22,6 @@ class CookChatTest < ApplicationSystemTestCase
       assert_selector "[data-chat-pending]", text: "can I use oil?"
       assert_selector "[data-chat-pending]", text: "Cooking Cat is thinking…"
       assert_no_text "What can I help you with?"
-      assert_selector ".chat-send-button:disabled .chat-send-spinner", visible: true
       assert_selector "input#message_content[readonly]"
 
       find("input#message_content").send_keys(:enter)
@@ -31,9 +30,29 @@ class CookChatTest < ApplicationSystemTestCase
       assert_selector "[data-message-role='assistant']", text: "Use oil."
       assert_no_selector "[data-chat-pending]"
       assert_selector "[data-message-role='user']", count: 1
-      assert_selector ".chat-send-button:not(:disabled)"
-      assert_no_selector ".chat-send-spinner", visible: true
+      assert_field "message_content", readonly: false
       assert_equal 2, Message.count
+    end
+  end
+
+  test "send does nothing while a reply is still on its way" do
+    gate = Queue.new
+    with_fake_llm(gate: gate) do
+      open_chat
+      send_message "first"
+      assert_selector "[data-message-role='user']", text: "first"
+      assert_selector "[data-chat-pending='thinking']"
+      assert_field "message_content", with: "", readonly: true
+
+      find(".chat-send-button").click
+      find("input#message_content").send_keys(:enter)
+      assert_no_text "Couldn't send your message", wait: 1
+      assert_equal 2, Message.count
+
+      gate.push(true)
+      assert_selector "[data-streaming='false']", text: "Use oil."
+      send_message "second"
+      assert_selector "[data-message-role='user']", text: "second"
     end
   end
 
@@ -52,7 +71,7 @@ class CookChatTest < ApplicationSystemTestCase
 
   test "server error removes temporary bubbles and keeps the text for retry" do
     Capybara.raise_server_errors = false
-    with_fake_llm(error: RuntimeError.new("llm down")) do
+    with_failing_send do
       open_chat
       send_message "help"
 
@@ -142,9 +161,14 @@ class CookChatTest < ApplicationSystemTestCase
       assert_text "Melt the butter."
       click_button "Ask Cooking Cat"
 
-      assert_selector "#cookChatModal.show .chat-send-button:not(:disabled)"
-      assert_field "message_content", readonly: false
+      # The reply is still being written, so the input stays locked until it arrives
+      assert_selector "[data-streaming='true']"
+      assert_field "message_content", readonly: true
       assert_no_selector "[data-chat-pending]"
+
+      gate.push(true)
+      assert_selector "[data-streaming='false']", text: "Use oil."
+      assert_field "message_content", readonly: false
     end
   end
 

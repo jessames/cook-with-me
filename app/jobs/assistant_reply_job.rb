@@ -75,9 +75,9 @@ class AssistantReplyJob < ApplicationJob
       instruction = @user_message.instruction
       Turbo::StreamsChannel.broadcast_update_to(stream, target: "instruction_content",
                                                         html: ERB::Util.html_escape(@owner.text_for(instruction)))
-    else
-      broadcast_recipe_panels
     end
+    # While cooking, these only exist on the recipe page opened mid-cook
+    broadcast_recipe_panels
   end
 
   def broadcast_recipe_panels

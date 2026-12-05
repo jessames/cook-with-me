@@ -6,6 +6,8 @@ require "rails/all"
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
 
+require_relative "../lib/upload_size_limit"
+
 module CookWithMe
   class Application < Rails::Application
     config.generators do |generate|
@@ -19,7 +21,10 @@ module CookWithMe
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.
-    config.autoload_lib(ignore: %w[assets tasks])
+    config.autoload_lib(ignore: %w[assets tasks upload_size_limit.rb])
+
+    # Before MethodOverride, the first middleware that reads form bodies
+    config.middleware.insert_before Rack::MethodOverride, UploadSizeLimit
 
     # Configuration for the application, engines, and railties goes here.
     #
