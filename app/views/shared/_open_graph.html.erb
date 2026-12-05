@@ -1,0 +1,6 @@
+<%# Share cards on social media (Open Graph). The image and URL must be absolute. %>
+<meta property="og:title" content="<%= content_for(:title) || "Cook With Me" %>">
+<meta property="og:description" content="Discover delicious recipes using ingredients you already have.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="<%= request.base_url + request.path %>">
+<meta property="og:image" content="<%= image_url("og-image.png") %>">
