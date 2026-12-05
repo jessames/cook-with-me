@@ -35,24 +35,25 @@ module CookingAssistant
 
   private
 
-  # Replies to @message, given the earlier messages of the conversation.
-  def ask_cat(conversation:, system_prompt:, tools: [])
+  # Replies to +message+, given the earlier messages of the conversation. A block
+  # receives each piece of the reply as it is written.
+  def ask_cat(message:, conversation:, system_prompt:, tools: [], &on_text)
     chat = RubyLLM.chat
-    add_history(chat, conversation)
+    add_history(chat, conversation, message)
     chat.with_tools(*tools) if tools.any?
-    chat.with_instructions(system_prompt).ask(@message.content).content
+    chat.with_instructions(system_prompt).ask(message.content) { |chunk| on_text&.call(chunk.content.to_s) }.content
   rescue RubyLLM::Error => e
     Rails.logger.error("Cooking assistant failed: #{e.class}: #{e.message}")
     APOLOGY
   end
 
-  def add_history(chat, conversation)
-    earlier = conversation.where.not(id: @message.id).order(:created_at).last(HISTORY_LIMIT)
+  def add_history(chat, conversation, message)
+    earlier = conversation.where.not(id: message.id).order(:created_at).last(HISTORY_LIMIT)
 
-    earlier.each do |message|
-      next if message.content.blank?
+    earlier.each do |earlier_message|
+      next if earlier_message.content.blank?
 
-      chat.add_message(role: message.role.to_sym, content: message.content)
+      chat.add_message(role: earlier_message.role.to_sym, content: earlier_message.content)
     end
   end
 end

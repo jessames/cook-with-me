@@ -2,21 +2,28 @@ import { Controller } from "@hotwired/stimulus"
 
 // Gives feedback while a Cooking Cat message is being sent: the message and a
 // "thinking" bubble appear right away and are swapped out for the real ones.
+// The reply is then streamed into the chat (see AssistantReplyJob); the input
+// stays locked until it is complete.
 export default class extends Controller {
   static targets = ["messages", "emptyState", "pendingTemplate", "error"]
 
   connect() {
     this.observer = new MutationObserver((mutations) => {
-      const reply = mutations.flatMap((m) => [...m.addedNodes])
-        .find((node) => node.dataset?.messageRole === "assistant")
-      if (reply) this.replyArrived(reply)
+      const added = mutations.filter((m) => m.target === this.messagesTarget)
+        .flatMap((m) => [...m.addedNodes])
+      const reply = added.find((node) => node.dataset?.messageRole === "assistant")
+      if (added.some((node) => node.dataset?.messageRole === "user")) this.messageSaved()
+      if (reply && this.pending("thinking")) this.replyArrived(reply)
+      this.syncInput()
     })
-    this.observer.observe(this.messagesTarget, { childList: true })
+    this.observer.observe(this.element, { childList: true, subtree: true })
     this.scrollToBottom()
+    this.syncInput()
   }
 
   disconnect() {
     this.observer.disconnect()
+    clearTimeout(this.timeout)
   }
 
   sending(event) {
@@ -29,6 +36,9 @@ export default class extends Controller {
     this.messagesTarget.append(pending)
     input.readOnly = true
     this.scrollToBottom()
+    // Gives up if no reply ever starts, e.g. the job could not run
+    clearTimeout(this.timeout)
+    this.timeout = setTimeout(() => this.timedOut(), 120000)
   }
 
   // Stops Turbo from replacing the chat with an error page or the sign-in page
@@ -39,8 +49,36 @@ export default class extends Controller {
 
   finished(event) {
     const { success, fetchResponse } = event.detail
-    this.inputFor(event.target).readOnly = false
     if (!success || (fetchResponse && this.rejected(fetchResponse))) this.failed()
+    this.syncInput()
+  }
+
+  // The saved message replaces the temporary one; the "thinking" bubble stays
+  // (below it) until the reply starts.
+  messageSaved() {
+    const thinking = this.pending("thinking")
+    this.pending("user")?.remove()
+    if (thinking) this.messagesTarget.append(thinking)
+  }
+
+  timedOut() {
+    if (this.waiting()) this.failed()
+    this.syncInput()
+  }
+
+  // Waiting for the reply to start or finish
+  waiting() {
+    return !!(this.pending("thinking") || this.messagesTarget.querySelector("[data-streaming='true']"))
+  }
+
+  // Keeps the input locked while a reply is on its way, including on a new form
+  syncInput() {
+    const locked = this.waiting()
+    this.element.querySelectorAll("[name='message[content]']").forEach((input) => input.readOnly = locked)
+  }
+
+  pending(kind) {
+    return this.messagesTarget.querySelector(`[data-chat-pending='${kind}']`)
   }
 
   // Turbo caches the page when navigating away. Undo the sending state so that
@@ -60,6 +98,7 @@ export default class extends Controller {
   failed() {
     this.clearPending()
     this.errorTarget.classList.remove("d-none")
+    this.syncInput()
   }
 
   clearPending() {
@@ -76,6 +115,7 @@ export default class extends Controller {
   // Scrolls to the start of the reply so long answers are read from the top
   replyArrived(reply) {
     this.removePending()
+    clearTimeout(this.timeout)
     this.messagesTarget.scrollTop +=
       reply.getBoundingClientRect().top - this.messagesTarget.getBoundingClientRect().top
   }

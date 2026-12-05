@@ -10,7 +10,17 @@ class Message < ApplicationRecord
     in: %w[user assistant]
   }
 
-  validates :content, presence: true
+  # An assistant reply is saved empty and filled in as it is written.
+  validates :content, presence: true, unless: :assistant?
+
+  # How long an empty reply counts as still being written.
+  STREAMING_WINDOW = 3.minutes
+
+  def assistant? = role == "assistant"
+
+  def streaming?
+    assistant? && content.blank? && created_at > STREAMING_WINDOW.ago
+  end
 
   def proposed_change?
     proposed_change.present?

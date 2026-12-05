@@ -1,7 +1,5 @@
 # Cooking Cat while the user is still choosing between suggested recipes.
 class SuggestionMessagesController < ApplicationController
-  include CookingAssistant
-
   SYSTEM_PROMPT = <<~PROMPT
     You are a helpful cooking assistant.
 
@@ -54,7 +52,8 @@ class SuggestionMessagesController < ApplicationController
     @message.role = "user"
     return head :unprocessable_entity unless @message.save
 
-    @assistant_message = @suggestion_chat.messages.create!(role: "assistant", content: reply)
+    @assistant_message = @suggestion_chat.messages.create!(role: "assistant")
+    AssistantReplyJob.perform_later(@assistant_message, user_message: @message, system_prompt:, recipe: @recipe)
     render "messages/create"
   end
 
@@ -67,14 +66,6 @@ class SuggestionMessagesController < ApplicationController
     @recipe = Recipe.find_by(id: params[:recipe_id])
     # Which set of suggestions is on screen (see RecipeMatcher).
     @set = current_set
-  end
-
-  def reply
-    tool = InstructionUpdateTool.new(recipe: @recipe, adaptations: @suggestion_chat) if @recipe
-    ask_cat(conversation: @suggestion_chat.messages, system_prompt:, tools: [tool].compact)
-  ensure
-    # Set even on failure: the tool may have saved before a later request failed.
-    @recipe_updated = tool&.updated?
   end
 
   def system_prompt
