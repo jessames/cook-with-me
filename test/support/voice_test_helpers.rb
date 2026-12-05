@@ -1,5 +1,12 @@
 # Stands in for the microphone and for RubyLLM.transcribe in browser tests.
 module VoiceTestHelpers
+  # The test driver only clears cookies, so the saved toggle and picks would leak between tests.
+  # Runs before Capybara leaves the page, while its storage is still reachable.
+  def before_teardown
+    page.execute_script("localStorage.clear(); sessionStorage.clear()")
+    super
+  end
+
   # Call after the page has loaded; Turbo visits keep the fake, full reloads drop it.
   def fake_microphone(denied: false, pending: false)
     page.execute_script(<<~JS, denied, pending)
@@ -24,6 +31,24 @@ module VoiceTestHelpers
         }
       }
     JS
+  end
+
+  # Records what would be read aloud. Call after the page has loaded.
+  def fake_speech
+    page.execute_script(<<~JS)
+      window.spoken = []
+      window.speechCancels = 0
+      window.speechSynthesis.speak = (utterance) => { if (utterance.text) window.spoken.push(utterance.text) }
+      window.speechSynthesis.cancel = () => window.speechCancels++
+    JS
+  end
+
+  def spoken
+    page.evaluate_script("window.spoken.join(' ')")
+  end
+
+  def speech_cancels
+    page.evaluate_script("window.speechCancels")
   end
 
   # Pass a Queue as +gate+ to hold the transcript until something is pushed.

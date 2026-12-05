@@ -1,6 +1,6 @@
 <%= turbo_frame_tag "cook_chat_frame" do %>
   <div class="chat-panel d-flex flex-column h-100"
-       data-controller="chat voice-input"
+       data-controller="chat voice-input speech"
        data-voice-input-url-value="<%= transcriptions_path %>"
        data-action="turbo:submit-start->chat#sending
                     turbo:before-fetch-response->chat#responded
@@ -9,10 +9,26 @@
                     turbo:before-cache@document->chat#reset
                     turbo:before-cache@document->voice-input#cancel
                     hide.bs.modal@document->voice-input#cancel
-                    voice-input:transcribed->chat#dictated">
+                    voice-input:transcribed->chat#dictated
+                    click->speech#prime
+                    hide.bs.modal@document->speech#stop
+                    turbo:before-cache@document->speech#stop
+                    voice-input:recording->speech#stop">
+
+    <div class="text-end border-bottom px-3 py-2">
+      <button type="button"
+              class="btn btn-sm speech-toggle"
+              aria-label="Read replies aloud"
+              aria-pressed="false"
+              data-speech-target="toggle"
+              data-action="speech#toggle"
+              hidden>
+        <i class="fa-solid fa-volume-xmark me-1" aria-hidden="true"></i>Read replies aloud
+      </button>
+    </div>
 
     <!-- MESSAGE HISTORY -->
-    <div id="messages" class="flex-grow-1 overflow-auto p-3" data-chat-target="messages">
+    <div id="messages" class="flex-grow-1 overflow-auto p-3" data-chat-target="messages" data-speech-target="messages">
 
       <% if @messages.any? %>
         <%= render partial: "messages/message",

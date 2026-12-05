@@ -150,7 +150,84 @@ class VoiceChatTest < ApplicationSystemTestCase
     end
   end
 
+  test "replies are silent by default" do
+    open_speaking_chat
+    assert_selector "#{TOGGLE}[aria-pressed='false']"
+    ask_cat_aloud "hi", reply: "Use oil."
+
+    assert_equal "", spoken
+  end
+
+  test "switching on reads new replies but not history" do
+    Message.create!(cook_session: @cook_session, instruction: @instruction, role: "assistant", content: "Old news.")
+    open_speaking_chat
+    find(TOGGLE).click
+    ask_cat_aloud "hi", reply: "**Use** oil.\n\n- Warm it first."
+
+    assert_eventually { spoken.include?("Warm it first.") }
+    assert_includes spoken, "Use oil."
+    assert_not_includes spoken, "Old news"
+    assert_not_includes spoken, "**"
+  end
+
+  test "the choice is remembered" do
+    open_speaking_chat
+    find(TOGGLE).click
+    open_speaking_chat
+
+    assert_selector "#{TOGGLE}[aria-pressed='true']"
+  end
+
+  test "switching off, closing the chat or recording stops speech" do
+    open_speaking_chat
+    find(TOGGLE).click
+
+    assert_stops_speech { find(TOGGLE).click }
+    find(TOGGLE).click
+    assert_stops_speech { dictate_silently }
+    assert_stops_speech { close_chat }
+  end
+
+  test "a reply arriving after the chat is closed is not read" do
+    open_speaking_chat
+    find(TOGGLE).click
+    gate = Queue.new
+    with_fake_llm(gate:) do
+      send_message "hi"
+      close_chat
+      gate.push(true)
+
+      assert_selector "[data-message-role='assistant']", visible: :all
+      assert_equal "", spoken
+    end
+  end
+
   private
+
+  TOGGLE = "button[aria-label='Read replies aloud']".freeze
+
+  def open_speaking_chat
+    open_voice_chat
+    fake_speech
+  end
+
+  def ask_cat_aloud(text, reply:)
+    with_fake_llm(reply:) do
+      send_message text
+      assert_selector "[data-message-role='assistant']", text: "oil"
+    end
+  end
+
+  def dictate_silently
+    start_recording
+    assert_selector "button[aria-label='Stop recording']"
+  end
+
+  def assert_stops_speech
+    before = speech_cancels
+    yield
+    assert_eventually { speech_cancels > before }
+  end
 
   def substitution
     { situation: "No butter", revised_steps: [{ step_number: 1, content: "Heat the oil." }],

@@ -1263,6 +1263,17 @@ h2 {
   }
 }
 
+.speech-toggle {
+  border: 1px solid #002d1c;
+  border-radius: 8px;
+  color: #002d1c;
+
+  &[aria-pressed="true"] {
+    background-color: #002d1c;
+    color: white;
+  }
+}
+
 .voice-button {
   width: 48px;
   min-width: 48px;
