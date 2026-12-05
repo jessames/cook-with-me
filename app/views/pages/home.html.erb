@@ -11,6 +11,7 @@
         data-controller="ingredient-search"
         data-ingredient-search-ingredients-value="<%= @ingredients.as_json(only: [:id, :name, :image_url]).to_json %>"
         data-ingredient-search-reset-value="<%= @reset_picker %>"
+        data-ingredient-search-placeholder-value="<%= asset_path("ingredient-placeholder.png") %>"
       >
 
         <!-- Search -->

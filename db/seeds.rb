@@ -87,5 +87,7 @@ ActiveRecord::Base.transaction do
 
   SimpleRecipeImportService.new.call
 
+  puts "Fixed ingredient photo links: #{IngredientImageFixes.sync!}"
+
   puts "Total recipes in database: #{Recipe.count}"
 end
