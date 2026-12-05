@@ -50,6 +50,8 @@ export default class extends Controller {
   speak(reply) {
     const modal = this.element.closest(".modal")
     if (!this.enabled || (modal && !modal.classList.contains("show"))) return
+    // Speaking now would be picked up by the open mic
+    if (this.element.querySelector(".voice-button.is-recording")) return
 
     this.stop()
     const text = reply.querySelector(".chat-markdown")?.textContent ?? ""

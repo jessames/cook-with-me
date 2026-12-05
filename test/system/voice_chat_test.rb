@@ -48,6 +48,60 @@ class VoiceChatTest < ApplicationSystemTestCase
     assert_field "message_content", with: "", readonly: true
   end
 
+  test "words dictated while a message is sending are added once it is sent" do
+    open_voice_chat
+    gate = Queue.new
+    with_fake_llm(gate:) do
+      send_message "first"
+      assert_selector "[data-chat-pending]", count: 2
+      with_fake_transcription("and then?") do
+        dictate
+        assert_selector "button[aria-label='Start recording']:not(:disabled)"
+        assert_field "message_content", with: "first", readonly: true
+        gate.push(true)
+
+        assert_selector "[data-message-role='assistant']"
+        assert_field "message_content", with: "and then?", readonly: false
+      end
+    end
+    assert_equal 2, Message.count
+  end
+
+  test "words dictated during a failed send are added to the kept text" do
+    Capybara.raise_server_errors = false
+    open_voice_chat
+    gate = Queue.new
+    with_fake_llm(gate:, error: RuntimeError.new("llm down")) do
+      send_message "first"
+      assert_selector "[data-chat-pending]", count: 2
+      with_fake_transcription("and then?") do
+        dictate
+        assert_selector "button[aria-label='Start recording']:not(:disabled)"
+        gate.push(true)
+
+        assert_text "Couldn't send your message."
+        assert_field "message_content", with: "first and then?", readonly: false
+      end
+    end
+    page.server.reset_error! # the simulated failure, or it is raised during cleanup
+  ensure
+    Capybara.raise_server_errors = true
+  end
+
+  test "a reply arriving while recording is not read into the mic" do
+    open_speaking_chat
+    find(TOGGLE).click
+    gate = Queue.new
+    with_fake_llm(gate:) do
+      send_message "hi"
+      dictate_silently
+      gate.push(true)
+
+      assert_selector "[data-message-role='assistant']"
+      assert_equal "", spoken
+    end
+  end
+
   test "closing the chat releases the mic and drops the transcript" do
     open_voice_chat
     gate = Queue.new
