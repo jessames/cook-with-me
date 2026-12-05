@@ -5,12 +5,14 @@
     </div>
   </div>
 
-<% elsif message.role == "assistant" %>
-  <div class="d-flex justify-content-start mb-3" data-message-role="assistant">
+<% elsif message.assistant? && (message.content.present? || message.streaming?) %>
+  <% streaming = local_assigns.fetch(:streaming) { message.streaming? } %>
+  <div id="<%= dom_id(message) %>" class="d-flex justify-content-start mb-3"
+       data-message-role="assistant" data-streaming="<%= streaming %>">
     <div class="chat-assistant-message rounded-4 p-3 text-start">
       <strong><i class="fa-solid fa-wand-magic-sparkles me-1" aria-hidden="true"></i>Cooking Cat</strong>
-      <div class="mt-2 chat-markdown">
-        <%= render_markdown(message.content) %>
+      <div id="<%= dom_id(message, :content) %>" class="mt-2 chat-markdown">
+        <%= message.content.blank? ? "Cooking Cat is thinking…" : render_markdown(message.content) %>
       </div>
     </div>
   </div>
