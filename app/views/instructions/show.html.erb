@@ -12,7 +12,9 @@
 
     <%= button_to work_session_path,
         method: :delete,
-        form: { data: { turbo_confirm: "End this session and start over? Your chat and any adapted steps will be cleared." } },
+        form: { data: { turbo_confirm: "Your chat and any adapted steps will be cleared, and you'll start over from the ingredients.",
+                        turbo_confirm_title: "End this session?", turbo_confirm_button: "End session",
+                        turbo_confirm_cancel: "Keep cooking" } },
         class: "recipe-secondary-button end-session-button" do %>
       <i class="fa-solid fa-xmark me-2"></i>End Session
     <% end %>

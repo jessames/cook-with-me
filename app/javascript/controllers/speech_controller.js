@@ -17,7 +17,8 @@ export default class extends Controller {
     // Only messages added from now on, so history is never read
     this.observer = new MutationObserver((mutations) => {
       mutations.flatMap((mutation) => [...mutation.addedNodes])
-        .filter((node) => node.dataset?.messageRole === "assistant")
+        // A reply still being streamed is skipped; its finished version replaces it
+        .filter((node) => node.dataset?.messageRole === "assistant" && node.dataset.streaming !== "true")
         .forEach((reply) => this.speak(reply))
     })
     this.observer.observe(this.messagesTarget, { childList: true })

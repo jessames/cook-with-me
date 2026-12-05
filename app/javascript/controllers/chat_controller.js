@@ -2,25 +2,32 @@ import { Controller } from "@hotwired/stimulus"
 
 // Gives feedback while a Cooking Cat message is being sent: the message and a
 // "thinking" bubble appear right away and are swapped out for the real ones.
+// The reply is then streamed into the chat (see AssistantReplyJob); the input
+// stays locked until it is complete.
 export default class extends Controller {
   static targets = ["messages", "emptyState", "pendingTemplate", "error", "input"]
 
   connect() {
     this.observer = new MutationObserver((mutations) => {
-      const reply = mutations.flatMap((m) => [...m.addedNodes])
-        .find((node) => node.dataset?.messageRole === "assistant")
-      if (reply) this.replyArrived(reply)
+      const added = mutations.filter((m) => m.target === this.messagesTarget)
+        .flatMap((m) => [...m.addedNodes])
+      const reply = added.find((node) => node.dataset?.messageRole === "assistant")
+      if (added.some((node) => node.dataset?.messageRole === "user")) this.messageSaved()
+      if (reply && this.pending("thinking")) this.replyArrived(reply)
+      this.syncInput()
     })
-    this.observer.observe(this.messagesTarget, { childList: true })
+    this.observer.observe(this.element, { childList: true, subtree: true })
     this.scrollToBottom()
+    this.syncInput()
   }
 
   disconnect() {
     this.observer.disconnect()
+    clearTimeout(this.timeout)
   }
 
   // Adds dictated text to the input for the cook to check before sending.
-  // While a message is sending, the text is held until the input is free again.
+  // While a reply is on its way, the text is held until the input is free again.
   dictated({ detail: { text } }) {
     const input = this.hasInputTarget && this.inputTarget
     if (!input || input.readOnly) {
@@ -32,15 +39,16 @@ export default class extends Controller {
     input.focus()
   }
 
-  // A sent message brings a new form with a fresh input
-  inputTargetConnected(input) {
-    if (!input.readOnly) this.addHeld()
-  }
-
   addHeld() {
     const text = this.held
     this.held = null
     if (text) this.dictated({ detail: { text } })
+  }
+
+  // The locked input is empty and skips the browser's "required" check, so a
+  // submit while a reply is on its way would post a blank message
+  guard(event) {
+    if (this.waiting()) event.preventDefault()
   }
 
   sending(event) {
@@ -53,6 +61,9 @@ export default class extends Controller {
     this.messagesTarget.append(pending)
     input.readOnly = true
     this.scrollToBottom()
+    // Gives up if no reply ever starts, e.g. the job could not run
+    clearTimeout(this.timeout)
+    this.timeout = setTimeout(() => this.timedOut(), 120000)
   }
 
   // Stops Turbo from replacing the chat with an error page or the sign-in page
@@ -63,11 +74,37 @@ export default class extends Controller {
 
   finished(event) {
     const { success, fetchResponse } = event.detail
-    this.inputFor(event.target).readOnly = false
-    if (!success || (fetchResponse && this.rejected(fetchResponse))) {
-      this.failed()
-      this.addHeld() // the form stays, so no new input will connect
-    }
+    if (!success || (fetchResponse && this.rejected(fetchResponse))) this.failed()
+    this.syncInput()
+  }
+
+  // The saved message replaces the temporary one; the "thinking" bubble stays
+  // (below it) until the reply starts.
+  messageSaved() {
+    const thinking = this.pending("thinking")
+    this.pending("user")?.remove()
+    if (thinking) this.messagesTarget.append(thinking)
+  }
+
+  timedOut() {
+    if (this.waiting()) this.failed()
+    this.syncInput()
+  }
+
+  // Waiting for the reply to start or finish
+  waiting() {
+    return !!(this.pending("thinking") || this.messagesTarget.querySelector("[data-streaming='true']"))
+  }
+
+  // Keeps the input locked while a reply is on its way, including on a new form
+  syncInput() {
+    const locked = this.waiting()
+    this.element.querySelectorAll("[name='message[content]']").forEach((input) => input.readOnly = locked)
+    if (!locked) this.addHeld()
+  }
+
+  pending(kind) {
+    return this.messagesTarget.querySelector(`[data-chat-pending='${kind}']`)
   }
 
   // Turbo caches the page when navigating away. Undo the sending state so that
@@ -88,6 +125,7 @@ export default class extends Controller {
   failed() {
     this.clearPending()
     this.errorTarget.classList.remove("d-none")
+    this.syncInput()
   }
 
   clearPending() {
@@ -104,6 +142,7 @@ export default class extends Controller {
   // Scrolls to the start of the reply so long answers are read from the top
   replyArrived(reply) {
     this.removePending()
+    clearTimeout(this.timeout)
     this.messagesTarget.scrollTop +=
       reply.getBoundingClientRect().top - this.messagesTarget.getBoundingClientRect().top
   }

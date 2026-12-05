@@ -84,10 +84,11 @@
             <div class="meal-type-section">
 
               <div class="meal-type-label">
-                <%= label_tag :meal_type, "Meal type" %>
+                <%= label_tag :meal_type, "Meal type", id: "meal_type_label" %>
                 <p>What are you cooking?</p>
               </div>
 
+              <div class="app-dropdown" data-controller="dropdown">
               <%= select_tag :meal_type,
                 options_for_select([
                   ["Any meal", "any"],
@@ -97,8 +98,9 @@
                   ["Dessert", "dessert"],
                   ["Snack", "snack"]
                 ], "any"),
-                class: "meal-type-select",
-                data: { ingredient_search_target: "mealType", action: "change->ingredient-search#save" } %>
+                data: { dropdown_target: "select", ingredient_search_target: "mealType",
+                        action: "change->ingredient-search#save" } %>
+              </div>
 
             </div>
 

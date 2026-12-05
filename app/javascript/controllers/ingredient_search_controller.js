@@ -56,7 +56,11 @@ export default class extends Controller {
       .map(id => this.ingredientsValue.find(ingredient => ingredient.id === id))
       .filter(Boolean)
 
-    if (saved.mealType) this.mealTypeTarget.value = saved.mealType
+    if (saved.mealType) {
+      this.mealTypeTarget.value = saved.mealType
+      // So the styled dropdown shows it
+      this.mealTypeTarget.dispatchEvent(new Event("change"))
+    }
     if (saved.servings) this.servingsTarget.value = saved.servings
   }
 

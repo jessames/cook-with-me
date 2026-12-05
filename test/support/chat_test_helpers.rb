@@ -49,6 +49,20 @@ module ChatTestHelpers
     RubyLLM.define_singleton_method(:chat, original)
   end
 
+  # Makes sending a message fail on the server (model errors are answered with an apology
+  # instead). Pass a Queue as +gate+ to hold the request until something is pushed.
+  def with_failing_send(gate: nil)
+    original = AssistantReplyJob.method(:perform_later)
+    AssistantReplyJob.define_singleton_method(:perform_later) do |*, **|
+      gate&.pop
+      raise "send failed"
+    end
+    yield
+  ensure
+    gate&.push(true)
+    AssistantReplyJob.define_singleton_method(:perform_later, original)
+  end
+
   def send_message(text)
     fill_in placeholder: "Ask Cooking Cat anything...", with: text
     find(".chat-send-button").click

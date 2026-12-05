@@ -1,6 +1,4 @@
 class MessagesController < ApplicationController
-  include CookingAssistant
-
   SYSTEM_PROMPT = <<~PROMPT
     You are a helpful cooking assistant.
 
@@ -61,11 +59,11 @@ class MessagesController < ApplicationController
     if @message.save
       @assistant_message = Message.create!(
         role: "assistant",
-        content: assistant_reply,
         cook_session: @cook_session,
         suggestion_chat: @cook_session.suggestion_chat,
         instruction: @instruction
       )
+      AssistantReplyJob.perform_later(@assistant_message, user_message: @message, system_prompt: instructions)
 
       respond_to do |format|
         format.turbo_stream
@@ -74,19 +72,11 @@ class MessagesController < ApplicationController
         end
       end
     else
-      render "instructions/show", status: :unprocessable_entity
+      head :unprocessable_entity
     end
   end
 
   private
-
-  def assistant_reply
-    tool = InstructionUpdateTool.new(recipe: @cook_session.recipe, adaptations: @cook_session)
-    ask_cat(conversation: @cook_session.conversation, system_prompt: instructions, tools: [tool])
-  ensure
-    # Set even on failure: the tool may have saved before a later request failed.
-    @instruction_updated = tool&.updated?
-  end
 
   def cooking_context
     <<~CONTEXT

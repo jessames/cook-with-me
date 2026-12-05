@@ -104,11 +104,17 @@ class CookingRecipePageTest < ActionDispatch::IntegrationTest
 
     original = RubyLLM.method(:chat)
     RubyLLM.define_singleton_method(:chat) { |*, **| chat }
-    post cook_session_messages_path(@session),
-         params: { message: { content: "No oil", instruction_id: @second.id } }, as: :turbo_stream
+    broadcasts = capture_turbo_stream_broadcasts([@session, :chat]) do
+      perform_enqueued_jobs do
+        post cook_session_messages_path(@session),
+             params: { message: { content: "No oil", instruction_id: @second.id } }, as: :turbo_stream
+      end
+    end
+    replaced = broadcasts.select { |stream| stream["action"] == "replace" }
+                         .to_h { |stream| [stream["target"], stream.at_css("template").inner_html] }
 
-    assert_select "turbo-stream[action=replace][target=recipe_ingredients]", text: /3 tbsp ghee/
-    assert_select "turbo-stream[action=replace][target=recipe_instructions]", text: /Bake it/
+    assert_includes replaced["recipe_ingredients"], "3 tbsp ghee"
+    assert_includes replaced["recipe_instructions"], "Bake it"
   ensure
     RubyLLM.define_singleton_method(:chat, original) if original
   end

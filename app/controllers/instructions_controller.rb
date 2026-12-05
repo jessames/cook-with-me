@@ -4,8 +4,6 @@ class InstructionsController < ApplicationController
     @recipe = @cook_session.recipe
     @instruction = @recipe.instructions.find(params[:id])
 
-    remember_resume_path
-
     @step = @cook_session.text_for(@instruction)
     @step_number = @instruction.instruction_number
     @total_steps = @recipe.instructions.count

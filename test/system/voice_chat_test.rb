@@ -48,7 +48,7 @@ class VoiceChatTest < ApplicationSystemTestCase
     assert_field "message_content", with: "", readonly: true
   end
 
-  test "words dictated while a message is sending are added once it is sent" do
+  test "words dictated while a reply is on its way are added once it arrives" do
     open_voice_chat
     gate = Queue.new
     with_fake_llm(gate:) do
@@ -57,7 +57,7 @@ class VoiceChatTest < ApplicationSystemTestCase
       with_fake_transcription("and then?") do
         dictate
         assert_selector "button[aria-label='Start recording']:not(:disabled)"
-        assert_field "message_content", with: "first", readonly: true
+        assert_field "message_content", with: "", readonly: true
         gate.push(true)
 
         assert_selector "[data-message-role='assistant']"
@@ -71,7 +71,7 @@ class VoiceChatTest < ApplicationSystemTestCase
     Capybara.raise_server_errors = false
     open_voice_chat
     gate = Queue.new
-    with_fake_llm(gate:, error: RuntimeError.new("llm down")) do
+    with_failing_send(gate:) do
       send_message "first"
       assert_selector "[data-chat-pending]", count: 2
       with_fake_transcription("and then?") do
@@ -269,6 +269,28 @@ class VoiceChatTest < ApplicationSystemTestCase
     assert_includes spoken, "Use oil."
     assert_not_includes spoken, "Old news"
     assert_not_includes spoken, "**"
+  end
+
+  test "a streamed reply is read once, after it is complete" do
+    open_speaking_chat
+    find(TOGGLE).click
+    gate = Queue.new
+    with_fake_llm do |llm|
+      llm.define_singleton_method(:ask) do |*, &block|
+        block.call(Struct.new(:content).new("Use "))
+        gate.pop
+        Struct.new(:content).new("Use warm oil.")
+      end
+      send_message "hi"
+      assert_selector "[data-streaming='true']", text: "Use"
+      assert_equal "", spoken
+
+      gate.push(true)
+      assert_selector "[data-streaming='false']", text: "Use warm oil."
+      assert_eventually { spoken == "Use warm oil." }
+    end
+  ensure
+    gate&.push(true)
   end
 
   test "the choice is remembered" do
