@@ -80,7 +80,7 @@ class SavedRecipeVersionsTest < ActionDispatch::IntegrationTest
     post recipe_favorites_path(@recipe, from: "cooked", back: "finished")
     assert_redirected_to finished_recipe_path(@recipe, add_note: 1)
     follow_redirect!
-    assert_select "span", text: /Saved to Favorites/
+    assert_select "button", text: /Remove from Favorites/
     assert_select "textarea[name=?]", "favorite[note]"
     favorite = @user.favorites.find_by!(recipe: @recipe)
     assert_equal edited.stringify_keys, favorite.attributes.slice("adapted_instructions", "adapted_ingredients")
@@ -130,7 +130,22 @@ class SavedRecipeVersionsTest < ActionDispatch::IntegrationTest
     @user.favorites.create!(recipe: @recipe)
     delete cook_session_path(@user.cook_sessions.create!(recipe: @recipe))
     follow_redirect!
-    assert_select "span", text: /Saved to Favorites/
+    assert_select "button", text: /Remove from Favorites/
+    assert_select "textarea", count: 0
+  end
+
+  test "a favorite can be removed from the finished page" do
+    @user.cooked_recipes.create!(recipe: @recipe)
+    favorite = @user.favorites.create!(recipe: @recipe)
+    get finished_recipe_path(@recipe)
+    assert_select "form[action=?] button", favorite_path(favorite, from: "cooked", back: "finished"),
+                  text: /Remove from Favorites/
+
+    delete favorite_path(favorite, from: "cooked", back: "finished")
+    assert_not @user.favorites.exists?(recipe: @recipe)
+    assert_redirected_to finished_recipe_path(@recipe)
+    follow_redirect!
+    assert_select "button", text: /Add to Favorites/
     assert_select "textarea", count: 0
   end
 

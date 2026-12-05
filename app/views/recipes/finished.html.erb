@@ -8,9 +8,11 @@
   <div class="finished-actions">
 
     <% if @favorite %>
-      <span class="recipe-secondary-button recipe-favorite-button">
-        <i class="fa-solid fa-heart favorite-heart me-2"></i>Saved to Favorites
-      </span>
+      <%= button_to favorite_path(@favorite, from: "cooked", back: "finished"),
+          method: :delete,
+          class: "recipe-secondary-button recipe-favorite-button" do %>
+        <i class="fa-solid fa-heart favorite-heart me-2"></i>Remove from Favorites
+      <% end %>
 
       <%# Only right after favoriting here (see FavoritesController#back_to_recipe_path) %>
       <% if params[:add_note].present? %>
