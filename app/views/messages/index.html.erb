@@ -17,17 +17,41 @@
                     turbo:before-cache@document->speech#stop
                     voice-input:recording->speech#stop">
 
-    <div class="text-end border-bottom px-3 py-2">
-      <button type="button"
-              class="btn btn-sm speech-toggle"
-              aria-label="Read replies aloud"
-              aria-pressed="false"
-              data-speech-target="toggle"
-              data-action="speech#toggle"
-              hidden>
-        <i class="fa-solid fa-volume-xmark me-1" aria-hidden="true"></i>Read replies aloud
-      </button>
-    </div>
+    <%# The logo and what the cat is helping with sit on top; the back button, which closes the chat
+        over the page it returns to, and the read-aloud toggle share the row below %>
+    <% header = chat_header %>
+    <header class="chat-header">
+      <div class="chat-header__top">
+        <h5 class="chat-header__title" id="cookChatModalLabel">
+          <%= image_tag "cooking-cat-vector.png", alt: "", class: "chat-header__cat" %>
+          Cooking Cat
+        </h5>
+
+        <p class="chat-context">
+          <i class="fa-solid fa-utensils" aria-hidden="true"></i>
+          <span><%= header[:context] %></span>
+        </p>
+      </div>
+
+      <div class="chat-header__bottom">
+        <button type="button" class="chat-back-button" data-bs-dismiss="modal">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span><%= header[:back] %></span>
+        </button>
+
+        <%# Icon only on small screens, where data-tooltip shows the text on hover %>
+        <button type="button"
+                class="btn btn-sm speech-toggle"
+                aria-label="Read replies aloud"
+                aria-pressed="false"
+                data-tooltip="Read replies aloud"
+                data-speech-target="toggle"
+                data-action="speech#toggle"
+                hidden>
+          <i class="fa-solid fa-volume-xmark me-1" aria-hidden="true"></i><span class="speech-toggle__label">Read replies aloud</span>
+        </button>
+      </div>
+    </header>
 
     <!-- MESSAGE HISTORY -->
     <div id="messages" class="flex-grow-1 overflow-auto p-3" data-chat-target="messages" data-speech-target="messages">

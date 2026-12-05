@@ -143,6 +143,19 @@ class SuggestionMessagesControllerTest < ActionDispatch::IntegrationTest
     assert_equal 0, Message.count
   end
 
+  test "the chat header goes back to the suggestions, or to the recipe being previewed" do
+    search [@egg]
+    chat = SuggestionChat.last
+
+    get suggestion_chat_messages_path(chat)
+    assert_select ".chat-header .chat-back-button", text: /Back to suggestions/
+    assert_select ".chat-header .chat-context", text: /suggested recipes/
+
+    get suggestion_chat_messages_path(chat, recipe_id: @recipe.id)
+    assert_select ".chat-header .chat-back-button", text: /Back to recipe/
+    assert_select ".chat-header .chat-context", text: /Omelette/
+  end
+
   test "a blank message is rejected without calling the cat" do
     search [@egg]
     post suggestion_chat_messages_path(SuggestionChat.last), params: { message: { content: " " } }, as: :turbo_stream

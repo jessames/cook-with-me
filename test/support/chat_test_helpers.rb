@@ -71,7 +71,7 @@ module ChatTestHelpers
   # Bootstrap ignores a close click while the modal is still fading in, so retry
   def close_chat
     assert_eventually do
-      find("#cookChatModal .btn-close").click if page.has_css?("#cookChatModal.show", wait: 0)
+      find("#cookChatModal .chat-back-button").click if page.has_css?("#cookChatModal.show", wait: 0)
       page.has_no_css?("#cookChatModal.show", wait: 0.5)
     end
   end

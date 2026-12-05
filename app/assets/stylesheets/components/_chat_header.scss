@@ -1,0 +1,244 @@
+// Header of the Cooking Cat chat (see messages/index): the logo and "read replies
+// aloud" on top, then a back button to the page underneath beside what the cat is
+// helping with, so the chat reads as part of the app instead of a pop-up with an X
+.chat-header {
+  flex: none;
+  color: #002d1c;
+}
+
+.chat-header__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+
+  // The app's olive page color, so the header is set apart from the chat below it
+  background: #788a25;
+}
+
+.chat-header__title {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.chat-header__cat {
+  width: 2.25rem;
+  height: auto;
+}
+
+.chat-header__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 16px;
+
+  background: #f4f6ea;
+  border-bottom: 1px solid #e3e8d0;
+}
+
+.chat-back-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+
+  // Gold, like Cook With Me, so it stands out from the green of the chat
+  background: #ffb52e;
+  color: #002d1c;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: #e89f10;
+    transform: translateX(-2px);
+  }
+}
+
+// What the cat is helping with, on the olive band; long recipe names are cut short
+.chat-context {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+
+  i {
+    flex: none;
+    color: #e5efad;
+  }
+
+  span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+// Read replies aloud: dark green outline on the light row, filled once switched on
+.chat-header__bottom .speech-toggle {
+  position: relative;
+  flex: none;
+  min-height: 36px;
+  padding: 0 14px;
+
+  background: #ffffff;
+  border: 2px solid #002d1c;
+  border-radius: 10px;
+  color: #002d1c;
+  font-weight: 600;
+
+  &:hover,
+  &:focus-visible {
+    background: #e5efad;
+  }
+
+  &[aria-pressed="true"] {
+    background: #002d1c;
+    color: #ffffff;
+  }
+
+  // App-styled tooltip for the icon-only version
+  &::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 10;
+    padding: 6px 10px;
+
+    background: #002d1c;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-4px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+}
+
+// Small screens: just the icon, with the text in the tooltip on hover or focus
+@media (max-width: 767px) {
+  .chat-header__bottom .speech-toggle {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    .speech-toggle__label {
+      display: none;
+    }
+
+    i {
+      margin: 0 !important;
+      font-size: 18px;
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+// Phones: the step indicator drops under the logo, where it has the full width
+// instead of being cut off beside it
+@media (max-width: 575px) {
+  .chat-header__top {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+
+  // Long recipe names wrap instead of being cut short
+  .chat-context {
+    flex-basis: 100%;
+    align-items: flex-start;
+    justify-content: flex-start;
+
+    span {
+      overflow: visible;
+      text-overflow: clip;
+      white-space: normal;
+    }
+
+    i {
+      margin-top: 3px;
+    }
+  }
+}
+
+// Phones: a slimmer header leaves more of the screen for the conversation
+@media (max-width: 575px) {
+  .chat-header__top {
+    padding: 8px 12px;
+  }
+
+  .chat-header__title {
+    font-size: 1.05rem;
+  }
+
+  .chat-header__cat {
+    width: 1.75rem;
+  }
+
+  .chat-context {
+    font-size: 13px;
+  }
+
+  .chat-header__bottom {
+    padding: 6px 12px;
+  }
+
+  .chat-back-button {
+    min-height: 38px;
+    padding: 6px 14px;
+    font-size: 15px;
+  }
+
+  .chat-header__bottom .speech-toggle {
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+
+    i {
+      font-size: 16px;
+    }
+  }
+}
+
+// With the on-screen keyboard up (see viewport_fit_controller.js) there is little
+// room left, so the context line gives way to the conversation
+.chat-keyboard-open {
+  .chat-context {
+    display: none;
+  }
+
+  .chat-header__top {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+}

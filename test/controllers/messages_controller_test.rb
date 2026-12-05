@@ -122,6 +122,13 @@ class MessagesControllerTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity
   end
 
+  test "the chat header goes back to the cooking step and says which step" do
+    get cook_session_messages_path(@cook_session, instruction_id: @second.id)
+
+    assert_select ".chat-header .chat-back-button", text: /Back to cooking/
+    assert_select ".chat-header .chat-context", text: /Step 2 of 2 · Soup/
+  end
+
   test "step page shows the adapted text" do
     @cook_session.update!(adapted_instructions: { @second.id.to_s => "Pour milk" })
     get cook_session_instruction_path(@cook_session, @second)

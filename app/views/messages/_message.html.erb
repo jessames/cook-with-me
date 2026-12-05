@@ -1,8 +1,6 @@
 <% if message.role == "user" %>
   <div class="d-flex justify-content-end mb-3" data-message-role="user">
-    <div class="chat-user-message rounded-4 p-3">
-      <%= message.content %>
-    </div>
+    <div class="chat-user-message rounded-4 p-3"><%= message.content %></div>
   </div>
 
 <% elsif message.assistant? && (message.content.present? || message.streaming?) %>

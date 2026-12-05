@@ -1,0 +1,12 @@
+// The message field of the Cooking Cat chat: one line at rest, growing as the cook
+// types up to a limit and scrolling beyond it (see autosize_controller.js)
+.chat-input {
+  // 16px, not smaller: iOS zooms the page in when a smaller field is focused
+  font-size: 1rem;
+  // Keeps the field level with the 48px send and mic buttons beside it
+  min-height: 48px;
+  max-height: 9rem;
+  line-height: 1.5;
+  overflow-y: hidden;
+  resize: none;
+}
