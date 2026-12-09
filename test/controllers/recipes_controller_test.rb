@@ -87,7 +87,7 @@ class RecipesControllerTest < ActionDispatch::IntegrationTest
     Recipe.find_by!(name: "R1").update!(cooked: true)
     results
     assert_select ".recipe-card", count: 3
-    assert_select ".recipe-card .recipe-status--cooked", count: 1
+    assert_select ".recipe-card .recipe-cooked-badge", count: 1
     assert_select ".recipe-card .favorite-heart-button", count: 0
   end
 
@@ -99,7 +99,7 @@ class RecipesControllerTest < ActionDispatch::IntegrationTest
     user.cooked_recipes.create!(recipe: adapted, adapted_ingredients: { adapted.id.to_s => ["1 chicken"] })
     get recipes_path
     assert_select ".recipe-row", count: 2
-    assert_select ".recipe-row .recipe-status--cooked", count: 2
+    assert_select ".recipe-row .recipe-cooked-badge", count: 2
     assert_select ".recipe-row .recipe-adapted-badge--compact", count: 1
     assert_select ".recipe-row__heart button[aria-label='Add R2 to Favorites']"
   end

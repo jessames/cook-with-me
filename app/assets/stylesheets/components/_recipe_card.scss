@@ -185,11 +185,16 @@ $recipe-photo-bg: #f6f2e9; // warm off-white behind photos shown in full
 // Statuses
 // ------------------------------------------
 
-.recipe-status--cooked {
-  color: #198754;
-  font-size: 14px;
-  font-weight: 500;
-  white-space: nowrap;
+// Bootstrap badge (badge rounded-pill) sized like the compact "Adapted for you"
+// pill so the two sit side by side evenly. A light shade of the page's olive
+// (#788A25) with the app's dark green text.
+.recipe-cooked-badge {
+  background-color: #b5c46a;
+  color: #002d1c;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: var(--bs-body-line-height);
 }
 
 // Shown when the recipe has Cooking Cat's edits for this user
