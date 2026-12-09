@@ -8,11 +8,12 @@ const PROGRESS = {
   recording: "Recording… tap the stop button when you're done.",
   uploading: "Turning your words into text…"
 }
+const PRIVACY_NOTE = "Cook With Me doesn't save your recordings."
 
 // Records a short clip, has the server transcribe it and announces the text
 // with a "voice-input:transcribed" event. The audio is not kept.
 export default class extends Controller {
-  static targets = ["button", "status", "note"]
+  static targets = ["button", "status"]
   static values = { url: String }
 
   initialize() {
@@ -28,10 +29,6 @@ export default class extends Controller {
   buttonTargetConnected(button) {
     button.hidden = !this.supported
     this.render()
-  }
-
-  noteTargetConnected(note) {
-    note.hidden = !this.supported
   }
 
   get supported() {
@@ -136,8 +133,17 @@ export default class extends Controller {
     if (this.hasStatusTarget) {
       this.statusTarget.textContent = error || PROGRESS[state] || ""
       this.statusTarget.classList.toggle("is-error", !!error)
+      if (state === "recording" && !error) this.addPrivacyNote()
     }
     this.render()
+  }
+
+  // Not bold, after the bold "Recording…" text on the same line
+  addPrivacyNote() {
+    const note = document.createElement("span")
+    note.className = "voice-status__note"
+    note.textContent = PRIVACY_NOTE
+    this.statusTarget.append(" ", note)
   }
 
   render() {

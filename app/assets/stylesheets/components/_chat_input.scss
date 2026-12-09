@@ -22,10 +22,3 @@ textarea.chat-input {
     padding: 10px 6px;
   }
 }
-
-// The voice privacy note sits close under the input row. A margin on the note, rather than
-// less padding on the row, so nothing changes where the note is hidden (no recording support).
-.chat-panel > .voice-note {
-  margin-top: -12px;
-  padding-top: 0;
-}
