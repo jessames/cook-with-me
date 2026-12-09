@@ -18,7 +18,7 @@
 
   <% if @results.any? %>
 
-    <div class="recipe-card-grid">
+    <div class="recipe-card-grid recipe-card-grid--suggestions">
       <% @results.each do |result| %>
         <%= render "recipes/recipe_card",
             recipe: result[:recipe],

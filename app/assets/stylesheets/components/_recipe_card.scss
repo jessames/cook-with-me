@@ -62,6 +62,28 @@ $recipe-photo-bg: #f6f2e9; // warm off-white behind photos shown in full
   }
 }
 
+// Suggested Recipes: the three suggestions stay on one row on tablets,
+// with tighter spacing and a smaller title so they fit
+.recipe-card-grid--suggestions {
+  @media (min-width: 576px) and (max-width: 991px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 14px;
+
+    .recipe-card {
+      margin-bottom: 14px;
+    }
+
+    .recipe-card__title {
+      font-size: 17px;
+      padding: 14px 14px 0;
+    }
+
+    .recipe-card__statuses {
+      padding: 6px 14px 14px;
+    }
+  }
+}
+
 // Each card spans three rows of the grid (photo, title, statuses) through
 // subgrid, so cards in a row share the same title and status rows: badges
 // line up whatever the title length, and every card in a row is equally tall.
